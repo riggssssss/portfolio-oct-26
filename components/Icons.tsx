@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+import type { ReactNode, SVGProps } from "react";
 
 type P = SVGProps<SVGSVGElement> & { size?: number };
 
@@ -75,7 +75,6 @@ export const ChevronRight = (p: P) => (
 const EX = {
   "up-right": { vb: "5.75 5.75 8.5 8.5", d: "M6.5 13.5l7-7M7.5 6.5h6v6" },
   right: { vb: "3.75 5 12.5 10", d: "M4.5 10h11M11.25 5.75 15.5 10l-4.25 4.25" },
-  left: { vb: "3.75 5 12.5 10", d: "M15.5 10h-11M8.75 5.75 4.5 10l4.25 4.25" },
 } as const;
 
 export function ExArrow({ dir = "up-right" }: { dir?: keyof typeof EX }) {
@@ -94,8 +93,39 @@ export const Mail = (p: P) => (
   </Base>
 );
 
+/** Iconos de línea fina (Lucide, ISC), viewBox 24: el correo de la barra. */
+function Line({ size = 18, strokeWidth = 1.25, children }: { size?: number; strokeWidth?: number; children: ReactNode }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {children}
+    </svg>
+  );
+}
+
+type L = { size?: number; strokeWidth?: number };
+
+export const MailLine = (p: L) => (
+  <Line {...p}>
+    <rect width="20" height="16" x="2" y="4" rx="2" />
+    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+  </Line>
+);
+
+/** Cerrar el case study: la X mide lo que la mayúscula de EN / ES. */
+export const CloseLine = (p: L) => (
+  <Line size={24} {...p}>
+    <path d="M18 6 6 18M6 6l12 12" />
+  </Line>
+);
+
+export const CheckLine = (p: L) => (
+  <Line {...p}>
+    <path d="M20 6 9 17l-5-5" />
+  </Line>
+);
+
 /** Marcas: glifo relleno de Simple Icons (viewBox 24), no trazo. */
-function Brand({ size = 18, d }: { size?: number; d: string }) {
+function Brand({ size = 16, d }: { size?: number; d: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d={d} />

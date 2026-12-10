@@ -10,7 +10,8 @@ export const site = {
     { label: "GitHub", href: "https://github.com/riggssssss" },
     // { label: "CV", href: "/cv.pdf" }, TODO: añadir public/cv.pdf y descomentar
   ],
-  // Diseño primero, luego el código que lo construye; GitHub al final.
-  tools: ["Figma", "React", "Next.js", "TypeScript", "HTML/CSS", "Three.js", "GitHub"],
+  // Diseño primero, luego el código que lo construye: el frontend y después el
+  // backend, que dice que el producto lo saca él entero.
+  tools: ["Figma", "React", "TypeScript", "Next.js", "three.js", "Node.js", "Supabase"],
   url: "https://yourdomain.com",
 };

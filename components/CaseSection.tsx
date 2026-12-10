@@ -22,6 +22,10 @@ const FIGURE_LABEL_EN: Record<HairlineName, string> = {
   ask: "A blank card hovers over three trays, a task, a note and a list: it leans towards one, but it won't land until you choose.",
   pile: "Forty cards in one pile: pull one out and every card above it shifts.",
   day: "A round plate, the day, broken into three pieces, a list, a note and a routine: push them together and a crack always stays.",
+  desk: "A desk organiser with four compartments, orders, products, messages and settings: the one under the pointer lifts what it holds.",
+  charts: "An analytics board, a week of stacked bars and a pie chart: the bar under the pointer opens, lifting its visits off what was bought.",
+  parcel: "A parcel on a looped track with four stops, placed, shipped, delivered and, round the back, refund: it follows the pointer.",
+  rack: "A letter rack of envelopes: the one under the pointer stands up to be read, and the rest lean away in turn.",
 };
 const FIGURE_LABEL_ES: Record<HairlineName, string> = {
   copies: "Una bandeja de tarjetas idénticas, todas el mismo mockup: cojas la que cojas, es la que tiene todo el mundo.",
@@ -38,6 +42,10 @@ const FIGURE_LABEL_ES: Record<HairlineName, string> = {
   ask: "Una tarjeta en blanco flota sobre tres bandejas, una tarea, una nota y una lista: se inclina hacia una, pero no cae hasta que eliges.",
   pile: "Cuarenta tarjetas en una pila: al sacar una, todas las de encima se mueven.",
   day: "Un plato redondo, el día, partido en tres trozos, una lista, una nota y una rutina: al juntarlos siempre queda una grieta.",
+  desk: "Un organizador de escritorio con cuatro compartimentos, pedidos, productos, mensajes y ajustes: el que queda bajo el puntero levanta lo que guarda.",
+  charts: "Un panel de analíticas, una semana de barras apiladas y un gráfico de tarta: la barra bajo el puntero se abre y separa las visitas de lo que se compró.",
+  parcel: "Un paquete en un circuito con cuatro paradas, pedido, enviado, entregado y, por detrás, reembolso: sigue al puntero.",
+  rack: "Un portacartas con sobres: el que queda bajo el puntero se levanta para leerse y los demás se apartan uno tras otro.",
 };
 
 /** Imagen del case study con su pie: el pie es el alt, en el tono de la ficha.
@@ -57,7 +65,7 @@ function Figure({ m, label }: { m: MediaT; label?: string }) {
  *  puntos traen figura, pasan a ser una fila de figuras a todo lo ancho. */
 export function CaseSection({ s, lang, t }: { s: Section; lang: Lang; t: UI }) {
   const FIGURE_LABEL = lang === "es" ? FIGURE_LABEL_ES : FIGURE_LABEL_EN;
-  const figured = s.points?.some((pt) => pt.figure);
+  const figured = s.columns || s.points?.some((pt) => pt.figure);
   const figuredStats = s.stats?.some((st) => st.figure);
   return (
     <section id={s.id} className="cs-section" aria-labelledby={`h-${s.id}`}>
@@ -95,7 +103,7 @@ export function CaseSection({ s, lang, t }: { s: Section; lang: Lang; t: UI }) {
         </div>
       </div>
       {figured && (
-        <ul className="cs-points">
+        <ul className={s.points!.length === 4 ? "cs-points cs-points-4" : "cs-points"}>
           {s.points!.map((pt) => (
             <li key={pt.title}>
               {pt.figure && <Hairline name={pt.figure} label={FIGURE_LABEL[pt.figure]} />}

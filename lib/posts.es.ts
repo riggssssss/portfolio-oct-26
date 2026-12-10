@@ -63,6 +63,68 @@ export const es: Record<string, string> = {
   "So the app doesn't show you everything at once: out of all you have, it brings forward what matters most today, by date and urgency. The rest waits its turn. Finish one and the next comes in. A little every day, but every day.":
     "Por eso la app no te lo enseña todo de golpe: de todo lo que tienes, te pone delante lo que más importa hoy, por fecha y urgencia. Lo demás espera su turno. Terminas una y entra la siguiente. Poco cada día, pero cada día.",
 
+  // Blumna
+  "You pick, Blumna delivers": "Tú eliges, Blumna te lo trae",
+  "An online shop for interior design pieces. From the product and the branding to the full-stack e-commerce, with its own admin panel and metrics.":
+    "Una tienda online de piezas de diseño de interior. Desde el producto y el branding hasta el e-commerce full stack, con su propio panel y métricas.",
+  "Product, Branding & Full-stack": "Producto, branding y full stack",
+  "Client project": "Proyecto para cliente",
+  "Blumna's home page, with the Novo lamp lit up in someone's arms":
+    "La portada de Blumna, con la lámpara Novo encendida en brazos de alguien",
+  "Scrolling Blumna's home page, from the lit Novo lamp down to the footer":
+    "Recorrido por la portada de Blumna, desde la lámpara Novo encendida hasta el pie",
+  "A minimalist web, so the product stands out": "Una web minimalista para que el producto destaque",
+  "The client wanted something commercial, a premium design brand that feels trustworthy from the first visit.":
+    "El cliente buscaba algo comercial, una marca de diseño premium que transmitiera confianza desde la primera visita.",
+  "So I paired the maximalism of the pieces with an almost exaggerated minimalism in the web, so that all the weight and contrast goes to them.":
+    "Así que junté el maximalismo de las piezas con un minimalismo casi exagerado en la web, para que todo el peso y el contraste se lo lleven ellas.",
+  "Square corners": "Cantos rectos",
+  "No rounded corners on containers, images or buttons. That's where premium shows.":
+    "Sin esquinas redondeadas en contenedores, imágenes ni botones. Ahí es donde se nota lo premium.",
+  "Curves for the pieces": "Las curvas, para las piezas",
+  "Only the logo and the pieces are rounded. Against a geometric web they stand out, and nothing else creates visual friction.":
+    "Solo el logo y las piezas son redondeados. Frente a una web geométrica destacan, y nada más genera fricción visual.",
+  "Calm motion": "Movimiento en calma",
+  "On desktop, smooth scrolling with Lenis and slow, soft transitions, in a dim atmosphere without sudden changes.":
+    "En ordenador, scroll suave con Lenis y transiciones lentas y suaves, en un ambiente tenue y sin cambios bruscos.",
+  "Blumna's catalogue": "El catálogo de Blumna",
+  Home: "Inicio",
+  "A home that never feels empty": "Un inicio que nunca se siente vacío",
+  "It's a small shop that's still growing, with few products yet. So the home gathers everything it has in one place, and the shop never feels empty.":
+    "Es una tienda pequeña y en crecimiento, todavía con pocos productos. Así que el inicio reúne todo lo que tiene en un mismo sitio, y la web nunca se siente vacía.",
+  "From the admin panel, the client controls the images, products, texts and the order of each block. The only thing that can't be changed is the visual identity.":
+    "Desde su panel, el cliente controla las imágenes, los productos, los textos y el orden de cada bloque. Lo único que no se puede cambiar es la identidad visual.",
+  "The Showcase screen in the panel, with the home's blocks in order, ready to edit":
+    "La pantalla Escaparate del panel, con los bloques del inicio en orden y listos para editar",
+  Analytics: "Analíticas",
+  "The shop's figures, in one panel": "Las cifras de la tienda, en un solo panel",
+  "Visitors, purchases and sales, gathered in the panel itself and always up to date.":
+    "Visitas, compras y ventas, reunidas en el propio panel y siempre al día.",
+  "It also has an AI assistant that reads all that data. Ask it why some customers drop off just before paying, and it sums it up in seconds.":
+    "Además, tiene un asistente con IA que lee todos esos datos. Pregúntale por qué hay clientes que abandonan justo antes de pagar, y te lo resume en segundos.",
+  "The panel's analytics, with visitors, purchases and sales, and the assistant's button in the corner":
+    "Las analíticas del panel, con visitas, compras y ventas, y el botón del asistente en la esquina",
+  "Product page": "Producto",
+  "Everything about a piece, on one page": "Todo sobre una pieza, en una sola página",
+  "The photos on one side. On the other, everything needed to decide, like the colour, the exact measurements, what comes with it and the button to add it to the cart.":
+    "A un lado, las fotos. Al otro, todo lo que hace falta para decidir, como el color, las medidas exactas, lo que incluye y el botón para añadirla al carrito.",
+  "A product page, with its photos, measurements and the add-to-cart button":
+    "Una ficha de producto, con sus fotos, medidas y el botón de añadir al carrito",
+  Platform: "Plataforma",
+  "Everything behind the shop, built from scratch": "Todo lo que hay detrás, hecho desde cero",
+  "No templates. Every part was designed and built for this business, so it grows at the shop's pace.":
+    "Sin plantillas. Cada parte está diseñada y programada para este negocio, así que crece al ritmo de la tienda.",
+  "Admin panel": "Panel de administración",
+  "Orders, products, messages and settings, all in one place.": "Pedidos, productos, mensajes y ajustes, todo en un mismo sitio.",
+  "Own metrics": "Métricas propias",
+  "Its own analytics, to see how customers browse and what they end up buying.":
+    "Analíticas propias, para ver cómo navegan los clientes y qué acaban comprando.",
+  "Customer area": "Área de cliente",
+  "Each customer has an account to follow their orders and refunds.": "Cada cliente tiene su cuenta para seguir sus pedidos y reembolsos.",
+  Emails: "Emails",
+  "Automatic notices at every key moment, manual ones from the panel, and more on the way.":
+    "Avisos automáticos en cada momento clave, manuales desde el panel y más en camino.",
+
   // Mockp
   "You bring the design, Mockp makes it real": "Tú pones el diseño, Mockp lo hace real",
   "A mockup is only useful if it looks like yours. I designed and built Mockp, a free gallery with an editor that places your design in seconds, with all the realism it deserves.":

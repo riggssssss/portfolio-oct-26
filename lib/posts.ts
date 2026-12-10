@@ -2,11 +2,11 @@
 // archivo es un placeholder y tiene que sustituirse por trabajo real.
 // Las métricas van entre [corchetes] a propósito: no inventar resultados.
 
-/** Figuras de Hairline: las diez primeras dibujadas para este portfolio con la skill
+/** Figuras de Hairline: las catorce primeras dibujadas para este portfolio con la skill
  *  hairline-create (en /public/hairline), las tres últimas del paquete npm. */
 export type HairlineName =
   | "copies" | "photoshop" | "puzzle" | "pipeline" | "scan" | "seat" | "drawers"
-  | "ask" | "pile" | "day"
+  | "ask" | "pile" | "day" | "desk" | "charts" | "parcel" | "rack"
   | "slow" | "plot" | "terrain";
 
 export type MediaKind = "phone" | "desktop" | "components" | "flow" | "masonry" | "editor" | "editor-done";
@@ -30,8 +30,10 @@ export type Media = {
 
 /** `ratio`: ancho / alto del vídeo, si no es el de la galería (1440 / 932). */
 export type Clip = { src: string; poster: string; ratio?: number };
-/** Sin `phone`, la web va sola y centrada. */
-export type Stage = { bg: string; web: Clip; phone?: Clip };
+/** Sin `phone`, la web va sola y centrada. `bleed`: sola y centrada, pero pegada abajo y
+ *  cortada ligeramente por ese borde (para ventanas apaisadas que, con la escena sola
+ *  normal, no llegarían a salirse). Sin `web`, el móvil va solo y centrado. */
+export type Stage = { bg: string; web?: Clip; phone?: Clip; bleed?: boolean };
 
 /** Carrera en tiempo real: dos relojes que arrancan al ver la sección. `fast` llena
  *  su barra en `seconds` y dice `text`; `slow` no tiene cifra (`text` lo describe) y
@@ -57,6 +59,9 @@ export type Section = {
   /** `figure`: una figura de Hairline de /public/hairline que lo ilustra. Si
    *  algún punto la tiene, los puntos se muestran como fila de figuras. */
   points?: { title: string; text: string; figure?: HairlineName }[];
+  /** Los puntos en columnas, a todo lo ancho bajo el texto, aunque no traigan figura.
+   *  Cada punto puede llevar encima una imagen o grabación propia (`media`). */
+  columns?: boolean;
   /** Lecturas: una línea tal como se escribe (`said`) y lo que la app entiende de ella (`got`),
    *  de lo literal a lo que deduce; la última, la conclusión. */
   readings?: { said: string; got: string[] }[];
@@ -79,6 +84,8 @@ export type Post = {
   /** Producto publicado: se muestra en la ficha del case study. */
   site?: { label: string; href: string };
   media: Media[];
+  /** Primera imagen dentro del case study, si no es la de la tarjeta (`media`), que se queda en el feed. */
+  hero?: Media;
   sections: Section[];
 };
 
@@ -162,6 +169,140 @@ export const posts: Post[] = [
           alt: "Left, new things come in from the field as the day goes on; right, Today with three: finish one and the next comes in",
           video: { src: "/img/noteit/today-en.mp4", poster: "/img/noteit/today-en.jpg" },
         },
+      },
+    ],
+  },
+  {
+    // Contenido real (contado por Adrián, 2026-12-09): tienda online de piezas de diseño de interior
+    // (una tienda como cualquier otra, no muebles a medida) para un cliente,
+    // blumna.com. Él hizo el desarrollo de producto, el branding y el e-commerce full stack a
+    // medida, con panel de administración, métricas internas, área de usuario, seguimiento de
+    // pedidos y emails (automáticos y manuales) desde la propia plataforma. No mencionar la
+    // impresión 3D (petición suya). Duración y fecha, por confirmar.
+    slug: "blumna",
+    date: "2026-12-09",
+    // Primero en el feed (petición de Adrián, 2026-12-09): fijado, y más reciente que Note it.
+    pinned: true,
+    title: "You pick, Blumna delivers",
+    caption:
+      "An online shop for interior design pieces. From the product and the branding to the full-stack e-commerce, with its own admin panel and metrics.",
+    example: false,
+    meta: { role: "Product, Branding & Full-stack", team: "Client project", duration: "[X] months", platform: "Web" },
+    site: { label: "blumna.com", href: "https://blumna.com" },
+    media: [
+      {
+        kind: "desktop",
+        tone: "light",
+        src: "/img/blumna/cover-v8.jpg",
+        alt: "Blumna's home page, with the Novo lamp lit up in someone's arms",
+      },
+    ],
+    // Dentro del case study, la primera imagen es el vídeo de la portada (el mismo de "shop");
+    // la imagen fija de arriba se queda solo para la tarjeta del feed.
+    hero: {
+      kind: "desktop",
+      tone: "light",
+      alt: "Scrolling Blumna's home page, from the lit Novo lamp down to the footer",
+      stage: { bg: "/img/blumna/bg-v3.jpg", bleed: true, web: { src: "/img/blumna/home-web-v2.mp4", poster: "/img/blumna/home-web-v2.jpg", ratio: 16 / 9 } },
+    },
+    sections: [
+      {
+        // La filosofía, en palabras de Adrián: piezas maximalistas en una web de un minimalismo
+        // exagerado; lo premium, en los cantos rectos; las curvas, solo para el logo y las piezas.
+        // El vídeo: tienda-03-catalogo.mp4 entero (el set de fotos, siempre igual).
+        id: "idea",
+        title: "The idea",
+        heading: "A minimalist web, so the product stands out",
+        body: [
+          "The client wanted something commercial, a premium design brand that feels trustworthy from the first visit.",
+          "So I paired the maximalism of the pieces with an almost exaggerated minimalism in the web, so that all the weight and contrast goes to them.",
+        ],
+        columns: true,
+        points: [
+          {
+            title: "Square corners",
+            text: "No rounded corners on containers, images or buttons. That's where premium shows.",
+          },
+          {
+            title: "Curves for the pieces",
+            text: "Only the logo and the pieces are rounded. Against a geometric web they stand out, and nothing else creates visual friction.",
+          },
+          {
+            title: "Calm motion",
+            text: "On desktop, smooth scrolling with Lenis and slow, soft transitions, in a dim atmosphere without sudden changes.",
+          },
+        ],
+        media: {
+          kind: "desktop",
+          tone: "light",
+          alt: "Blumna's catalogue",
+          stage: { bg: "/img/blumna/bg-v3.jpg", bleed: true, web: { src: "/img/blumna/catalogo-web.mp4", poster: "/img/blumna/catalogo-web.jpg", ratio: 16 / 9 } },
+        },
+      },
+      {
+        // El inicio condensado y su control desde el panel (Escaparate). Imagen fija como la
+        // portada: capturas/panel/17-escaparate.png sobre bg-v3, ancho 94 %, cortada abajo.
+        id: "home",
+        title: "Home",
+        heading: "A home that never feels empty",
+        body: [
+          "It's a small shop that's still growing, with few products yet. So the home gathers everything it has in one place, and the shop never feels empty.",
+          "From the admin panel, the client controls the images, products, texts and the order of each block. The only thing that can't be changed is the visual identity.",
+        ],
+        media: {
+          kind: "desktop",
+          tone: "light",
+          src: "/img/blumna/escaparate.jpg",
+          alt: "The Showcase screen in the panel, with the home's blocks in order, ready to edit",
+        },
+      },
+      {
+        id: "product",
+        title: "Product page",
+        heading: "Everything about a piece, on one page",
+        body: [
+          "The photos on one side. On the other, everything needed to decide, like the colour, the exact measurements, what comes with it and the button to add it to the cart.",
+        ],
+        media: {
+          kind: "desktop",
+          tone: "light",
+          alt: "A product page, with its photos, measurements and the add-to-cart button",
+          stage: { bg: "/img/blumna/bg-v3.jpg", bleed: true, web: { src: "/img/blumna/novo-web-v2.mp4", poster: "/img/blumna/novo-web-v2.jpg", ratio: 16 / 9 } },
+        },
+      },
+      {
+        // Las analíticas del panel, que es lo que se ve en el vídeo (panel-06-analiticas.mp4 entero).
+        // El chatbot queda en segundo plano: no hay grabación del chat.
+        id: "assistant",
+        title: "Analytics",
+        heading: "The shop's figures, in one panel",
+        body: [
+          "Visitors, purchases and sales, gathered in the panel itself and always up to date.",
+          "It also has an AI assistant that reads all that data. Ask it why some customers drop off just before paying, and it sums it up in seconds.",
+        ],
+        media: {
+          kind: "desktop",
+          tone: "light",
+          alt: "The panel's analytics, with visitors, purchases and sales, and the assistant's button in the corner",
+          stage: { bg: "/img/blumna/bg-v3.jpg", bleed: true, web: { src: "/img/blumna/analiticas-web.mp4", poster: "/img/blumna/analiticas-web.jpg", ratio: 16 / 9 } },
+        },
+      },
+      {
+        // Lo que hay detrás de la tienda, según Adrián. Sin cifras: no hay resultados todavía.
+        id: "platform",
+        title: "Platform",
+        heading: "Everything behind the shop, built from scratch",
+        body: [
+          "No templates. Every part was designed and built for this business, so it grows at the shop's pace.",
+        ],
+        columns: true,
+        points: [
+          // Oculto de momento: el panel de administración, con su figura.
+          // { title: "Admin panel", text: "Orders, products, messages and settings, all in one place.", figure: "desk" },
+          { title: "Own metrics", text: "Its own analytics, to see how customers browse and what they end up buying.", figure: "charts" },
+          { title: "Customer area", text: "Each customer has an account to follow their orders and refunds.", figure: "parcel" },
+          { title: "Emails", text: "Automatic notices at every key moment, manual ones from the panel, and more on the way.", figure: "rack" },
+        ],
       },
     ],
   },

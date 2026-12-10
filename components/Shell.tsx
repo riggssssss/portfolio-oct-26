@@ -6,27 +6,32 @@ import { ExArrow, GitHub, LinkedIn } from "./Icons";
 import { ContactButton } from "./ContactButton";
 
 /** `plain`: sin migas; en el feed el perfil ya dice quién es (decisión del usuario).
- *  `lead`: lo que va en la esquina izquierda en su lugar (en el feed, EN / ES). */
+ *  `lead`: lo que va en la esquina izquierda en su lugar (en el feed y el case study, EN / ES). */
 export function TopBar({
   t,
   crumb,
   plain,
   lead,
+  actions,
+  className,
 }: {
   t: UI;
   crumb?: { label: string; href?: string };
   plain?: boolean;
   lead?: ReactNode;
+  /** Lo que va a la derecha en lugar de los iconos de contacto (en el case study, la X). */
+  actions?: ReactNode;
+  className?: string;
 }) {
   const cv = site.links.find((l) => l.label === "CV");
   return (
-    <header className="topbar">
+    <header className={className ? `topbar ${className}` : "topbar"}>
       <div className="topbar-inner">
         {lead}
         {!plain && (
           <nav className="crumbs" aria-label={t.breadcrumb}>
             <CurtainLink href="/" className="crumb-home">
-              <img className="avatar xs" src="/img/avatar-5989.jpg" alt="" aria-hidden="true" />
+              <img className="avatar xs" src="/img/avatar-4032.jpg" alt="" aria-hidden="true" />
               <span className="crumb-name">{site.name}</span>
             </CurtainLink>
             {crumb && (
@@ -42,26 +47,32 @@ export function TopBar({
           </nav>
         )}
         <div className="topbar-actions">
-          {cv && (
-            <a className="text-link hide-sm" href={cv.href} target="_blank" rel="noreferrer">
-              CV <ExArrow />
-            </a>
+          {actions ?? (
+            <>
+              {cv && (
+                <a className="text-link hide-sm" href={cv.href} target="_blank" rel="noreferrer">
+                  CV <ExArrow />
+                </a>
+              )}
+              <ul className="topbar-social" aria-label={t.links}>
+                {site.links.map((l) => {
+                  const Icon = l.label === "LinkedIn" ? LinkedIn : l.label === "GitHub" ? GitHub : null;
+                  return (
+                    Icon && (
+                      <li key={l.label}>
+                        <a className="bar-icon" href={l.href} target="_blank" rel="noreferrer" aria-label={l.label}>
+                          <Icon />
+                        </a>
+                      </li>
+                    )
+                  );
+                })}
+                <li>
+                  <ContactButton email={site.email} label={t.contact} copied={t.emailCopied} />
+                </li>
+              </ul>
+            </>
           )}
-          <ul className="topbar-social" aria-label={t.links}>
-            {site.links.map((l) => {
-              const Icon = l.label === "LinkedIn" ? LinkedIn : l.label === "GitHub" ? GitHub : null;
-              return (
-                Icon && (
-                  <li key={l.label}>
-                    <a className="social-icon" href={l.href} target="_blank" rel="noreferrer" aria-label={l.label}>
-                      <Icon />
-                    </a>
-                  </li>
-                )
-              );
-            })}
-          </ul>
-          <ContactButton email={site.email} label={t.contact} copied={t.emailCopied} />
         </div>
       </div>
     </header>
@@ -71,7 +82,7 @@ export function TopBar({
 export function Profile({ t }: { t: UI }) {
   return (
     <div className="profile">
-      <img className="avatar lg" src="/img/avatar-5989.jpg" alt="" aria-hidden="true" />
+      <img className="avatar lg" src="/img/avatar-4032.jpg" alt="" aria-hidden="true" />
       <p className="profile-id">{site.name}</p>
       <h1 className="profile-bio">{t.bio}</h1>
       <ul className="pills" aria-label={t.tools}>
@@ -82,15 +93,6 @@ export function Profile({ t }: { t: UI }) {
         ))}
       </ul>
       <p className="profile-loc">{t.basedIn}</p>
-      <ul className="profile-links" aria-label={t.links}>
-        {site.links.map((l) => (
-          <li key={l.label}>
-            <a className="text-link" href={l.href} target="_blank" rel="noreferrer">
-              {l.label} <ExArrow />
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

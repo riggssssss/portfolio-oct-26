@@ -1,30 +1,19 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Check, Mail } from "./Icons";
+import { useEffect, useRef, useState } from "react";
+import { CheckLine, MailLine } from "./Icons";
 
-/** El botón de Contacto de la barra: copia el correo y cambia a "Email copiado"
- *  con una transición suave: la pastilla se ensancha y la palabra nueva sube
- *  desde abajo saliendo de un desenfoque, como la pastilla de "Copy". Sin permiso
- *  de portapapeles, abre el correo. En móvil es solo el sobre, que pasa a un check. */
+/** El correo de la barra: un sobre de trazo fino, como LinkedIn y GitHub. Copia
+ *  el correo y el sobre pasa a un check que sube desde abajo saliendo de un
+ *  desenfoque. Sin permiso de portapapeles, abre el correo. */
 export function ContactButton({ email, label, copied }: { email: string; label: string; copied: string }) {
   const [done, setDone] = useState(false);
-  const box = useRef<HTMLSpanElement>(null);
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  // El ancho de cada etiqueta, para que la pastilla crezca en vez de saltar.
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const [a, b] = el.querySelectorAll<HTMLElement>(".contact-label");
-    el.style.setProperty("--w-idle", `${a.offsetWidth}px`);
-    el.style.setProperty("--w-done", `${b.offsetWidth}px`);
-  }, [label, copied]);
-
   return (
     <a
-      className="btn primary contact-btn"
+      className="bar-icon contact-btn"
       href={`mailto:${email}`}
       aria-label={label}
       data-done={done || undefined}
@@ -41,15 +30,9 @@ export function ContactButton({ email, label, copied }: { email: string; label: 
         timer.current = window.setTimeout(() => setDone(false), 2000);
       }}
     >
-      <span ref={box} className="contact-labels">
-        <span className="contact-label">{label}</span>
-        <span className="contact-label" aria-hidden={!done}>
-          {copied}
-        </span>
-      </span>
       <span className="contact-icon" aria-hidden="true">
-        <Mail />
-        <Check />
+        <MailLine />
+        <CheckLine />
       </span>
       <span className="sr-only" aria-live="polite">
         {done ? copied : ""}

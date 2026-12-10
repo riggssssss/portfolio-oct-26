@@ -29,7 +29,7 @@ export function CurtainLink({ href, prefetch = true, ...rest }: ComponentProps<t
         // El parallax de la página nueva va en su propio atributo: se quita después del telón.
         clearTimeout(revealTimer);
         root.dataset.reveal = dir;
-        revealTimer = setTimeout(() => delete root.dataset.reveal, 1750); // ya acabado (0.9s) y con el telón fuera
+        revealTimer = setTimeout(() => delete root.dataset.reveal, 1750); // ya acabado (1.1s) y con el telón fuera
         // La página que se va mueve su capa (la columna del feed o la imagen grande);
         // su recorte necesita saber dónde está para seguir el borde del telón al píxel.
         const layer = document.querySelector(dir === "up" ? ".layout:not(.cs) > .main" : ".cs-hero")?.getBoundingClientRect();
