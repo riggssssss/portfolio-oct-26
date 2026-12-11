@@ -1,6 +1,7 @@
 import type { HairlineName, Media as MediaT, Section } from "@/lib/posts";
 import type { Lang, UI } from "@/lib/i18n";
 import { BrandSheets } from "./BrandSheets";
+import { FigmaFile } from "./FigmaFile";
 import { Hairline } from "./Hairline";
 import { Media } from "./Media";
 import { Race } from "./Race";
@@ -67,18 +68,31 @@ function Figure({ m, label, quiet }: { m: MediaT; label?: string; quiet?: boolea
 /** `lead`: el capítulo se compone como la cabecera (petición del usuario): el titular
  *  justo encima de la imagen, el texto debajo a todo lo ancho y, después, los puntos.
  *  Solo si el capítulo trae una imagen suelta (sin pasos). */
-export function CaseSection({ s, lang, t, lead }: { s: Section; lang: Lang; t: UI; lead?: boolean }) {
+export function CaseSection({ s, lang, t, lead, sub }: { s: Section; lang: Lang; t: UI; lead?: boolean; sub?: boolean }) {
   const FIGURE_LABEL = lang === "es" ? FIGURE_LABEL_ES : FIGURE_LABEL_EN;
-  if (s.layout === "editorial") return <Editorial s={s} lang={lang} />;
+  // Un capítulo con partes: su titular y, debajo, cada parte con el suyo, más pequeño.
+  if (s.sub)
+    return (
+      <section id={s.id} className="cs-section cs-part" aria-labelledby={`h-${s.id}`}>
+        <h2 id={`h-${s.id}`} className="cs-h2">
+          {s.heading ?? s.title}
+        </h2>
+        {s.sub.map((x) => (
+          <CaseSection key={x.id} s={x} lang={lang} t={t} sub />
+        ))}
+      </section>
+    );
+  if (s.layout === "editorial") return <Editorial s={s} lang={lang} sub={sub} />;
+  const H = sub ? "h3" : "h2";
   const leadMedia = (lead || s.layout === "lead") && s.media && !s.steps ? s.media : undefined;
   const figured = s.columns || s.points?.some((pt) => pt.figure);
   const figuredStats = s.stats?.some((st) => st.figure);
   return (
     <section id={s.id} className={leadMedia ? "cs-section cs-lead" : "cs-section"} aria-labelledby={`h-${s.id}`}>
       <div className="cs-chapter">
-        <h2 id={`h-${s.id}`} className="cs-h2">
+        <H id={`h-${s.id}`} className={sub ? "cs-h3" : "cs-h2"}>
           {s.heading ?? s.title}
-        </h2>
+        </H>
         {leadMedia && <Figure m={leadMedia} label={leadMedia.figure && FIGURE_LABEL[leadMedia.figure]} quiet />}
         <div className="cs-chapter-body">
           {s.body.map((p, k) => (
@@ -163,12 +177,16 @@ export function CaseSection({ s, lang, t, lead }: { s: Section; lang: Lang; t: U
 /** Capítulo editorial (petición del usuario): el titular, el texto en dos columnas
  *  y una sola fila de imagen, a lo ancho. Con `after`, por parejas: dos columnas,
  *  cada una con su imagen y, debajo, su párrafo. */
-function Editorial({ s, lang }: { s: Section; lang: Lang }) {
+function Editorial({ s, lang, sub }: { s: Section; lang: Lang; sub?: boolean }) {
+  const H = sub ? "h3" : "h2";
   return (
-    <section id={s.id} className="cs-section cs-ed" aria-labelledby={`h-${s.id}`}>
-      <h2 id={`h-${s.id}`} className="cs-h2">
-        {s.heading ?? s.title}
-      </h2>
+    // `heading: ""`: sin titular a la vista; la sección se nombra con su título.
+    <section id={s.id} className="cs-section cs-ed" {...(s.heading === "" ? { "aria-label": s.title } : { "aria-labelledby": `h-${s.id}` })}>
+      {s.heading !== "" && (
+        <H id={`h-${s.id}`} className={sub ? "cs-h3" : "cs-h2"}>
+          {s.heading ?? s.title}
+        </H>
+      )}
       {s.after ? (
         // Por parejas: cada imagen, con su párrafo debajo (media → body[0], after → body[1]).
         <div className="cs-ed-cols cs-ed-pairs">
@@ -197,7 +215,7 @@ function Editorial({ s, lang }: { s: Section; lang: Lang }) {
                   <h3 className="cs-stack-label">{g.label}</h3>
                   <dl>
                     {g.items.map((x) => (
-                      <div key={x.name}>
+                      <div key={x.role}>
                         <dt>{x.name}</dt>
                         <dd>{x.role}</dd>
                       </div>
@@ -208,7 +226,7 @@ function Editorial({ s, lang }: { s: Section; lang: Lang }) {
               ))}
             </div>
           )}
-          {s.brand ? <BrandSheets lang={lang} /> : s.media && <Figure m={s.media} quiet />}
+          {s.figma ? <FigmaFile lang={lang} /> : s.brand ? <BrandSheets lang={lang} /> : s.media && <Figure m={s.media} quiet />}
           {s.note && <p className="cs-p cs-note">{s.note}</p>}
         </>
       )}

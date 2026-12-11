@@ -54,28 +54,35 @@ export function TopBar({
                   CV <ExArrow />
                 </a>
               )}
-              <ul className="topbar-social" aria-label={t.links}>
-                {site.links.map((l) => {
-                  const Icon = l.label === "LinkedIn" ? LinkedIn : l.label === "GitHub" ? GitHub : null;
-                  return (
-                    Icon && (
-                      <li key={l.label}>
-                        <a className="bar-icon" href={l.href} target="_blank" rel="noreferrer" aria-label={l.label}>
-                          <Icon />
-                        </a>
-                      </li>
-                    )
-                  );
-                })}
-                <li>
-                  <ContactButton email={site.email} label={t.contact} copied={t.emailCopied} />
-                </li>
-              </ul>
+              <SocialLinks t={t} />
             </>
           )}
         </div>
       </div>
     </header>
+  );
+}
+
+/** LinkedIn, GitHub y el correo, como iconos: en la barra y en la firma del case study. */
+export function SocialLinks({ t }: { t: UI }) {
+  return (
+    <ul className="topbar-social" aria-label={t.links}>
+      {site.links.map((l) => {
+        const Icon = l.label === "LinkedIn" ? LinkedIn : l.label === "GitHub" ? GitHub : null;
+        return (
+          Icon && (
+            <li key={l.label}>
+              <a className="bar-icon" href={l.href} target="_blank" rel="noreferrer" aria-label={l.label}>
+                <Icon />
+              </a>
+            </li>
+          )
+        );
+      })}
+      <li>
+        <ContactButton email={site.email} label={t.contact} copied={t.emailCopied} />
+      </li>
+    </ul>
   );
 }
 

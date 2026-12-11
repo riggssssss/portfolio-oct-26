@@ -1,7 +1,7 @@
 import { CurtainLink } from "@/components/CurtainLink";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getPost, posts } from "@/lib/posts";
+import { feedOrder, getPost, posts } from "@/lib/posts";
 import { site } from "@/lib/site";
 import { localize } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
@@ -12,6 +12,9 @@ import { ProjectLink } from "@/components/ProjectLink";
 import { Media } from "@/components/Media";
 import { Carousel } from "@/components/Carousel";
 import { CaseSection } from "@/components/CaseSection";
+import { Colophon } from "@/components/Colophon";
+import { Flor } from "@/components/Flor";
+import { NextCase } from "@/components/NextCase";
 import { Toc } from "@/components/Toc";
 import { PostStats } from "@/components/PostStats";
 import { CopyEmail } from "@/components/Social";
@@ -37,6 +40,10 @@ export default async function PostPage({ params }: Props) {
   const t = await getUi(lang);
   const loc = localize(found, lang);
   const post = { ...loc, sections: orderSections(loc.sections, await getView()) };
+
+  // El siguiente en el orden del feed; tras el último, el primero.
+  const at = feedOrder.findIndex((p) => p.slug === found.slug);
+  const next = feedOrder.length > 1 ? localize(feedOrder[(at + 1) % feedOrder.length], lang) : undefined;
 
   // El primer paso del índice es la cabecera (título, imagen, descripción), en todos los proyectos.
   const aside = (
@@ -115,22 +122,17 @@ export default async function PostPage({ params }: Props) {
           ))}
         </article>
 
-        {/* El cierre: "Hablemos" en gris y el correo en grande, que
-            se copia al pulsarlo; debajo, la frase y el enlace para escribir. */}
-        <section className="cs-section cs-contact" aria-labelledby="contact-title">
-          <h2 id="contact-title" className="cs-contact-title">
-            {t.letsTalk}
-          </h2>
-          <CopyEmail email={site.email} className="cs-contact-email" t={t} />
-          <div className="cs-contact-foot">
-            <p>{t.contactText}</p>
-            <a className="text-link" href={`mailto:${site.email}`}>
-              {t.sendEmail}
-              <ExArrow />
-            </a>
-          </div>
-        </section>
+        <div className="cs-end">
+          {/* El dibujo del pie, detrás, con el fondo del siguiente proyecto. */}
+          {next?.foot && <Flor bg={next.foot} />}
+          {/* El cierre: el correo en grande, que se copia al pulsarlo; debajo, la última línea. */}
+          <section className="cs-section cs-contact" aria-label={t.letsTalk}>
+            <CopyEmail email={site.email} className="cs-contact-email" t={t} />
+            <Colophon t={t} current={found.slug} />
+          </section>
+        </div>
       </Layout>
+      {next && <NextCase key={next.slug} post={next} label={t.nextCase} />}
     </>
   );
 }

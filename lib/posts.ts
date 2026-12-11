@@ -54,6 +54,9 @@ export type Section = {
   media?: Media;
   /** Una segunda imagen, debajo de la principal. */
   after?: Media;
+  /** Las partes de un capítulo: se ven dentro de él, con titulares más pequeños, y en el
+   *  índice solo aparece el capítulo. */
+  sub?: Section[];
   /** Miniaturas con pie bajo la imagen principal (o en su lugar). */
   gallery?: Media[];
   /** `figure`: una figura de Hairline de /public/hairline que lo ilustra. Si
@@ -78,6 +81,8 @@ export type Section = {
   /** Capítulo editorial: en lugar de imagen, las láminas de identidad de Blumna,
    *  hechas en código (ver `BrandSheets`). */
   brand?: boolean;
+  /** El archivo de Figma dibujado en código (components/FigmaFile.tsx). */
+  figma?: boolean;
   /** Un comentario personal bajo la imagen (capítulo editorial). */
   note?: string;
   /** Capítulo editorial técnico: las tecnologías por grupos, cada grupo una columna con
@@ -100,6 +105,8 @@ export type Post = {
   media: Media[];
   /** Primera imagen dentro del case study, si no es la de la tarjeta (`media`), que se queda en el feed. */
   hero?: Media;
+  /** El dibujo del pie del caso anterior: el fondo de este proyecto, que se ve a través de sus rayas (valor de `background`). */
+  foot?: string;
   sections: Section[];
 };
 
@@ -109,6 +116,7 @@ const allPosts: Post[] = [
     // Android), más lo que contó Adrián (2026-10-25). Diseño y desarrollo, sin URL pública aún.
     // Duración por confirmar. Sin resultados: no hay usuarios ni cifras todavía.
     slug: "note-it",
+    foot: "url(/img/noteit/foot.jpg) center / cover",
     date: "2026-10-25",
     title: "Note it, one field that organises the day",
     caption:
@@ -194,6 +202,8 @@ const allPosts: Post[] = [
     // pedidos y emails (automáticos y manuales) desde la propia plataforma. No mencionar la
     // impresión 3D (petición suya). Duración y fecha, por confirmar.
     slug: "blumna",
+    // El mismo fondo, por su franja con más color: arriba es casi blanco y las rayas no se verían.
+    foot: "url(/img/blumna/bg-v3.jpg) 61% 80% / auto 214%",
     date: "2026-12-09",
     // Primero en el feed (petición de Adrián, 2026-12-09): fijado, y más reciente que Note it.
     pinned: true,
@@ -221,31 +231,19 @@ const allPosts: Post[] = [
     },
     sections: [
       {
-        // La identidad, hecha en código (BrandSheets): las tipografías con su nombre y el logo con la
-        // paleta. Va antes de la idea (petición del usuario).
-        id: "identity",
-        title: "Identity",
-        heading: "An identity of straight lines, where only the logo and the pieces curve",
-        layout: "editorial",
-        brand: true,
-        body: [
-          "Apfel Grotezk carries almost all of the text, in regular for reading and in mittel for the titles of the panels.",
-          "Geist Mono is kept for the product label alone, and apart from the logo there is not a single rounded corner.",
-        ],
-      },
-      {
+        // Abre el caso como contexto, lo que pedía el cliente (orden acordado con el usuario).
         // La filosofía, en palabras de Adrián: piezas maximalistas en una web de un minimalismo
         // exagerado; lo premium, en los cantos rectos; las curvas, solo para el logo y las piezas.
         // El vídeo: tienda-03-catalogo.mp4 entero (el set de fotos, siempre igual).
         id: "idea",
-        title: "The idea",
+        title: "Context",
         heading: "A minimalist website that lets the product stand out",
         // Estructura editorial (petición del usuario): el texto en dos columnas y una sola
         // fila de imagen, el catálogo a lo ancho. Las capturas punto-* siguen en
         // public/img/blumna, sin uso.
         layout: "editorial",
         body: [
-          "The client wanted a commercial, premium interior design brand, one that conveys trust and seriousness from the very first visit to the shop.",
+          "The client started from scratch and wanted to sell online, with a premium brand that conveys trust from the start.",
           "The combination of maximalist pieces and an utterly minimal website places all the attention on the pieces themselves.",
         ],
         // Comentario personal bajo la imagen (petición del usuario).
@@ -258,78 +256,121 @@ const allPosts: Post[] = [
         },
       },
       {
-        // El inicio condensado y su control desde el panel (Escaparate). Imagen fija como la
-        // portada: capturas/panel/17-escaparate.png sobre bg-v3, ancho 94 %, cortada abajo.
-        id: "home",
-        title: "Home",
-        heading: "A home page that brings the whole shop together, managed from the panel",
-        // Por parejas (petición del usuario): el inicio con el vídeo de la portada (el del hero) y el panel
-        // con el Escaparate, cada uno bajo su párrafo.
+        // La identidad, hecha en código (BrandSheets): las tipografías con su nombre y el logo con la
+        // paleta.
+        id: "identity",
+        title: "Identity",
+        heading: "An identity of straight lines, where only the logo and the pieces curve",
         layout: "editorial",
+        brand: true,
         body: [
-          "A catalogue that is still small and growing, gathered in one place so the shop never looks empty.",
-          "From the panel, the client adapts the home to each season.",
+          "Apfel Grotezk carries almost all of the text, in regular for reading and in mittel for the titles of the panels.",
+          "Geist Mono is kept for the product label alone, and apart from the logo there is not a single rounded corner.",
         ],
-        media: {
-          kind: "desktop",
-          tone: "light",
-          alt: "Scrolling Blumna's home page, from the lit Novo lamp down to the footer",
-          // La misma grabación que el hero, a 1280 px (Lanczos): en media columna, Safari
-          // la reduce menos y se ve más nítida.
-          stage: { bg: "/img/blumna/bg-v3.jpg", bleed: true, web: { src: "/img/blumna/home-web-pair.mp4", poster: "/img/blumna/home-web-pair.jpg", ratio: 16 / 9 } },
-        },
-        after: {
-          kind: "desktop",
-          tone: "light",
-          // Compuesta sobre el fondo de la escena de al lado: la ventana centrada en vertical,
-          // el mismo aire arriba, abajo y a la izquierda, saliéndose por la derecha (17-escaparate.png, sin barra lateral).
-          src: "/img/blumna/escaparate-pair.jpg",
-          alt: "The Showcase screen in the panel, with the home's blocks in order, ready to edit",
-        },
       },
+      // Proceso, oculto (petición del usuario, 2026-12-11): sobraba. El archivo de Figma dibujado en
+      // código (FigmaFile, `figma: true`) queda guardado hasta que la tienda esté de verdad en Figma.
       {
-        id: "product",
-        title: "Product page",
-        heading: "The product page",
-        // Editorial (petición del usuario): el texto en dos columnas bajo el titular y,
-        // debajo, el vídeo de la ficha a lo ancho.
-        layout: "editorial",
-        body: [
-          "As in any e-commerce, the product page brings together the colour, the exact dimensions, what is included and the add-to-cart button. I made sure all of it is visible at first glance and never leaves the screen while scrolling.",
-          "The images, large and placed in a centred position, are what I chose to prioritise. They make use of the automatic instinct to scroll, so they can be browsed dynamically and catch attention from the very first moment.",
+        // La tienda, en un solo capítulo con sus partes (`sub`): en el índice cuenta como una.
+        id: "shop",
+        title: "The shop",
+        heading: "Everything in sight, from the home page to the product",
+        body: [],
+        sub: [
+          {
+            // El inicio condensado y su control desde el panel (Escaparate). Imagen fija como la
+            // portada: capturas/panel/17-escaparate.png sobre bg-v3, ancho 94 %, cortada abajo.
+            id: "home",
+            title: "Home",
+            // Sin titular (petición del usuario): va justo bajo el de La tienda.
+            heading: "",
+            // Por parejas (petición del usuario): el inicio con el vídeo de la portada (el del hero) y el panel
+            // con el Escaparate, cada uno bajo su párrafo.
+            layout: "editorial",
+            body: [
+              "A catalogue that is still small and growing, gathered in one place so the shop never looks empty.",
+              "From the panel, the client adapts the home to each season.",
+            ],
+            media: {
+              kind: "desktop",
+              tone: "light",
+              alt: "Scrolling Blumna's home page, from the lit Novo lamp down to the footer",
+              // La misma grabación que el hero, a 1280 px (Lanczos): en media columna, Safari
+              // la reduce menos y se ve más nítida.
+              stage: { bg: "/img/blumna/bg-v3.jpg", bleed: true, web: { src: "/img/blumna/home-web-pair.mp4", poster: "/img/blumna/home-web-pair.jpg", ratio: 16 / 9 } },
+            },
+            after: {
+              kind: "desktop",
+              tone: "light",
+              // Compuesta sobre el fondo de la escena de al lado: la ventana centrada en vertical,
+              // el mismo aire arriba, abajo y a la izquierda, saliéndose por la derecha (17-escaparate.png, sin barra lateral).
+              src: "/img/blumna/escaparate-pair.jpg",
+              alt: "The Showcase screen in the panel, with the home's blocks in order, ready to edit",
+            },
+          },
+          {
+            id: "product",
+            title: "Product page",
+            heading: "The product page",
+            // Editorial (petición del usuario): el texto en dos columnas bajo el titular y,
+            // debajo, el vídeo de la ficha a lo ancho.
+            layout: "editorial",
+            body: [
+              "As in any e-commerce, the product page brings together the colour, the exact dimensions, what is included and the add-to-cart button. I made sure all of it is visible at first glance and never leaves the screen while scrolling.",
+              "The images, large and placed in a centred position, are what I chose to prioritise. They make use of the automatic instinct to scroll, so they can be browsed dynamically and catch attention from the very first moment.",
+            ],
+            media: {
+              kind: "desktop",
+              tone: "light",
+              alt: "A product page, with its photos, measurements and the add-to-cart button",
+              stage: { bg: "/img/blumna/bg-v3.jpg", bleed: true, web: { src: "/img/blumna/novo-web-v2.mp4", poster: "/img/blumna/novo-web-v2.jpg", ratio: 16 / 9 } },
+            },
+          },
+          {
+            // La tienda en el móvil (petición del usuario): por parejas, como el inicio. Grabaciones
+            // del iPhone del 11-12-2026 (ScreenRecording 08-58-28 y 08-59-13), sin barra de estado
+            // ni barra de Safari, a 720 px, y sin los tramos que enseñan "Sobre blumna" o el material.
+            // inicio: 0–7,9 s + 15–33,5 s. ficha: 0–8,3 s (menú, Lámparas, Novo) + 32,1–38,4 s (buscador).
+            id: "mobile",
+            title: "Mobile",
+            heading: "On a phone, the shop feels like a native app",
+            layout: "editorial",
+            body: [
+              "Browsing the home page.",
+              "Browsing the catalogue.",
+            ],
+            media: {
+              kind: "phone",
+              tone: "light",
+              alt: "Scrolling Blumna's home page on a phone, through the lamps and the plant pots",
+              stage: { bg: "/img/blumna/bg-v3.jpg", phone: { src: "/img/blumna/movil-inicio-v2.mp4", poster: "/img/blumna/movil-inicio-v2.jpg", ratio: 720 / 1288 } },
+            },
+            after: {
+              kind: "phone",
+              tone: "light",
+              alt: "Opening the lamps from the menu on a phone, then the Novo lamp",
+              stage: { bg: "/img/blumna/bg-v3.jpg", phone: { src: "/img/blumna/movil-ficha-v2.mp4", poster: "/img/blumna/movil-ficha-v2.jpg", ratio: 720 / 1288 } },
+            },
+          },
+          /* Oculta (petición del usuario, 2026-12-11): los tres ejemplos no le gustaban.
+          {
+            // Microinteracciones (petición del usuario): tres grabaciones de blumna.com, recortadas en
+            // cuadrado, en una sola fila. Sin visitas contadas ni pedidos.
+            id: "interactions",
+            title: "Interactions",
+            heading: "Small gestures that guide the purchase",
+            body: [
+              "I animated what helps the customer decide, so every movement adds a piece of information.",
+            ],
+            columns: true,
+            points: [
+              { title: "The total, on hover", text: "When hovered, the button fills with the chosen colour and shows the total to pay.", media: { kind: "desktop", tone: "light", alt: "Raising the quantity and hovering over the add-to-cart button, which fills with green and shows the total", video: { src: "/img/blumna/micro-compra.mp4", poster: "/img/blumna/micro-compra.jpg" } } },
+              { title: "Pick the light's colour", text: "The colour of the light is chosen in a sheet that opens right by the button, on the same page.", media: { kind: "desktop", tone: "light", alt: "Adding the lamp opens a sheet with four colours for its light", video: { src: "/img/blumna/micro-luz.mp4", poster: "/img/blumna/micro-luz.jpg" } } },
+              { title: "The piece, in use", text: "In the catalogue, hovering shows the piece in a real space and reveals the save button.", media: { kind: "desktop", tone: "light", alt: "Hovering over the lamp in the catalogue swaps its photo for one of someone holding it lit", video: { src: "/img/blumna/micro-cat.mp4", poster: "/img/blumna/micro-cat.jpg" } } },
+            ],
+          },
+          */
         ],
-        media: {
-          kind: "desktop",
-          tone: "light",
-          alt: "A product page, with its photos, measurements and the add-to-cart button",
-          stage: { bg: "/img/blumna/bg-v3.jpg", bleed: true, web: { src: "/img/blumna/novo-web-v2.mp4", poster: "/img/blumna/novo-web-v2.jpg", ratio: 16 / 9 } },
-        },
-      },
-      {
-        // La tienda en el móvil (petición del usuario): por parejas, como el inicio. Grabaciones
-        // del iPhone del 11-12-2026 (ScreenRecording 08-58-28 y 08-59-13), sin barra de estado
-        // ni barra de Safari, a 720 px, y sin los tramos que enseñan "Sobre blumna" o el material.
-        // inicio: 0–7,9 s + 15–33,5 s. ficha: 0–8,3 s (menú, Lámparas, Novo) + 32,1–38,4 s (buscador).
-        id: "mobile",
-        title: "Mobile",
-        heading: "On a phone, the shop feels like a native app",
-        layout: "editorial",
-        body: [
-          "Browsing the home page.",
-          "Browsing the catalogue and a product page.",
-        ],
-        media: {
-          kind: "phone",
-          tone: "light",
-          alt: "Scrolling Blumna's home page on a phone, through the lamps and the plant pots",
-          stage: { bg: "/img/blumna/bg-v3.jpg", phone: { src: "/img/blumna/movil-inicio-v2.mp4", poster: "/img/blumna/movil-inicio-v2.jpg", ratio: 720 / 1288 } },
-        },
-        after: {
-          kind: "phone",
-          tone: "light",
-          alt: "Opening the lamps from the menu on a phone, then the Novo lamp",
-          stage: { bg: "/img/blumna/bg-v3.jpg", phone: { src: "/img/blumna/movil-ficha-v2.mp4", poster: "/img/blumna/movil-ficha-v2.jpg", ratio: 720 / 1288 } },
-        },
       },
       /* Oculta (petición del usuario, 2026-12-11): faltan capturas de los datos guardados y del pago.
       {
@@ -362,7 +403,7 @@ const allPosts: Post[] = [
         // y un correo en cada cambio (server/mail.ts). Los dos correos, generados en local con la
         // plantilla real y un pedido de muestra; no se envió nada.
         id: "tracking",
-        title: "Tracking",
+        title: "After the purchase",
         heading: "Every order, followed step by step",
         layout: "editorial",
         body: [
@@ -380,7 +421,7 @@ const allPosts: Post[] = [
         // Las analíticas del panel, que es lo que se ve en el vídeo (panel-06-analiticas.mp4 entero).
         // El chatbot queda en segundo plano: no hay grabación del chat.
         id: "assistant",
-        title: "Analytics",
+        title: "Panel",
         // Dos columnas de texto (petición del usuario) y la grabación debajo, a lo ancho.
         layout: "editorial",
         heading: "The shop's data, with an assistant that explains it",
@@ -397,6 +438,7 @@ const allPosts: Post[] = [
           stage: { bg: "/img/blumna/bg-v3.jpg", bleed: true, web: { src: "/img/blumna/analiticas-web.mp4", poster: "/img/blumna/analiticas-web.jpg", ratio: 16 / 9 } },
         },
       },
+      /* Oculta (acordado con el usuario, 2026-12-11): repetía Panel y Tras la compra.
       {
         // Lo que hay detrás de la tienda, según Adrián. Sin cifras: no hay resultados todavía.
         id: "platform",
@@ -414,12 +456,13 @@ const allPosts: Post[] = [
           { title: "Emails", text: "Automated notifications at each key step, manual messages from the panel, and further types in development.", figure: "rack" },
         ],
       },
+      */
       {
         // Lo técnico (petición del usuario), para quien lo lea como frontend. Tecnologías y
         // decisiones sacadas del código de la tienda (package.json, server/stripe.ts,
         // server/account.ts, server/mail.ts, src/shop), solo leído.
         id: "stack",
-        title: "Stack",
+        title: "Under the hood",
         heading: "React and TypeScript at the front, Supabase and Stripe behind",
         layout: "editorial",
         body: [],
@@ -432,7 +475,7 @@ const allPosts: Post[] = [
               { name: "Vite", role: "Build" },
               { name: "Lenis", role: "Smooth scrolling" },
             ],
-            text: "Everything is written in TypeScript, from the interface to the server. I serve every image in WebP and load it only when it comes into view, so the shop stays fast on a phone. The cover image is requested before anything else, and Lenis smooths the scrolling so moving through the catalogue feels fluid.",
+            text: "I used no templates. Everything is written in TypeScript, from the interface to the server. I serve every image in WebP and load it only when it comes into view, so nothing is downloaded before it is needed. The cover image is requested with priority, and Lenis smooths the scrolling so moving through the catalogue feels fluid.",
           },
           {
             label: "Back end and services",
@@ -444,6 +487,29 @@ const allPosts: Post[] = [
             ],
             text: "Behind it runs a server I wrote in TypeScript on Node, deployed on Vercel. Orders, customer accounts and visits are stored in a Supabase PostgreSQL database closed to the browser, so only the server can read them. Payments go through Stripe with a signed webhook and Resend sends the emails.",
           },
+          {
+            // Lighthouse 12 sobre blumna.com, 11-12-2026, modo ordenador, mediana de siete pasadas. El
+            // móvil salió en 63 con 6,9 s: no se enseña hasta que la tienda sirva la portada más pequeña.
+            label: "Performance on desktop",
+            items: [
+              { name: "96 / 100", role: "Performance" },
+              { name: "100 / 100", role: "Accessibility" },
+              { name: "100 / 100", role: "Best practices" },
+              { name: "1.2 s", role: "Main image load" },
+            ],
+            text: "I measured the shop on a computer with Lighthouse, Google's audit tool. The main image appears in just over a second and nothing shifts while the page loads. Accessibility and best practices reach the top score in the automated checks.",
+          },
+        ],
+      },
+      {
+        // Lo que falta. La causa es real (Lighthouse en móvil, 63 y 6,9 s); la nota no se enseña.
+        id: "reflection",
+        title: "Reflection",
+        heading: "The next step is a faster shop on phones",
+        layout: "editorial",
+        body: [
+          "On a phone, the shop loads more slowly than I would like, because the cover photo is too heavy and starts to download late. Fixing it is the first thing I want to improve.",
+          "The panel is ready to record how each customer browses. That data will show which decisions work and which need another look, once the shop starts selling.",
         ],
       },
     ],
@@ -558,6 +624,11 @@ const allPosts: Post[] = [
 
 export const posts = allPosts.filter((p) => !p.hidden);
 
+/** El orden del feed: los fijados primero y, después, por fecha. */
+export const feedOrder = [...posts].sort(
+  (a, b) => Number(!!b.pinned) - Number(!!a.pinned) || b.date.localeCompare(a.date),
+);
+
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 
 export function formatDate(iso: string) {
@@ -565,3 +636,6 @@ export function formatDate(iso: string) {
     .format(new Date(iso + "T12:00:00"))
     .replace(".", "");
 }
+
+/** "Blumna" de "Blumna, interior design e-commerce". */
+export const shortTitle = (p: Post) => p.title.split(",")[0];

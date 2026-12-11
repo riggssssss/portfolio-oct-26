@@ -44,6 +44,7 @@
   --gap-chapter: clamp(128px, 13vw, 192px); /* capítulo → capítulo en el case study */
   --gap-section: clamp(72px, 9vw, 128px); /* contenido → pie de página */
   --radius: 6px;
+  --next-w: clamp(212px, 19vw, 300px); /* el siguiente caso, flotando al final del case study */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-curtain: cubic-bezier(0.16, 1, 0.3, 1); /* solo el telón: arranca rápido y resbala largo hasta parar */
   --reveal-d: 120px; /* cuánto viajan las capas con el telón */
@@ -706,13 +707,6 @@ svg {
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
-.post-title a {
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  transition: background-size 0.35s var(--ease-out);
-}
-.post-title a:hover {
-  background-size: 100% 1px;
-}
 /* Pie del post: la descripción a la izquierda, a todo lo ancho, y debajo la ficha
    (rol · plataforma), en cualquier ancho (decisión del usuario). */
 .post-foot {
@@ -1339,7 +1333,7 @@ svg {
   .toc-now-title > span {
     animation: none !important;
   }
-  .toc-now-out {
+  .toc-now-title > .toc-now-out {
     display: none;
   }
   .toc-menu li,
@@ -1442,6 +1436,19 @@ html[data-reveal="down"] .feed .media > svg {
   line-height: 1.15;
   letter-spacing: -0.01em;
   text-wrap: pretty;
+}
+/* Las partes de un capítulo (La tienda): titular al tamaño del texto, en tinta, y menos
+   aire entre ellas que entre capítulos. */
+.cs-h3 {
+  font-size: var(--fs-body);
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+.cs-part > .cs-section {
+  margin-top: var(--gap-item);
+}
+.cs-part > .cs-h2 + .cs-section {
+  margin-top: var(--gap-group);
 }
 .cs-p {
   line-height: 1.5;
@@ -1629,6 +1636,13 @@ html[data-reveal="down"] .feed .media > svg {
 .cs-points:has(.media) {
   column-gap: var(--gap-caption);
 }
+/* Con vídeo (microinteracciones): en cuadrado, con aire entre los textos. */
+.cs-points .media:has(video) {
+  aspect-ratio: 1;
+}
+.cs-points:has(.media video) {
+  column-gap: var(--gap-text);
+}
 /* Capítulo editorial (petición del usuario): el texto en dos columnas bajo el
    titular, un párrafo en cada una, de largo parecido para que acaben a la par;
    debajo, una sola fila de imagen. */
@@ -1640,6 +1654,18 @@ html[data-reveal="down"] .feed .media > svg {
 }
 .cs-ed-cols .cs-p + .cs-p {
   margin-top: 0;
+}
+/* Justificado (petición del usuario), solo mientras el texto está en dos columnas. Con guiones,
+   para que en columnas estrechas no se abran huecos entre palabras. */
+@media (min-width: 601px) {
+  .cs-ed-cols .cs-p {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    -webkit-hyphenate-limit-before: 3;
+    -webkit-hyphenate-limit-after: 3;
+    hyphenate-limit-chars: 6 3 3;
+  }
 }
 /* Capítulo técnico (petición del usuario): en filas, una por grupo. El nombre del grupo,
    debajo sus cajas en una fila y, debajo, su párrafo. La letra de las cajas, la de la paleta
@@ -1689,6 +1715,112 @@ html[data-reveal="down"] .feed .media > svg {
   .cs-stack dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+/* El archivo de Figma (components/FigmaFile.tsx): una ventana de 1280 × 712 dibujada en
+   código. Todo en --u (1 px de esa ventana), para que escale entera como una imagen. En
+   pantallas estrechas se quitan los paneles y queda el lienzo. */
+.fg-wrap { container-type: inline-size; margin-top: var(--gap-group); }
+.fg { --u: calc(100cqw / 1280); position: relative; aspect-ratio: 1280 / 712; overflow: hidden; border-radius: var(--radius); background: #f5f5f5; color: rgba(0,0,0,.9); font-size: calc(var(--u) * 11); line-height: calc(var(--u) * 16); letter-spacing: calc(var(--u) * .06); }
+.fg::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 1px solid #e6e6e6; border-radius: inherit; pointer-events: none; }
+.fg * { box-sizing: border-box; }
+.fg ul { list-style: none; margin: 0; padding: 0; }
+.fg-i { display: block; flex: none; }
+.fg-ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fg-left, .fg-right { position: absolute; top: 0; bottom: 0; width: calc(var(--u) * 241); background: #fff; display: flex; flex-direction: column; z-index: 2; }
+.fg-left { left: 0; border-right: 1px solid #e6e6e6; }
+.fg-right { right: 0; border-left: 1px solid #e6e6e6; }
+.fg-canvas { position: absolute; top: 0; bottom: 0; left: calc(var(--u) * 241); right: calc(var(--u) * 241); overflow: hidden; background: #f5f5f5; }
+
+/* Lienzo */
+.fg-frame { position: absolute; background: #fff; }
+.fg-frame-in { position: absolute; inset: 0; overflow: hidden; background: #fff; }
+.fg-frame-in img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.fg-frame-name { position: absolute; left: 0; bottom: 100%; max-width: 100%; padding-bottom: calc(var(--u) * 4); color: rgba(0,0,0,.5); white-space: nowrap; }
+.fg-frame.is-sel { outline: calc(var(--u) * 1) solid #0d99ff; }
+.fg-frame.is-sel .fg-frame-name { color: #0d99ff; }
+.fg-h { position: absolute; width: calc(var(--u) * 7); height: calc(var(--u) * 7); background: #fff; border: calc(var(--u) * 1) solid #0d99ff; z-index: 1; }
+.fg-h1 { left: calc(var(--u) * -4); top: calc(var(--u) * -4); }
+.fg-h2 { right: calc(var(--u) * -4); top: calc(var(--u) * -4); }
+.fg-h3 { left: calc(var(--u) * -4); bottom: calc(var(--u) * -4); }
+.fg-h4 { right: calc(var(--u) * -4); bottom: calc(var(--u) * -4); }
+
+/* Estilos y componentes, dibujados con las letras de la tienda */
+.fg-styles { display: grid; grid-template-rows: auto 1fr; gap: calc(var(--u) * 12); height: 100%; padding: calc(var(--u) * 12); }
+.fg-sw { display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--u) * 6); }
+.fg-sw span { display: grid; gap: calc(var(--u) * 3); font-size: calc(var(--u) * 7); line-height: 1.3; color: rgba(0,0,0,.5); }
+.fg-sw i { display: block; height: calc(var(--u) * 32); border-radius: calc(var(--u) * 3); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.fg-type { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: calc(var(--u) * 6); }
+.fg-type span { display: flex; align-items: baseline; gap: calc(var(--u) * 8); font-size: calc(var(--u) * 8); color: rgba(0,0,0,.5); }
+.fg-type b { font-weight: 400; font-size: calc(var(--u) * 30); line-height: 1; color: #171615; }
+.fg-apfel, .fg-btn, .fg-link { font-family: "Blumna Apfel", sans-serif; }
+.fg-mono { font-family: "Blumna Geist Mono", monospace; }
+.fg-comps { display: grid; align-content: center; gap: calc(var(--u) * 12); height: 100%; padding: calc(var(--u) * 14); color: #171615; }
+.fg-comp-row { display: flex; gap: calc(var(--u) * 8); }
+.fg-step { display: flex; align-items: center; gap: calc(var(--u) * 10); padding: calc(var(--u) * 8) calc(var(--u) * 12); border: 1px solid #d9d7d2; font-family: "Blumna Geist Mono", monospace; font-size: calc(var(--u) * 9); color: #96918a; }
+.fg-step b { font-weight: 400; color: #171615; }
+.fg-btn { flex: 1; display: grid; place-items: center; background: #171615; color: #fff; font-family: "Blumna Geist Mono", monospace; font-size: calc(var(--u) * 9); }
+.fg-link { display: flex; justify-content: space-between; padding-bottom: calc(var(--u) * 5); border-bottom: 1px solid #171615; font-size: calc(var(--u) * 10); }
+.fg-link-box { padding: calc(var(--u) * 8) calc(var(--u) * 10); border: 1px solid #e4e2de; color: #4f4b47; }
+
+/* Barra de herramientas: 570 × 48, como la de Figma */
+.fg-tools { position: absolute; left: 50%; bottom: calc(var(--u) * 12); transform: translateX(-50%); display: flex; align-items: center; height: calc(var(--u) * 48); padding: 0 calc(var(--u) * 8); border-radius: calc(var(--u) * 13); background: #fff; box-shadow: 0 0 .5px rgba(0,0,0,.3), 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(0,0,0,.1), 0 calc(var(--u) * 5) calc(var(--u) * 12) rgba(0,0,0,.13); }
+.fg-toolset { display: flex; align-items: center; gap: calc(var(--u) * 3); margin-right: calc(var(--u) * 9); }
+.fg-tool { display: grid; place-items: center; width: calc(var(--u) * 32); height: calc(var(--u) * 32); border-radius: calc(var(--u) * 6); }
+.fg-tool.is-on { background: #518bff; color: #fff; }
+.fg-sep { align-self: stretch; width: 1px; margin-right: calc(var(--u) * 8); background: #e6e6e6; }
+.fg-modes { display: flex; height: calc(var(--u) * 32); border-radius: calc(var(--u) * 6); background: #f5f5f5; color: rgba(0,0,0,.55); }
+.fg-modes span { display: grid; place-items: center; width: calc(var(--u) * 30.5); }
+.fg-modes .is-on { border-radius: calc(var(--u) * 6); background: #fff; color: #1a6bff; box-shadow: inset 0 0 0 1px #e2e2e2; }
+
+/* Panel izquierdo */
+.fg-l-top { display: flex; justify-content: space-between; padding: calc(var(--u) * 14) calc(var(--u) * 14) 0; color: rgba(0,0,0,.9); }
+.fg-l-top span, .fg-ava-set { display: flex; align-items: center; gap: calc(var(--u) * 3); }
+.fg-l-file { padding: calc(var(--u) * 12) calc(var(--u) * 16) calc(var(--u) * 12); }
+.fg-l-file strong { display: flex; align-items: center; gap: calc(var(--u) * 4); font-weight: 600; font-size: calc(var(--u) * 13); line-height: calc(var(--u) * 20); }
+.fg-l-file span { color: rgba(0,0,0,.5); }
+.fg-tabs { display: flex; gap: calc(var(--u) * 4); padding: 0 calc(var(--u) * 8) calc(var(--u) * 10); border-bottom: 1px solid #e6e6e6; }
+.fg-tabs span { padding: calc(var(--u) * 4) calc(var(--u) * 8); border-radius: calc(var(--u) * 5); color: rgba(0,0,0,.5); }
+.fg-tabs .is-on { background: #f5f5f5; color: rgba(0,0,0,.9); font-weight: 600; }
+.fg-l-head { display: flex; justify-content: space-between; align-items: center; padding: calc(var(--u) * 12) calc(var(--u) * 12) calc(var(--u) * 6) calc(var(--u) * 16); font-weight: 600; }
+.fg-l-layers { border-top: 1px solid #e6e6e6; margin-top: calc(var(--u) * 10); }
+.fg-pages li { margin: 0 calc(var(--u) * 8); padding: calc(var(--u) * 5) calc(var(--u) * 8); border-radius: calc(var(--u) * 5); }
+.fg-pages .is-on { background: #f5f5f5; font-weight: 600; }
+.fg-layers { flex: 1; overflow: hidden; }
+.fg-layer { display: flex; align-items: center; gap: calc(var(--u) * 6); height: calc(var(--u) * 28); padding-right: calc(var(--u) * 12); color: rgba(0,0,0,.8); }
+.fg-layer .fg-i { color: rgba(0,0,0,.45); }
+.fg-layer-chev { flex: none; width: calc(var(--u) * 12); }
+.fg-layer.is-sel { background: #e5f4ff; font-weight: 600; }
+.fg-layer.is-comp, .fg-layer.is-comp .fg-i { color: #8638e5; }
+
+/* Panel derecho */
+.fg-r-top { display: flex; justify-content: space-between; align-items: center; padding: calc(var(--u) * 12) calc(var(--u) * 12) calc(var(--u) * 10); }
+.fg-ava { display: grid; place-items: center; width: calc(var(--u) * 24); height: calc(var(--u) * 24); border-radius: 50%; background: #f24822; color: #fff; font-weight: 600; }
+.fg-r-acts { display: flex; align-items: center; gap: calc(var(--u) * 12); }
+.fg-share { padding: calc(var(--u) * 4) calc(var(--u) * 10); border-radius: calc(var(--u) * 5); background: #0d99ff; color: #fff; font-weight: 600; }
+.fg-r-tabs { display: flex; align-items: center; gap: calc(var(--u) * 4); padding: 0 calc(var(--u) * 12) calc(var(--u) * 10) calc(var(--u) * 8); border-bottom: 1px solid #e6e6e6; color: rgba(0,0,0,.5); }
+.fg-r-tabs > span:not(.fg-zoom) { padding: calc(var(--u) * 4) calc(var(--u) * 8); border-radius: calc(var(--u) * 5); }
+.fg-r-tabs .is-on { background: #f5f5f5; color: rgba(0,0,0,.9); font-weight: 600; }
+.fg-zoom { display: flex; align-items: center; gap: calc(var(--u) * 2); margin-left: auto; }
+.fg-sec { display: grid; gap: calc(var(--u) * 8); padding: calc(var(--u) * 11) calc(var(--u) * 12) calc(var(--u) * 12) calc(var(--u) * 16); border-bottom: 1px solid #e6e6e6; }
+.fg-sec-title { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.fg-sec-h, .fg-sec-line { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.fg-sec-line { padding-block: calc(var(--u) * 9); color: rgba(0,0,0,.5); }
+.fg-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 8); }
+.fg-field { display: flex; align-items: center; gap: calc(var(--u) * 8); height: calc(var(--u) * 24); padding: 0 calc(var(--u) * 8); border-radius: calc(var(--u) * 5); background: #f5f5f5; }
+.fg-field-l { color: rgba(0,0,0,.45); }
+.fg-check { display: flex; align-items: center; gap: calc(var(--u) * 8); }
+.fg-check i { display: grid; place-items: center; width: calc(var(--u) * 16); height: calc(var(--u) * 16); border-radius: calc(var(--u) * 4); background: #0d99ff; color: #fff; }
+.fg-paint { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: calc(var(--u) * 1); }
+.fg-paint > .fg-i { margin-left: calc(var(--u) * 8); color: rgba(0,0,0,.5); }
+.fg-field-paint { border-radius: calc(var(--u) * 5) 0 0 calc(var(--u) * 5); }
+.fg-field-paint i { width: calc(var(--u) * 14); height: calc(var(--u) * 14); border-radius: calc(var(--u) * 3); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.fg-field-pct { gap: 0; border-radius: 0 calc(var(--u) * 5) calc(var(--u) * 5) 0; }
+.fg-field-pct em { font-style: normal; color: rgba(0,0,0,.45); margin-left: calc(var(--u) * 4); }
+
+@container (max-width: 600px) {
+  .fg { --u: calc(100cqw / 798); aspect-ratio: 798 / 660; }
+  .fg-left, .fg-right { display: none; }
+  .fg-canvas { left: 0; right: 0; }
 }
 /* Comentario personal bajo la imagen, como la descripción de la cabecera. */
 .cs-note {
@@ -1871,23 +2003,87 @@ html[data-reveal="down"] .feed .media > svg {
   scroll-snap-align: start;
 }
 
-/* Cierre del case study: "Hablemos" en gris al tamaño del índice y el correo como
-   titular, tan grande como cabe en la columna; al pasar se subraya desde la
+/* El siguiente caso: una miniatura que flota abajo a la derecha, con su nombre
+   (petición del usuario). */
+.cs-next {
+  position: fixed;
+  z-index: 5;
+  right: var(--gutter);
+  bottom: var(--gutter); /* en la línea de abajo, a la altura del correo */
+  width: var(--next-w);
+  font-size: var(--fs-ui);
+  line-height: 24px;
+  opacity: 0;
+  translate: 0 16px;
+  transition:
+    opacity 0.45s var(--ease-out),
+    translate 0.6s var(--ease-out);
+}
+.cs-next[data-shown] {
+  opacity: 1;
+  translate: none;
+}
+/* En su sitio ya no está la web del proyecto. */
+body:has(.cs-next[data-shown]) .project-link {
+  opacity: 0;
+  visibility: hidden;
+}
+.cs-next .media {
+  aspect-ratio: 3 / 2;
+}
+.cs-next .media img {
+  transition: transform 0.6s var(--ease-out);
+}
+.cs-next:hover .media img {
+  transform: scale(1.03);
+}
+.cs-next-line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gap-caption);
+  margin-top: var(--gap-caption);
+  white-space: nowrap;
+}
+.cs-next-label {
+  color: var(--faint);
+}
+/* Sin columna derecha, sobre una tarjeta blanca, que la flor queda detrás. */
+@media (max-width: 1200px) {
+  .cs-next {
+    right: calc(var(--gutter) - var(--gap-caption));
+    bottom: calc(var(--gutter) - var(--gap-caption));
+    padding: var(--gap-caption);
+    border-radius: calc(var(--radius) + var(--gap-caption));
+    background: var(--bg);
+  }
+}
+@media (max-width: 600px) {
+  .cs-next {
+    width: 196px;
+    bottom: calc(var(--gutter) + 56px + 8.5vw + var(--gap-group) + var(--gap-caption)); /* la línea de abajo, en dos */
+  }
+}
+/* Cierre del case study: solo el correo (petición del usuario), tan grande como cabe en la columna; al pasar se subraya desde la
    izquierda, como el título de un post. Sin regla encima (petición del usuario). */
 .cs-contact {
   container-type: inline-size;
+  /* Lo que el siguiente caso se mete en la columna, más allá de la lateral: el correo
+     encoge para no tocarlo (petición del usuario). */
+  padding-right: max(0px, var(--next-w) - max(160px, (100vw - 1296px) / 2));
 }
-.cs-contact-title {
-  font-size: var(--fs-title);
-  font-weight: var(--w-head);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: var(--faint);
+@media (max-width: 1200px) {
+  .cs-contact {
+    padding-right: calc(var(--next-w) + var(--gap-group)); /* sin columna lateral */
+  }
+}
+@media (max-width: 600px) {
+  .cs-contact {
+    padding-right: 0; /* el siguiente caso va encima del correo */
+  }
 }
 .cs-contact-email {
   position: relative;
   display: block;
-  margin-top: var(--gap-block);
   font-size: min(8.5cqi, 104px); /* ocupa casi todo el ancho de la columna */
   font-weight: var(--w-head);
   line-height: 1;
@@ -1911,14 +2107,100 @@ html[data-reveal="down"] .feed .media > svg {
 .cs-contact-email:focus-visible::after {
   transform: scaleX(1);
 }
-.cs-contact-foot {
+
+/* Bajo el correo, en una fila y en gris claro (petición del usuario): páginas, redes y hora. */
+.cs-sign {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--gap-caption) var(--gap-group);
-  margin-top: var(--gap-block);
+  margin-top: var(--gap-group);
+  font-size: var(--fs-ui);
+  line-height: 24px;
   color: var(--faint);
+}
+.cs-sign-nav {
+  display: flex;
+  gap: var(--gap-text);
+}
+.cs-sign .topbar-social {
+  margin: -8px 0; /* el área de los iconos no estira la fila */
+  gap: 0;
+}
+.cs-sign-time {
+  display: flex;
+  gap: var(--gap-caption);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+.cs-sign-time[data-on] {
+  opacity: 1;
+}
+/* Si no cabe en una, la hora baja a la segunda. */
+@container (max-width: 500px) {
+  .cs-sign {
+    flex-wrap: wrap;
+  }
+  .cs-sign .topbar-social {
+    margin-right: -12px;
+  }
+}
+
+/* El cierre y el dibujo, en la misma celda: el correo abajo del todo, por encima de la flor. */
+.cs-end {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cs-end > * {
+  grid-area: 1 / 1;
+}
+.cs-end .cs-contact {
+  position: relative;
+  align-self: end;
+}
+/* El dibujo del pie (petición del usuario): la flor, en grande y cortada por el borde de abajo.
+   El fondo del siguiente proyecto, tal cual (--flor-bg), a rayas. Los huecos, en un azulejo de 9 px
+   enteros: así todas las rayas caen igual en los píxeles y tienen el mismo grosor. Encima, el
+   lienzo blanco con la silueta recortada y animada (Flor.tsx): las rayas no se mueven. */
+.cs-flor {
+  position: relative;
+  width: min(100%, 70.6svh);
+  aspect-ratio: 1960 / 2360;
+  /* Arriba, además, el 12% de su alto, que es lo que recorre el parallax; abajo, hasta el borde
+     de la pantalla. */
+  margin: calc(var(--gap-item) + min(14.5%, 10.2svh)) auto calc(-1 * var(--gutter));
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M-9 9L9 -9M0 9L9 0M0 18L18 0M-9 18L18 -9' stroke='%23fff' stroke-width='4.464'/%3E%3C/svg%3E") 0 0 / 9px 9px,
+    var(--flor-bg);
+  visibility: hidden; /* sin el recorte sería un rectángulo a rayas */
+}
+.cs-flor[data-on] {
+  visibility: visible;
+}
+/* Parallax: sube más despacio que la página, como un fondo, y se asienta al llegar al final.
+   Se mueve entera, rayas incluidas, que dentro de la silueta no se desplazan. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cs-flor {
+      animation: cs-flor-drift linear both;
+      animation-timeline: view();
+      animation-range: entry;
+    }
+  }
+}
+@keyframes cs-flor-drift {
+  from {
+    transform: translateY(-12%);
+  }
+}
+.cs-flor canvas {
+  position: absolute;
+  /* 1px más que el fondo, que no asome por el filo; no por abajo, que alargaría la página */
+  inset: -1px -1px 0;
+  width: calc(100% + 2px);
+  height: calc(100% + 1px);
+  color: var(--bg);
 }
 
 /* ───────── Responsive ───────── */

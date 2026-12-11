@@ -88,8 +88,8 @@ export const es: Record<string, string> = {
     "Recorrido por la portada de Blumna, desde la lámpara Novo encendida hasta el pie",
   "A minimalist website that lets the product stand out":
     "Una web minimalista para que el producto destaque",
-  "The client wanted a commercial, premium interior design brand, one that conveys trust and seriousness from the very first visit to the shop.":
-    "El cliente buscaba una marca de diseño de interior comercial y premium, que transmitiera confianza y seriedad desde la primera visita a la tienda.",
+  "The client started from scratch and wanted to sell online, with a premium brand that conveys trust from the start.":
+    "El cliente partía de cero y quería vender online, con una marca premium que transmitiera confianza y seriedad desde el principio.",
   "The combination of maximalist pieces and an utterly minimal website places all the attention on the pieces themselves.":
     "La combinación del maximalismo de las piezas con una web de un minimalismo absoluto hace que toda la atención recaiga sobre estas.",
   "I have always believed that contrast is what draws the eye to exactly what deserves attention.":
@@ -121,8 +121,6 @@ export const es: Record<string, string> = {
   "Geist Mono is kept for the product label alone, and apart from the logo there is not a single rounded corner.":
     "Geist Mono queda solo para la etiqueta del producto, y fuera del logo no hay ni una esquina redondeada.",
   Home: "Inicio",
-  "A home page that brings the whole shop together, managed from the panel":
-    "Un inicio que reúne toda la tienda y se gestiona desde el propio panel",
   "A catalogue that is still small and growing, gathered in one place so the shop never looks empty.":
     "Un catálogo todavía pequeño, en crecimiento, reunido en un solo lugar para que la tienda no parezca vacía.",
   "From the panel, the client adapts the home to each season.":
@@ -132,7 +130,7 @@ export const es: Record<string, string> = {
   Mobile: "Móvil",
   "On a phone, the shop feels like a native app": "En el móvil, la tienda se siente como una app nativa",
   "Browsing the home page.": "Navegación por la página de inicio.",
-  "Browsing the catalogue and a product page.": "Navegación por el catálogo y la ficha de producto.",
+  "Browsing the catalogue.": "Navegación por el catálogo y la ficha.",
   "Scrolling Blumna's home page on a phone, through the lamps and the plant pots":
     "El inicio de Blumna en el móvil, bajando por las lámparas y las macetas",
   "Opening the lamps from the menu on a phone, then the Novo lamp":
@@ -324,6 +322,36 @@ export const es: Record<string, string> = {
   "Payments": "Pagos",
   "Transactional email": "Correo automático",
   "Hosting": "Alojamiento",
-  "Everything is written in TypeScript, from the interface to the server. I serve every image in WebP and load it only when it comes into view, so the shop stays fast on a phone. The cover image is requested before anything else, and Lenis smooths the scrolling so moving through the catalogue feels fluid.": "Todo está escrito en TypeScript, de la interfaz al servidor. Todas las imágenes están en WebP y se cargan solo cuando aparecen en pantalla, para que la tienda vaya rápida en el móvil. La imagen de portada se pide antes que nada, y Lenis suaviza el scroll para que recorrer el catálogo se sienta fluido.",
+  "I used no templates. Everything is written in TypeScript, from the interface to the server. I serve every image in WebP and load it only when it comes into view, so nothing is downloaded before it is needed. The cover image is requested with priority, and Lenis smooths the scrolling so moving through the catalogue feels fluid.": "No he usado plantillas. Todo está escrito en TypeScript, de la interfaz al servidor. Todas las imágenes están en WebP y se cargan solo cuando aparecen en pantalla, para no descargar nada antes de tiempo. La imagen de portada se pide con prioridad, y Lenis suaviza el scroll para que recorrer el catálogo se sienta fluido.",
   "Behind it runs a server I wrote in TypeScript on Node, deployed on Vercel. Orders, customer accounts and visits are stored in a Supabase PostgreSQL database closed to the browser, so only the server can read them. Payments go through Stripe with a signed webhook and Resend sends the emails.": "Detrás hay un servidor que he escrito en TypeScript sobre Node, desplegado en Vercel. Los pedidos, las cuentas y las visitas se guardan en una base de datos PostgreSQL de Supabase que solo el servidor puede leer. Los pagos pasan por Stripe con un webhook firmado y Resend envía los correos.",
+  "Interactions": "Interacciones",
+  "Small gestures that guide the purchase": "Pequeños gestos que acompañan la compra",
+  "I animated what helps the customer decide, so every movement adds a piece of information.": "He animado lo que ayuda a decidir, de modo que cada movimiento aporta información a quien compra.",
+  "The total, on hover": "El total, al pasar",
+  "When hovered, the button fills with the chosen colour and shows the total to pay.": "Al pasar el cursor, el botón se llena del color elegido y muestra el total según las unidades.",
+  "Pick the light's colour": "La luz, a elegir",
+  "The colour of the light is chosen in a sheet that opens right by the button, on the same page.": "El color de la luz se elige en una hoja que se abre justo al lado del botón, en la misma ficha.",
+  "The piece, in use": "La pieza, en uso",
+  "In the catalogue, hovering shows the piece in a real space and reveals the save button.": "En el catálogo, al pasar el cursor, la pieza se ve en un espacio real y se puede guardar.",
+  "Raising the quantity and hovering over the add-to-cart button, which fills with green and shows the total": "Se sube la cantidad y, al pasar por el botón de añadir al carrito, se llena de verde y muestra el total",
+  "Adding the lamp opens a sheet with four colours for its light": "Al añadir la lámpara se abre una hoja con cuatro colores para su luz",
+  "Hovering over the lamp in the catalogue swaps its photo for one of someone holding it lit": "Al pasar por la lámpara en el catálogo, su foto cambia por otra en la que alguien la sostiene encendida",
+  "Performance on desktop": "Rendimiento en ordenador",
+  "Performance": "Rendimiento",
+  "Accessibility": "Accesibilidad",
+  "Best practices": "Buenas prácticas",
+  "1.2 s": "1,2 s",
+  "Main image load": "Carga de la imagen principal",
+  "I measured the shop on a computer with Lighthouse, Google's audit tool. The main image appears in just over a second and nothing shifts while the page loads. Accessibility and best practices reach the top score in the automated checks.": "He medido la tienda en un ordenador con Lighthouse, la herramienta de auditoría de Google. La imagen principal aparece en poco más de un segundo y nada se mueve mientras carga la página. La accesibilidad y las buenas prácticas llegan a la nota máxima en las pruebas automáticas.",
+  "The shop": "La tienda",
+  "Everything in sight, from the home page to the product": "Todo a la vista, desde el inicio hasta la ficha",
+  "After the purchase": "Tras la compra",
+  Panel: "Panel",
+  "Under the hood": "Por dentro",
+  Reflection: "Reflexión",
+  "The next step is a faster shop on phones": "Lo siguiente es que la tienda cargue más rápido en el móvil",
+  "On a phone, the shop loads more slowly than I would like, because the cover photo is too heavy and starts to download late. Fixing it is the first thing I want to improve.":
+    "En el móvil, la tienda carga más despacio de lo que me gustaría, porque la foto de portada pesa demasiado y empieza a descargarse tarde. Corregirlo es lo primero que quiero mejorar.",
+  "The panel is ready to record how each customer browses. That data will show which decisions work and which need another look, once the shop starts selling.":
+    "El panel ya está preparado para registrar cómo navega cada cliente. Con esos datos sabré qué decisiones funcionan y cuáles revisar, en cuanto la tienda empiece a vender.",
 };

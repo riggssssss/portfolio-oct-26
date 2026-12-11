@@ -18,9 +18,9 @@ export async function getUi(lang: Lang): Promise<UI> {
 }
 
 /** En modo frontend, lo técnico (`stack`) justo después de la cabecera y la identidad
- *  visual (`brand`) al final; el resto, en su orden. */
+ *  visual (`brand`) al final, antes de la reflexión; el resto, en su orden. */
 export function orderSections(sections: Section[], view: View): Section[] {
   if (view !== "frontend") return sections;
-  const rank = (s: Section) => (s.stack ? 0 : s.brand ? 2 : 1);
+  const rank = (s: Section) => (s.stack ? 0 : s.id === "reflection" ? 3 : s.brand ? 2 : 1);
   return [...sections].sort((a, b) => rank(a) - rank(b));
 }

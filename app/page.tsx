@@ -1,4 +1,4 @@
-import { posts } from "@/lib/posts";
+import { feedOrder } from "@/lib/posts";
 import { localize } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { getUi } from "@/lib/view";
@@ -9,10 +9,7 @@ import { LangSwitch } from "@/components/LangSwitch";
 export default async function Home() {
   const lang = await getLang();
   const t = await getUi(lang);
-  const ordered = localize(
-    [...posts].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || b.date.localeCompare(a.date)),
-    lang,
-  );
+  const ordered = localize(feedOrder, lang);
   return (
     <>
       <TopBar t={t} plain lead={<LangSwitch lang={lang} label={t.language} />} />

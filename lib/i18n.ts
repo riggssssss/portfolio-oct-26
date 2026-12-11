@@ -10,6 +10,8 @@ export const ui = {
   en: {
     skip: "Skip to content",
     posts: "Posts",
+    home: "Home",
+    pages: "Pages",
     caseStudy: "Case study",
     allPosts: "All posts",
     sections: "Sections",
@@ -17,9 +19,8 @@ export const ui = {
     role: "Role",
     status: "Status",
     website: "Website",
+    nextCase: "Next case study",
     letsTalk: "Let’s talk",
-    contactText: "Get in touch by email, or copy the address.",
-    sendEmail: "Send an email",
     contact: "Contact",
     view: "View",
     emailCopied: "Email copied",
@@ -48,6 +49,8 @@ export const ui = {
   es: {
     skip: "Saltar al contenido",
     posts: "Publicaciones",
+    home: "Inicio",
+    pages: "Páginas",
     caseStudy: "Caso de estudio",
     allPosts: "Volver",
     sections: "Secciones",
@@ -55,9 +58,8 @@ export const ui = {
     role: "Rol",
     status: "Estado",
     website: "Web",
+    nextCase: "Siguiente caso",
     letsTalk: "Hablemos",
-    contactText: "Contacta por email o copia la dirección.",
-    sendEmail: "Enviar un email",
     contact: "Contacto",
     view: "Ver",
     emailCopied: "Email copiado",
@@ -89,7 +91,7 @@ export type UI = (typeof ui)["en"];
 
 /** Los campos de un post que son texto para leer; el resto (ids, tipos) no se toca. Las rutas
  *  (`src`, `poster`) también pasan por la tabla: una grabación con texto puede tener su versión en español. */
-const TEXT = new Set(["title", "caption", "heading", "body", "note", "text", "alt", "label", "value", "role", "team", "duration", "platform", "status", "said", "got", "src", "poster"]);
+const TEXT = new Set(["title", "name", "caption", "heading", "body", "note", "text", "alt", "label", "value", "role", "team", "duration", "platform", "status", "said", "got", "src", "poster"]);
 
 /** El post en el idioma pedido: cada texto se busca en la tabla inglés → español
  *  (lib/posts.es.ts); lo que no está, se queda como está. */
