@@ -205,7 +205,7 @@ A monochrome of one warm graphite ink thinned across a pure white ground, with o
 **Character:** A friendly, open geometric grotesk that keeps the page conversational and social. The 500 weight gives headings and names just enough presence on a white ground without ever turning loud.
 
 ### Hierarchy
-- **Display** (500, clamp(36px, 3.6vw, 52px), 1.05, -0.03em): the case-study title, set at the exact x of the feed post title so it grows in place on open. One per page.
+- **Display** (500, clamp(36px, 3.6vw, 52px), 1.05, -0.03em): the 404 title only. Since 2026-12-10 the case-study title is set like a feed post title (25px), sitting right on its hero media with role and website on the same baseline to the right in `faint`, separated by space (no middot); the lede goes under the media, as a post caption. Below 1200px it follows the feed order: title, media, lede, then role and website. On open the hero media is centred in the viewport (only the title row stretches; everything below flows normally), and the left index starts with an Overview / Resumen step that points at this header on every project.
 - **Headline** (500, clamp(26px, 2.2vw, 30px), 1.12, -0.02em): chapter headings inside a case study, and the figures in a results list.
 - **Post Title** (500, 25px, 1.15, -0.01em): post titles in the feed (22px under 600px). Hover draws a 1px underline from the left over 0.35s.
 - **Title** (500, 22px, 1.2, -0.005em): the profile bio, which is the home page's h1 (21px under 900px).

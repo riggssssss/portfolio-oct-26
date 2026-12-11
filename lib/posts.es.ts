@@ -10,75 +10,100 @@ export const es: Record<string, string> = {
   "Web · Figma": "Web · Figma",
 
   // Note it
-  "You write it, Note it sorts it": "Tú lo escribes, Note it lo ordena",
-  "For heads that are always full. I designed and built Note it, an iOS and Android app with a single field: you write, say or photograph anything, and it sorts it and shows you only what matters today.":
-    "Para cabezas que siempre van llenas. Diseñé y desarrollé Note it, una app para iOS y Android con un solo campo: escribes, dices o fotografías lo que sea, y ella lo ordena y te enseña solo lo que toca hoy.",
+  "Note it, one field that organises the day":
+    "Note it, un solo campo que organiza el día",
+  "I designed and developed Note it, an iOS and Android app built around a single field. Text, voice or a photo goes in, and the app organises it and shows only what is relevant today.":
+    "Diseñé y desarrollé Note it, una app para iOS y Android construida en torno a un solo campo. Texto, voz o una foto: la app lo organiza y muestra solo lo relevante para hoy.",
   "iOS & Android": "iOS y Android",
-  "Note it's Home: the week, today's three things with their categories, and Tasks and Notes waiting below":
-    "El Inicio de Note it: la semana, las tres cosas de hoy con su categoría y, debajo, Tareas y Notas esperando",
-  "So much to do, and no idea where to start": "Tanto que hacer que no sabes por dónde empezar",
-  "Tasks, notes, errands, plans... there's always so much to do that we don't know where to start. Writing it all down is easy. The hard part comes after.":
-    "Tareas, notas, recados, planes... siempre hay tanto que hacer que no sabemos ni por dónde empezar. Apuntarlo todo es fácil, lo difícil viene después.",
-  "Nothing says what comes first": "Nada te dice qué va primero",
-  "Forty things in one pile, the urgent next to the someday. Nothing tells you which one matters now.":
-    "Cuarenta cosas en una pila, lo urgente junto a lo de algún día. Nada te dice cuál importa ahora.",
-  "You have to sort it all yourself": "Tienes que ordenarlo todo tú",
-  "Your planner gets the important things. The dental floss slips your mind until you're in the bathroom.":
-    "En la agenda va lo importante. El hilo dental se te olvida hasta que entras al baño.",
-  "Your day is in pieces": "Tu día está en trozos",
-  "One app for each thing, and none brings it together simply. Your day ends up in pieces.":
-    "Una app para cada cosa y ninguna que lo junte todo sin líos. Tu día acaba en trozos.",
+  "Note it's Home screen: the week, today's three tasks with their categories, and Tasks and Notes below":
+    "La pantalla de Inicio de Note it: la semana, las tres tareas del día con su categoría y, debajo, Tareas y Notas",
+  "Too many pending items, and no clear place to start":
+    "Demasiados pendientes y ningún punto de partida claro",
+  "Tasks, notes, errands and plans accumulate faster than they can be dealt with. Recording them is simple, but deciding what to do first is where most tools fall short.":
+    "Tareas, notas, recados y planes se acumulan más rápido de lo que se pueden atender. Registrarlos es sencillo, pero decidir por dónde empezar es donde la mayoría de herramientas se quedan cortas.",
+  "No sense of priority":
+    "Sin prioridades",
+  "Urgent and long-term items sit in the same list, with nothing to indicate which one matters now.":
+    "Lo urgente y lo que puede esperar conviven en la misma lista, sin nada que indique qué importa ahora.",
+  "Sorting is left to the user":
+    "Ordenar recae en el usuario",
+  "Important commitments go into the planner, while the smaller ones are easily forgotten.":
+    "Los compromisos importantes acaban en la agenda, y los pequeños se olvidan con facilidad.",
+  "A fragmented day":
+    "Un día fragmentado",
+  "Each type of item lives in a different app, and none of them brings everything together.":
+    "Cada tipo de pendiente vive en una app distinta, y ninguna lo reúne todo.",
   "One field": "Un solo campo",
-  "A single field, and it takes anything": "Un solo campo, y le vale todo",
-  "You don't have to decide where to save it, or remember where you left it. Type it however it comes out, dictate it, or take a photo of a list on paper, and Note it puts it where it belongs.":
-    "No tienes que pensar dónde guardarlo ni acordarte de dónde lo dejaste. Lo escribes como te salga, lo dictas o le haces una foto a una lista en papel, y Note it lo coloca donde tiene que estar.",
-  "You type it, send it, and it lands where it belongs on its own: today, tomorrow or the day you said":
-    "Lo escribes, lo envías y se coloca solo donde toca: para hoy, para mañana o para el día que le dijiste",
-  "Left, new things come in from the field as the day goes on; right, Today with three: finish one and the next comes in":
-    "A la izquierda, lo nuevo entra desde el campo a lo largo del día; a la derecha, Hoy con tres: terminas una y entra la siguiente",
+  "One field that accepts any input":
+    "Un solo campo que acepta cualquier entrada",
+  "There is no need to choose where something belongs or to remember where it was saved. It can be typed freely, dictated or captured from a paper list, and Note it files it in the right place.":
+    "No hace falta decidir dónde va cada cosa ni recordar dónde se guardó. Se puede escribir libremente, dictar o fotografiar una lista en papel, y Note it lo archiva en su lugar.",
+  "An entry is typed and sent, and it is placed automatically: today, tomorrow or on the date given":
+    "Se escribe una entrada, se envía y se coloca sola: hoy, mañana o en la fecha indicada",
+  "On the left, new entries arrive through the field during the day. On the right, Today shows three items, and completing one brings in the next":
+    "A la izquierda, las nuevas entradas llegan por el campo a lo largo del día. A la derecha, Hoy muestra tres tareas, y al completar una entra la siguiente",
   // Las grabaciones de la app, en español
   "/img/noteit/write-en.mp4": "/img/noteit/write-es.mp4",
   "/img/noteit/write-en.jpg": "/img/noteit/write-es.jpg",
   "/img/noteit/today-en.mp4": "/img/noteit/today-es.mp4",
   "/img/noteit/today-en.jpg": "/img/noteit/today-es.jpg",
   "How it thinks": "Cómo piensa",
-  "It thinks the way your head does": "Piensa como tu cabeza",
-  "When you know there's an exam on Friday, you don't just keep the date: you know you should study today. Note it does the same. Its AI reads what you write, works out what it's about and draws out what it means: dates, routines, people, the things you keep coming back to.": "Cuando sabes que el viernes tienes examen, no te quedas solo con la fecha: sabes que hoy te toca estudiar. Note it hace lo mismo. Su IA lee lo que escribes, entiende de qué va y saca lo que implica: fechas, rutinas, personas, aquello sobre lo que vuelves una y otra vez.",
+  "It interprets intent, not only dates":
+    "Interpreta la intención, no solo las fechas",
+  "Knowing there is an exam on Friday implies studying beforehand, not just remembering the date. Note it applies the same reasoning: its AI reads each entry, identifies what it refers to and infers what follows from it, including dates, routines, people and recurring topics.":
+    "Saber que el viernes hay un examen implica estudiar antes, no solo recordar la fecha. Note it aplica el mismo razonamiento: su IA lee cada entrada, identifica a qué se refiere y deduce lo que implica, ya sean fechas, rutinas, personas o temas recurrentes.",
   "Logic exam on Friday": "Examen de lógica el viernes",
   "Study · Logic": "Estudio · Lógica",
   "An exam, on Friday": "Un examen, el viernes",
   "Today: study logic": "Hoy: estudiar lógica",
   "I can't study on Thursdays": "Los jueves no puedo estudiar",
-  "Not a task: a limit": "No es una tarea: es un límite",
-  "Study stops landing on Thursdays": "El estudio deja de caer en jueves",
+  "Not a task, but a constraint":
+    "No es una tarea, sino una restricción",
+  "Study is no longer scheduled on Thursdays":
+    "El estudio deja de programarse los jueves",
   "Need to book the restaurant for my partner's birthday, don't forget": "Tengo que reservar en el restaurante para el cumple de mi pareja, que no se me olvide",
-  "Your partner is Rebeca": "Tu pareja es Rebeca",
-  "Rebeca's birthday is 27 December: you wrote it weeks ago": "Rebeca cumple el 27 de diciembre: lo escribiste hace semanas",
-  "A table is booked ahead: it sets it for 20 December, a week early": "Una mesa se reserva antes: te lo pone para el 20, con una semana de margen",
-  "Less at once": "Mucho en poco",
-  "What looks like a lot, in three things a day":
-    "Lo que parece mucho, en tres cosas al día",
-  "Prepare the client meeting, study for the civil service exams, and everything else. Thinking about it all at once is overwhelming, and in my case there was so much that I'd end up doing nothing.":
-    "Preparar la reunión con el cliente, estudiar para las oposiciones y todo lo demás. Pensarlo todo a la vez agobia, y en mi caso había tanto que acababa por no hacer nada.",
-  "So the app doesn't show you everything at once: out of all you have, it brings forward what matters most today, by date and urgency. The rest waits its turn. Finish one and the next comes in. A little every day, but every day.":
-    "Por eso la app no te lo enseña todo de golpe: de todo lo que tienes, te pone delante lo que más importa hoy, por fecha y urgencia. Lo demás espera su turno. Terminas una y entra la siguiente. Poco cada día, pero cada día.",
+  "Partner identified as Rebeca": "Pareja identificada: Rebeca",
+  "Rebeca's birthday is on 27 December, noted weeks earlier":
+    "El cumpleaños de Rebeca es el 27 de diciembre, anotado semanas antes",
+  "Tables are booked in advance, so it is scheduled for 20 December":
+    "Las mesas se reservan con antelación, así que lo programa para el 20 de diciembre",
+  "Focus":
+    "Foco",
+  "Three priorities a day instead of the full list":
+    "Tres prioridades al día en lugar de la lista completa",
+  "Client meetings, exam preparation and everything else compete for attention at the same time. Seeing it all together is overwhelming, and in my own experience it often led to doing nothing at all.":
+    "Reuniones con clientes, la preparación de oposiciones y todo lo demás compiten a la vez por la atención. Verlo todo junto abruma y, en mi experiencia, a menudo acababa por no hacer nada.",
+  "For that reason, the app does not show everything at once. It brings forward what matters most today, by date and urgency, and the rest waits its turn. When one item is completed, the next takes its place. Steady progress, every day.":
+    "Por eso la app no lo muestra todo a la vez. Destaca lo más importante del día según fecha y urgencia, y el resto espera su turno. Al completar una tarea, la siguiente ocupa su lugar. Un avance constante, cada día.",
 
   // Blumna
-  "You pick, Blumna delivers": "Tú eliges, Blumna te lo trae",
-  "An online shop for interior design pieces. From the product and the branding to the full-stack e-commerce, with its own admin panel and metrics.":
-    "Una tienda online de piezas de diseño de interior. Desde el producto y el branding hasta el e-commerce full stack, con su propio panel y métricas.",
+  "Blumna, interior design e-commerce": "Blumna, e-commerce de interiorismo",
+  "An online shop for interior design pieces. I was responsible for the product, the branding and the full-stack e-commerce, including a custom admin panel and metrics.":
+    "Una tienda online de piezas de diseño de interior. Me encargué del producto, el branding y el e-commerce full stack, con panel de administración y métricas propios.",
   "Product, Branding & Full-stack": "Producto, branding y full stack",
   "Client project": "Proyecto para cliente",
   "Blumna's home page, with the Novo lamp lit up in someone's arms":
     "La portada de Blumna, con la lámpara Novo encendida en brazos de alguien",
   "Scrolling Blumna's home page, from the lit Novo lamp down to the footer":
     "Recorrido por la portada de Blumna, desde la lámpara Novo encendida hasta el pie",
-  "A minimalist web, so the product stands out": "Una web minimalista para que el producto destaque",
-  "The client wanted something commercial, a premium design brand that feels trustworthy from the first visit.":
-    "El cliente buscaba algo comercial, una marca de diseño premium que transmitiera confianza desde la primera visita.",
-  "So I paired the maximalism of the pieces with an almost exaggerated minimalism in the web, so that all the weight and contrast goes to them.":
-    "Así que junté el maximalismo de las piezas con un minimalismo casi exagerado en la web, para que todo el peso y el contraste se lo lleven ellas.",
+  "A minimalist website that lets the product stand out":
+    "Una web minimalista para que el producto destaque",
+  "The client wanted a commercial, premium interior design brand, one that conveys trust and seriousness from the very first visit to the shop.":
+    "El cliente buscaba una marca de diseño de interior comercial y premium, que transmitiera confianza y seriedad desde la primera visita a la tienda.",
+  "The combination of maximalist pieces and an utterly minimal website places all the attention on the pieces themselves.":
+    "La combinación del maximalismo de las piezas con una web de un minimalismo absoluto hace que toda la atención recaiga sobre estas.",
+  "I have always believed that contrast is what draws the eye to exactly what deserves attention.":
+    "Siempre he pensado que el contraste es lo que lleva la mirada justo hacia aquello que merece atención.",
+  "Containers, images and buttons have square corners, and that's where premium shows. Only the logo and the pieces are rounded: against a geometric web they stand out, and nothing else creates visual friction.":
+    "Contenedores, imágenes y botones tienen cantos rectos, y ahí es donde se nota lo premium. Solo el logo y las piezas son redondeados: frente a una web geométrica destacan, y nada más genera fricción visual.",
+  "The motion is calm too. On desktop, smooth scrolling with Lenis and slow, soft transitions, in a dim atmosphere without sudden changes.":
+    "El movimiento también es calmado. En ordenador, scroll suave con Lenis y transiciones lentas y suaves, en un ambiente tenue y sin cambios bruscos.",
   "Square corners": "Cantos rectos",
+  "The Blubi product page: the whole spec panel, with the size options, the quantity box and the add-to-cart button, all square":
+    "La ficha de Blubi: el panel entero, con las tallas, la cantidad y el botón de añadir al carrito, todo con cantos rectos",
+  "The catalogue: the Blubi planters and the Novo lamps, all made of soft curves": "El catálogo: las macetas Blubi y las lámparas Novo, hechas de curvas suaves",
+  "Scrolling down the home page: the lamps section, and a product photo that fades into another on hover":
+    "Bajando por la portada: la sección de lámparas, y una foto de producto que se funde con otra al pasar el ratón",
   "No rounded corners on containers, images or buttons. That's where premium shows.":
     "Sin esquinas redondeadas en contenedores, imágenes ni botones. Ahí es donde se nota lo premium.",
   "Curves for the pieces": "Las curvas, para las piezas",
@@ -88,92 +113,145 @@ export const es: Record<string, string> = {
   "On desktop, smooth scrolling with Lenis and slow, soft transitions, in a dim atmosphere without sudden changes.":
     "En ordenador, scroll suave con Lenis y transiciones lentas y suaves, en un ambiente tenue y sin cambios bruscos.",
   "Blumna's catalogue": "El catálogo de Blumna",
+  Identity: "Identidad",
+  "An identity of straight lines, where only the logo and the pieces curve":
+    "Una identidad de líneas rectas, donde solo el logo y las piezas se curvan",
+  "Apfel Grotezk carries almost all of the text, in regular for reading and in mittel for the titles of the panels.":
+    "Apfel Grotezk lleva casi todo el texto, en regular para la lectura y en mittel para los títulos de los paneles.",
+  "Geist Mono is kept for the product label alone, and apart from the logo there is not a single rounded corner.":
+    "Geist Mono queda solo para la etiqueta del producto, y fuera del logo no hay ni una esquina redondeada.",
   Home: "Inicio",
-  "A home that never feels empty": "Un inicio que nunca se siente vacío",
-  "It's a small shop that's still growing, with few products yet. So the home gathers everything it has in one place, and the shop never feels empty.":
-    "Es una tienda pequeña y en crecimiento, todavía con pocos productos. Así que el inicio reúne todo lo que tiene en un mismo sitio, y la web nunca se siente vacía.",
-  "From the admin panel, the client controls the images, products, texts and the order of each block. The only thing that can't be changed is the visual identity.":
-    "Desde su panel, el cliente controla las imágenes, los productos, los textos y el orden de cada bloque. Lo único que no se puede cambiar es la identidad visual.",
+  "A home page that brings the whole shop together, managed from the panel":
+    "Un inicio que reúne toda la tienda y se gestiona desde el propio panel",
+  "A catalogue that is still small and growing, gathered in one place so the shop never looks empty.":
+    "Un catálogo todavía pequeño, en crecimiento, reunido en un solo lugar para que la tienda no parezca vacía.",
+  "From the panel, the client adapts the home to each season.":
+    "Desde el panel, el cliente adapta el inicio a cada temporada o campaña.",
   "The Showcase screen in the panel, with the home's blocks in order, ready to edit":
     "La pantalla Escaparate del panel, con los bloques del inicio en orden y listos para editar",
+  Mobile: "Móvil",
+  "On a phone, the shop works like an app": "En el móvil, la tienda se usa como una app",
+  "The home page is browsed with one thumb, and each piece has its own photo carousel.":
+    "El inicio se recorre con un solo pulgar, y cada pieza tiene su propio carrusel de fotos.",
+  "From the menu, each category is a tap away, and the search shows recently viewed pieces.":
+    "Desde el menú, cada categoría queda a un toque, y el buscador recuerda las piezas vistas.",
+  "Scrolling Blumna's home page on a phone, through the lamps and the plant pots":
+    "El inicio de Blumna en el móvil, bajando por las lámparas y las macetas",
+  "Opening the lamps from the menu on a phone, then the Novo lamp":
+    "Abriendo las lámparas desde el menú en el móvil, después la lámpara Novo",
+  Account: "Cuenta",
+  "An account that keeps the details for a faster checkout": "Una cuenta que guarda los datos para pagar más rápido",
+  "Customers create their account with Google or with their email, and keep their shipping details in it for the next purchase.":
+    "El cliente crea su cuenta con Google o con su correo, y deja guardados en ella sus datos de envío para la próxima compra.",
+  "When placing the order, those details fill in on their own and express payment comes first, for as little friction as possible.":
+    "Al tramitar el pedido, esos datos se rellenan solos y el pago exprés va primero, para que pagar tenga la mínima fricción.",
+  "The create-account panel, with Google sign-in or name, email and password":
+    "El panel para crear la cuenta, con Google o con nombre, correo y contraseña",
+  "The cart, with free shipping unlocked and the button to place the order":
+    "El carrito, con el envío gratis conseguido y el botón para tramitar el pedido",
+  Tracking: "Seguimiento",
+  "Every order, followed step by step": "Cada pedido, seguido paso a paso",
+  "Customers can create an account, with Google or with their email, that keeps their orders and shipping details for the next purchase.":
+    "El cliente puede crear una cuenta, con Google o con su correo, que guarda sus pedidos y sus datos de envío para la próxima compra.",
+  "In it they see where each order stands, with its tracking number, and every change of status also reaches their inbox automatically.":
+    "En ella ve en qué punto está cada pedido, con su número de seguimiento, y cada cambio de estado le llega también al correo.",
+  "Two of the shop's emails, one confirming the payment and one saying the order is on its way":
+    "Dos correos de la tienda, uno que confirma el pago y otro que avisa de que el pedido va de camino",
   Analytics: "Analíticas",
-  "The shop's figures, in one panel": "Las cifras de la tienda, en un solo panel",
-  "Visitors, purchases and sales, gathered in the panel itself and always up to date.":
-    "Visitas, compras y ventas, reunidas en el propio panel y siempre al día.",
-  "It also has an AI assistant that reads all that data. Ask it why some customers drop off just before paying, and it sums it up in seconds.":
-    "Además, tiene un asistente con IA que lee todos esos datos. Pregúntale por qué hay clientes que abandonan justo antes de pagar, y te lo resume en segundos.",
+  "The shop's data, with an assistant that explains it":
+    "Los datos de la tienda, con un asistente que los explica",
+  "Beyond sales, the panel records how each customer browses, which pieces they look at, where they hesitate and when they leave.":
+    "Más allá de las ventas, el panel registra cómo navega cada cliente, qué piezas mira, en cuáles duda y en qué punto abandona la compra.",
+  "An AI assistant works on that data. Asked something like why some customers abandon checkout, it replies with a summary in seconds.":
+    "Un asistente con IA trabaja sobre esos datos y, ante preguntas como por qué algunos clientes abandonan el pago, responde en segundos.",
+  "It is not enough for a website to work and look good. It should also let the customer be studied in practice, beyond theory, to learn whether a product works, appeals or is priced right.":
+    "No basta con que una web funcione, se vea bien y ya. También debe permitir estudiar al cliente en la práctica, más allá de la teoría, y saber si un producto funciona, si gusta o si se ajusta de precio.",
   "The panel's analytics, with visitors, purchases and sales, and the assistant's button in the corner":
     "Las analíticas del panel, con visitas, compras y ventas, y el botón del asistente en la esquina",
   "Product page": "Producto",
-  "Everything about a piece, on one page": "Todo sobre una pieza, en una sola página",
-  "The photos on one side. On the other, everything needed to decide, like the colour, the exact measurements, what comes with it and the button to add it to the cart.":
-    "A un lado, las fotos. Al otro, todo lo que hace falta para decidir, como el color, las medidas exactas, lo que incluye y el botón para añadirla al carrito.",
+  "The product page":
+    "La ficha de producto",
+  "As in any e-commerce, the product page brings together the colour, the exact dimensions, what is included and the add-to-cart button. I made sure all of it is visible at first glance and never leaves the screen while scrolling.":
+    "Como es habitual en todo e-commerce, la ficha reúne el color, las medidas exactas, lo que incluye y el botón para añadir al carrito. Procuré que todo se viera al primer golpe de vista y que nunca se perdiera de vista al recorrer la página.",
+  "The images, large and placed in a centred position, are what I chose to prioritise. They make use of the automatic instinct to scroll, so they can be browsed dynamically and catch attention from the very first moment.":
+    "Las imágenes, grandes y en una posición centrada, son lo que quise priorizar. Aprovechan el instinto automático de hacer scroll para recorrerlas de forma dinámica y captar la atención del visitante desde el primer momento.",
   "A product page, with its photos, measurements and the add-to-cart button":
     "Una ficha de producto, con sus fotos, medidas y el botón de añadir al carrito",
   Platform: "Plataforma",
-  "Everything behind the shop, built from scratch": "Todo lo que hay detrás, hecho desde cero",
-  "No templates. Every part was designed and built for this business, so it grows at the shop's pace.":
-    "Sin plantillas. Cada parte está diseñada y programada para este negocio, así que crece al ritmo de la tienda.",
+  "The platform behind the shop, built from scratch":
+    "La plataforma detrás de la tienda, construida desde cero",
+  "No templates were used. Every part was designed and developed for this business, so the platform can scale with the shop.":
+    "Sin plantillas. Cada parte se diseñó y desarrolló para este negocio, de modo que la plataforma pueda crecer con la tienda.",
   "Admin panel": "Panel de administración",
   "Orders, products, messages and settings, all in one place.": "Pedidos, productos, mensajes y ajustes, todo en un mismo sitio.",
-  "Own metrics": "Métricas propias",
-  "Its own analytics, to see how customers browse and what they end up buying.":
-    "Analíticas propias, para ver cómo navegan los clientes y qué acaban comprando.",
+  "Custom analytics":
+    "Analíticas propias",
+  "Analytics built in-house, showing how customers browse and what they purchase.":
+    "Analíticas desarrolladas a medida, que muestran cómo navegan los clientes y qué compran.",
   "Customer area": "Área de cliente",
-  "Each customer has an account to follow their orders and refunds.": "Cada cliente tiene su cuenta para seguir sus pedidos y reembolsos.",
+  "Each customer has an account to track orders and refunds.":
+    "Cada cliente dispone de una cuenta para seguir sus pedidos y reembolsos.",
   Emails: "Emails",
-  "Automatic notices at every key moment, manual ones from the panel, and more on the way.":
-    "Avisos automáticos en cada momento clave, manuales desde el panel y más en camino.",
+  "Automated notifications at each key step, manual messages from the panel, and further types in development.":
+    "Notificaciones automáticas en cada paso clave, mensajes manuales desde el panel y nuevos tipos en desarrollo.",
 
   // Mockp
-  "You bring the design, Mockp makes it real": "Tú pones el diseño, Mockp lo hace real",
-  "A mockup is only useful if it looks like yours. I designed and built Mockp, a free gallery with an editor that places your design in seconds, with all the realism it deserves.":
-    "Un mockup solo sirve si parece tuyo. Diseñé y desarrollé Mockp, una galería gratuita con un editor que coloca tu diseño en segundos, con todo el realismo que merece.",
+  "Mockp, realistic mockups in seconds":
+    "Mockp, mockups realistas en segundos",
+  "A mockup is only useful if it suits the design it presents. I designed and developed Mockp, a free gallery with an editor that places a design in seconds, with full realism.":
+    "Un mockup solo es útil si encaja con el diseño que presenta. Diseñé y desarrollé Mockp, una galería gratuita con un editor que coloca un diseño en segundos, con todo su realismo.",
   "Product Design & Development": "Diseño de producto y desarrollo",
   "Personal project": "Proyecto personal",
   "In development": "En desarrollo",
   "[X] months": "[X] meses",
   "Mockp editor: a laptop on a wooden chair, next to the brightness, reflection and screen settings":
     "Editor de Mockp: un portátil sobre una silla de madera, junto a los ajustes de brillo, reflejo y pantalla",
-  "Finding the right mockup was harder than it looked": "Encontrar el mockup adecuado era más difícil de lo que parecía",
-  "Presenting a design should be the easiest step, but it ended up being the one that cost me the most. And always for the same three reasons.":
-    "Presentar un diseño debería ser el paso más sencillo, pero acababa siendo el que más me costaba. Y siempre por los mismos tres motivos.",
-  "Already seen": "Ya vistos",
-  "The most popular mockups show up more and more often, which makes it hard for anything to feel unique.":
-    "Los mockups más populares cada vez se ven más a menudo, y así cuesta que algo se vea único.",
+  "Finding the right mockup was harder than expected":
+    "Encontrar el mockup adecuado era más difícil de lo previsto",
+  "Presenting a design should be the simplest step, yet it consistently took the most effort, for the same three reasons.":
+    "Presentar un diseño debería ser el paso más sencillo, pero era siempre el que más esfuerzo requería, por los mismos tres motivos.",
+  "Overused":
+    "Repetidos",
+  "The most popular mockups appear everywhere, which makes it difficult for any presentation to feel distinctive.":
+    "Los mockups más populares aparecen en todas partes, lo que dificulta que una presentación resulte distintiva.",
   "Trial and error": "Prueba y error",
-  "Setting each one up in Photoshop took several minutes, and the result often fell flat. Something faster was needed.":
-    "Montar cada uno en Photoshop llevaba varios minutos, y muchas veces el resultado no convencía. Hacía falta algo más rápido.",
-  "It didn't feel like me": "No me sentía yo",
-  "On their own, the free ones looked great, but when you put them together… Pinterest, though, knows what I like.":
-    "Sueltos, los gratuitos se veían genial, pero cuando los juntabas… Pinterest sí sabe lo que me gusta.",
+  "Setting each one up in Photoshop took several minutes, and the result was often unconvincing. A faster process was needed.":
+    "Preparar cada uno en Photoshop llevaba varios minutos, y a menudo el resultado no convencía. Hacía falta un proceso más rápido.",
+  "Inconsistent style":
+    "Estilo incoherente",
+  "Individually, free mockups looked good, but together they lacked a coherent style. Pinterest, by contrast, reflected my taste well.":
+    "Por separado, los mockups gratuitos funcionaban, pero juntos carecían de un estilo coherente. Pinterest, en cambio, reflejaba bien mi criterio.",
   "The idea": "La idea",
-  "A mockup gallery you browse like Pinterest": "Una galería de mockups que se explora como Pinterest",
-  "Mockp brings free mockups together in a Pinterest-style gallery. Seeing them side by side shows which ones suit your style, and you can try as many as you like until one feels right.":
-    "Mockp reúne mockups gratuitos en una galería al estilo Pinterest. Al verlos juntos ves cuáles combinan con tu estilo, y puedes probar tantos como quieras hasta que uno te convenza.",
+  "A mockup gallery browsed like Pinterest":
+    "Una galería de mockups que se explora como Pinterest",
+  "Mockp brings free mockups together in a Pinterest-style gallery. Viewing them side by side makes it clear which ones suit a given style, and any number can be tried until one fits.":
+    "Mockp reúne mockups gratuitos en una galería al estilo Pinterest. Verlos juntos deja claro cuáles encajan con cada estilo, y se pueden probar tantos como haga falta hasta dar con el adecuado.",
   "The Pinterest-style gallery, on the web and on a phone": "La galería estilo Pinterest, en la web y en el móvil",
   Editor: "Editor",
-  "A built-in editor, made for this one job": "Un editor integrado, hecho solo para esto",
-  "Upload your design and the editor places it respecting masks, highlights and shadows. It feels real, as if you'd done it in your own Photoshop, but in a matter of seconds.":
-    "Subes tu diseño y el editor lo coloca respetando máscaras, luces y sombras. Parece real, como si lo hubieras hecho en tu propio Photoshop, pero en cuestión de segundos.",
+  "An integrated editor, designed for a single task":
+    "Un editor integrado, diseñado para una sola tarea",
+  "Once a design is uploaded, the editor places it while respecting masks, highlights and shadows. The result is as realistic as working in Photoshop, in a matter of seconds.":
+    "Al subir un diseño, el editor lo coloca respetando máscaras, luces y sombras. El resultado es tan realista como trabajar en Photoshop, en cuestión de segundos.",
   "The Mockp editor: a design placed on a laptop, then the scene recoloured":
     "El editor de Mockp: un diseño colocado en un portátil y, después, la escena con otro color",
   "How it works": "Cómo funciona",
-  "All it takes: the area has to be chroma green": "Solo hace falta una cosa: que la zona sea verde croma",
-  "Every mockup marks the area to replace in chroma green. The editor detects it on its own: nothing to select, nothing to mask.":
-    "Cada mockup marca en verde croma la zona que se sustituye. El editor la detecta solo: nada que seleccionar, nada que enmascarar.",
+  "The only requirement: a chroma green area":
+    "Un único requisito: una zona en verde croma",
+  "Each mockup marks the area to be replaced in chroma green. The editor detects it automatically, with no selection or masking required.":
+    "Cada mockup marca en verde croma la zona que se sustituye. El editor la detecta automáticamente, sin necesidad de seleccionar ni enmascarar.",
   "The Mockp editor: a template is imported and its chroma screen detected, then light and shadow are adjusted":
-    "El editor de Mockp: se importa una plantilla y se detecta su pantalla croma; después, se ajustan luces y sombras",
+    "El editor de Mockp. Se importa una plantilla, se detecta su pantalla croma y después se ajustan luces y sombras",
   "Import the template and detect its chroma area": "Importar la plantilla y detectar su zona croma",
   "Adjust the screen's light and reflection": "Ajustar la luz y el reflejo de la pantalla",
   "Save the mockup": "Guardar el mockup",
-  "Presenting a design is the easy step again": "Presentar un diseño vuelve a ser el paso más sencillo",
-  "Over 150 free mockups, and any of them is ready in ten seconds, without opening Photoshop or drawing a single mask.":
-    "Más de 150 mockups gratuitos, y cualquiera queda listo en diez segundos, sin abrir Photoshop ni dibujar una sola máscara.",
+  "Presenting a design is the simplest step again":
+    "Presentar un diseño vuelve a ser el paso más sencillo",
+  "More than 150 free mockups, each ready in ten seconds, without opening Photoshop or drawing a single mask.":
+    "Más de 150 mockups gratuitos, cada uno listo en diez segundos, sin abrir Photoshop ni dibujar una sola máscara.",
   "Ready in 10 s": "Listo en 10 s",
   "Several minutes": "Varios minutos",
-  "Both clocks run in real time from the moment you reach this section.":
-    "Los dos relojes corren en tiempo real desde que llegas a esta sección.",
+  "Both timers run in real time from the moment this section comes into view.":
+    "Ambos cronómetros corren en tiempo real desde que esta sección entra en pantalla.",
 
   // Design system (ejemplo)
   "A design system for six teams": "Un sistema de diseño para seis equipos",

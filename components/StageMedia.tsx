@@ -32,7 +32,7 @@ export function StageMedia({ stage, alt }: { stage: Stage; alt: string }) {
         </div>
       )}
       {stage.phone && (
-        <div className="stage-phone">
+        <div className="stage-phone" style={stage.phone.ratio ? { aspectRatio: stage.phone.ratio } : undefined}>
           <video src={stage.phone.src} poster={stage.phone.poster} muted loop playsInline preload="metadata" aria-hidden="true" />
         </div>
       )}

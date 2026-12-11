@@ -14,6 +14,7 @@
   --ink-3: #8c8c86; /* cromo del navegador; sin uso desde que no hay barra de scroll */
   --faint: #b2b2ac; /* 2.1:1, claro a petición del usuario; solo texto ≥16px */
   --line: #e8e8e5; /* subrayados, cuadrícula de la vitrina */
+  --edge: rgb(39 39 36 / 0.04); /* filo de las imágenes, casi invisible */
   --fill: #f2f2f0;
 
   --fallback: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -449,6 +450,72 @@ svg {
 .topbar-close {
   margin-right: -14px; /* el borde de la X, no el de su área, en el margen */
 }
+/* Me gusta y visitas, junto a la X (petición del usuario): la voz de la barra, a
+   tamaño de interfaz. El me gusta es una pastilla como las de herramientas, centrada
+   en la fila de 16px y sobresaliendo de ella como las áreas de toque; al marcarlo
+   se tiñe de rojo. Las visitas, en gris claro como EN / ES. */
+.stats {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-text);
+  height: 16px;
+  font-size: var(--fs-ui);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: stats-in 0.5s var(--ease-out) both;
+}
+@keyframes stats-in {
+  from {
+    opacity: 0;
+  }
+}
+.stats-like {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--ink-2);
+  transition:
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    transform 0.15s var(--ease-out);
+}
+@media (hover: hover) {
+  .stats-like:hover {
+    color: var(--ink);
+  }
+}
+.stats-like:active {
+  transform: scale(0.95);
+}
+.stats-like[aria-pressed="true"] {
+  background: #fdecec;
+  color: #b4232c;
+}
+.stats-like[aria-pressed="true"] svg {
+  color: #e5484d;
+  animation: stats-pop 0.35s var(--ease-out);
+}
+@keyframes stats-pop {
+  40% {
+    transform: scale(1.25);
+  }
+}
+.stats-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--faint);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stats,
+  .stats-like[aria-pressed="true"] svg {
+    animation: none;
+  }
+}
 
 /* ───────── Layout ───────── */
 
@@ -736,6 +803,16 @@ svg {
   border-radius: var(--radius);
   background: var(--fill);
 }
+/* Un filo casi invisible por encima de toda imagen: separa el blanco de la
+   captura del blanco de la página sin dibujar una caja. */
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  pointer-events: none;
+}
 .media img,
 .media svg,
 .media video {
@@ -751,9 +828,6 @@ svg {
   cursor: pointer;
 }
 .media-link .media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
   background: rgb(39 39 36 / 0);
   transition: background-color 0.3s var(--ease-out);
 }
@@ -822,6 +896,9 @@ svg {
   aspect-ratio: 1440 / 932;
   overflow: hidden;
   border-radius: 0.9cqw;
+  /* Safari no recorta el vídeo con border-radius si la ventana no lleva transform:
+     el clip-path redondea las esquinas siempre. */
+  clip-path: inset(0 round 0.9cqw);
   background: #fff;
 }
 /* Sola (sin móvil), la ventana va centrada y grande, y baja hasta salirse por el
@@ -858,6 +935,18 @@ svg {
   left: 50%;
   transform: translate(-50%, -50%);
 }
+/* En el capítulo del móvil (petición del usuario: mejores encuadres), el móvil más
+   grande, con aire arriba y saliéndose por abajo, como las ventanas de escritorio. */
+#mobile .stage.phone-solo .stage-phone {
+  top: 9%;
+  height: 96%;
+  transform: translateX(-50%);
+  border-radius: 2.4cqw;
+}
+/* El contenedor, más alto que el cuadrado (petición del usuario). */
+#mobile .cs-ed-pair .media {
+  aspect-ratio: 4 / 5;
+}
 
 .carousel {
   position: relative;
@@ -891,6 +980,9 @@ svg {
      columna, donde se usa). */
   --bleed-r: calc((100vw - 100%) / 2);
   overflow-x: clip;
+  /* Sin tope de ancho (petición del usuario): el índice y la columna derecha van
+     siempre pegados al margen de la pantalla; el centro ya se limita a 1120px. */
+  max-width: none;
   /* Centrado como el feed pero mucho más ancho (petición del usuario): las laterales
      bajan a 160px, lo justo para el índice, y el centro llega hasta 1120px. */
   grid-template-columns: minmax(160px, 1fr) minmax(0, 1120px) minmax(160px, 1fr);
@@ -922,40 +1014,101 @@ svg {
   grid-template-columns: minmax(0, 1fr);
   row-gap: var(--gap-group);
 }
-.cs-head > .cs-chapter {
-  margin-top: var(--gap-group);
+/* Cabecera como un post del feed (petición del usuario): el título a tamaño de
+   título de post, justo encima de la imagen, y en su misma línea base, a la
+   derecha, la ficha (rol, web, separados por aire) con la voz de la ficha del
+   feed: gris claro; las etiquetas solo para lectores de pantalla. La descripción,
+   debajo de la imagen.
+   Al abrir, la imagen queda centrada en la pantalla (petición del usuario) y lo
+   de debajo sigue el flujo: solo la fila del título se estira, hasta que el
+   centro de la imagen cae en el de la pantalla. La imagen mide 3:2 del ancho de
+   la columna (100cqw); --cs-y es lo que hay por encima del bloque (margen, y la
+   barra cuando va en el flujo). */
+.layout.cs article {
+  container-type: inline-size;
 }
-/* Titular y descripción, en los dos tercios izquierdos de la columna (petición del
-   usuario: la mitad, luego "más width"); la ficha sigue a todo el ancho. Sin max-width. */
-.cs-head {
+.cs-top {
+  --cs-y: var(--gutter);
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  /* El título manda (petición del usuario: en una línea); la ficha ocupa lo que
+     queda, a la derecha, y si no cabe se parte en filas. */
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(max(0px, calc(50svh - var(--cs-y) - 100cqw / 3)), auto) auto auto;
+  column-gap: var(--gap-group);
 }
-.cs-head > .cs-chapter {
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-}
-.cs-head .cs-spec {
-  grid-column: 1 / -1;
-}
-@media (max-width: 900px) {
-  .cs-head,
-  .cs-head > .cs-chapter {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-/* En la cabecera, la descripción va antes que la ficha, como en el feed. */
-.cs-head .cs-lede {
-  order: -1;
-  margin-bottom: var(--gap-group);
-}
-/* La columna del índice habla como el nombre del perfil en el feed: tamaño de
-   título, gris claro; lo que se está leyendo, en tinta. */
-.toc {
+.cs-top .cs-title {
+  grid-area: 1 / 1;
+  align-self: end;
+  align-self: last baseline;
+  margin-bottom: var(--gap-object);
   font-size: var(--fs-title);
-  font-weight: var(--w-head); /* un punto más que el texto (petición del usuario) */
   line-height: 1.15;
   letter-spacing: -0.01em;
+  text-wrap: pretty;
+  white-space: nowrap;
+}
+.cs-top .cs-hero {
+  grid-area: 2 / 1 / 3 / -1;
+}
+.cs-foot {
+  display: contents;
+}
+.cs-top .cs-spec {
+  grid-area: 1 / 2;
+  align-self: end;
+  align-self: last baseline;
+  justify-content: flex-end;
+  margin-bottom: var(--gap-object);
+  /* Entre el rol y la web, más aire (petición del usuario). */
+  gap: var(--gap-caption) var(--gap-block);
+  color: var(--faint);
+}
+.cs-top .cs-spec dd {
+  margin: 0;
+}
+/* La web, como "Case study" en el feed: gris, a tinta al pasar. */
+.cs-top .cs-site {
+  color: var(--faint);
+  background: none;
+  transition: color 0.2s var(--ease-out);
+}
+.cs-top .cs-site:hover {
+  color: var(--ink);
+}
+/* La descripción, a todo el ancho de la imagen y en tono claro (petición del
+   usuario): el gris de lectura; el gris más claro queda para la ficha. */
+.cs-intro {
+  grid-area: 3 / 1 / 4 / -1;
+  margin-top: var(--gap-text);
+  color: var(--ink-2);
+}
+/* Sin columna derecha la ficha no cabe junto al título: el orden de un post del
+   feed, título, imagen, descripción y, debajo, la ficha. La barra entra en el
+   flujo: su alto (margen + 38px) se suma a lo de arriba. */
+@media (max-width: 1200px) {
+  .cs-top {
+    --cs-y: calc(var(--gutter) * 2 + 38px);
+  }
+  .cs-top .cs-title {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+  .cs-foot {
+    display: block;
+    grid-area: 3 / 1 / 4 / -1;
+  }
+  .cs-top .cs-spec {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin: var(--gap-pair) 0 0;
+  }
+}
+/* El índice, pequeño, como el marco de la página (petición del usuario): gris
+   claro; lo que se está leyendo, en tinta. */
+.toc {
+  font-size: var(--fs-ui);
+  font-weight: var(--w-head); /* un punto más que el texto (petición del usuario) */
+  line-height: 1.3;
 }
 /* Columna a toda la altura, como el perfil del feed: volver arriba (a la altura
    del título) y el índice anclado abajo, a la misma distancia del borde que el perfil. */
@@ -968,18 +1121,233 @@ svg {
   padding-top: var(--gap-block); /* volver, a la altura del título */
   padding-bottom: var(--gutter); /* mismo margen abajo que a los lados */
 }
+/* Un mapa de la página: cada sección, una barra tan alta como larga es la sección
+   (flex-grow lo pone Toc con su alto en px), que se llena según se lee. Centrado en
+   la columna, compacto y discreto (petición del usuario). */
 .toc {
-  margin-top: auto;
+  margin-block: auto;
+}
+.toc ol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: min(34vh, 300px);
+}
+.toc li {
+  display: flex;
+  flex: 1 1 0; /* hasta que Toc mida las secciones, todas iguales */
+  min-height: 6px; /* hasta la sección más corta se ve */
 }
 .toc a {
-  display: block;
-  padding-block: var(--gap-pair);
+  display: flex;
+  flex: 1;
   color: var(--faint);
-  transition: color 0.2s var(--ease-out);
 }
-.toc a:hover,
-.toc a[aria-current] {
+.toc-bar {
+  position: relative;
+  flex: none;
+  width: 2px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--faint) 35%, var(--bg, #fff));
+}
+.toc-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--faint);
+  transform: scaleY(var(--fill, 0));
+  transform-origin: top;
+}
+/* Abajo, a la altura de la web del proyecto (petición del usuario): la sección que
+   se lee, y al pulsarla, todas, desplegadas hacia arriba. Entra al bajar un poco,
+   como la web. */
+.toc-now {
+  position: relative;
+  opacity: 0;
+  translate: 0 8px;
+  pointer-events: none;
+  transition:
+    opacity 0.45s var(--ease-out),
+    translate 0.45s var(--ease-out);
+}
+.toc-now[data-shown] {
+  opacity: 1;
+  translate: none;
+  pointer-events: auto;
+}
+.toc-now-btn {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  line-height: inherit;
   color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: scale 0.15s var(--ease-out);
+}
+.toc-now-btn:active {
+  scale: 0.97;
+}
+/* El nombre cambia deslizándose dentro de su línea: entra desde donde va la lectura. */
+.toc-now-title {
+  display: inline-block;
+  vertical-align: top;
+  position: relative; /* sin recorte: el desenfoque se funde, no se corta en seco */
+}
+.toc-now-title > span {
+  display: inline-block;
+}
+.toc-now-title > [data-dir="down"] {
+  animation: toc-title-down 0.8s var(--ease-out);
+}
+.toc-now-title > [data-dir="up"] {
+  animation: toc-title-up 0.8s var(--ease-out);
+}
+/* El que se va: encima, en el mismo sitio, hacia el lado contrario. */
+.toc-now-title > .toc-now-out {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.toc-now-title > .toc-now-out[data-dir="down"] {
+  animation: toc-title-out-down 0.6s var(--ease-out) forwards;
+}
+.toc-now-title > .toc-now-out[data-dir="up"] {
+  animation: toc-title-out-up 0.6s var(--ease-out) forwards;
+}
+@keyframes toc-title-out-down {
+  to {
+    translate: 0 -35%;
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+@keyframes toc-title-out-up {
+  to {
+    translate: 0 35%;
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+.toc-now[data-open] .toc-now-title {
+  opacity: 0;
+  filter: blur(3px);
+}
+.toc-now-title {
+  transition:
+    color 0.2s var(--ease-out),
+    opacity 0.3s var(--ease-out),
+    filter 0.3s var(--ease-out);
+}
+/* Al pasar por una barra: su nombre, en gris, sin animar (sigue al ratón). */
+.toc-now-title[data-preview] {
+  color: var(--faint);
+}
+/* Suave y desenfocado (petición del usuario): poco recorrido, se enfoca al llegar. */
+@keyframes toc-title-down {
+  from {
+    translate: 0 35%;
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+@keyframes toc-title-up {
+  from {
+    translate: 0 -35%;
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+/* La lista ocupa el sitio del nombre y crece hacia arriba, una a una: la más
+   cercana primero. Un solo bloque, sin repetir: el nombre de abajo se funde
+   mientras está abierta. Al cerrar se va toda a la vez con un fundido suave. */
+.toc-menu {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  visibility: hidden;
+  transition: visibility 0s 0.45s;
+}
+.toc-now[data-open] .toc-menu {
+  visibility: visible;
+  transition: none;
+  z-index: 1;
+}
+/* Abierta, la última sección ocupa el sitio del botón: el botón deja pasar el clic
+   (con teclado sigue cerrándola). */
+.toc-now[data-open] .toc-now-btn {
+  pointer-events: none;
+}
+.toc-menu li {
+  opacity: 0;
+  translate: 0 6px;
+  filter: blur(2px);
+  transition:
+    opacity 0.45s var(--ease-out),
+    translate 0.45s var(--ease-out),
+    filter 0.45s var(--ease-out);
+}
+.toc-now[data-open] .toc-menu li {
+  opacity: 1;
+  translate: none;
+  filter: none;
+  transition:
+    opacity 0.35s var(--ease-out),
+    translate 0.4s var(--ease-out),
+    filter 0.35s var(--ease-out);
+  transition-delay: calc(var(--i) * 28ms);
+}
+.toc-menu a {
+  display: inline-block;
+  color: var(--faint);
+  transition:
+    color 0.2s var(--ease-out),
+    translate 0.25s var(--ease-out);
+}
+.toc-menu a:hover {
+  color: var(--ink-2);
+  translate: 3px 0;
+}
+.toc-menu a[aria-current] {
+  color: var(--ink);
+}
+/* Barras: un área de toque cómoda alrededor de los 2px, y la barra se oscurece un
+   punto bajo el ratón. */
+.toc a {
+  margin-inline: -8px;
+  padding-inline: 8px;
+}
+.toc a:hover .toc-bar {
+  background: color-mix(in srgb, var(--faint) 70%, var(--bg, #fff));
+}
+.toc a:hover .toc-bar::after {
+  background: var(--ink-2);
+}
+.toc-bar,
+.toc-bar::after {
+  transition: background-color 0.2s var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .toc-now-title > span {
+    animation: none !important;
+  }
+  .toc-now-out {
+    display: none;
+  }
+  .toc-menu li,
+  .toc-now[data-open] .toc-menu li {
+    translate: none;
+    filter: none;
+    transition-delay: 0s;
+  }
 }
 
 
@@ -1011,9 +1379,6 @@ svg {
 }
 .cs-site:hover {
   background-size: 100% 1px;
-}
-.cs-hero {
-  margin-top: var(--gap-block);
 }
 /* A lo ancho, el trabajo pasa a 3:2: más escenario, menos alto que recorrer. */
 .cs-hero .media,
@@ -1071,16 +1436,31 @@ html[data-reveal="down"] .feed .media > svg {
 .cs-section {
   margin-top: var(--gap-chapter);
 }
+/* Los titulares de sección, al tamaño del título del post (petición del usuario). */
 .cs-h2 {
-  font-size: var(--fs-heading);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: var(--fs-title);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
 }
 .cs-p {
   line-height: 1.5;
   color: var(--ink-2);
 }
 .cs-p + .cs-p {
+  margin-top: var(--gap-text);
+}
+
+/* Capítulo compuesto como la cabecera (el segundo paso del índice, si trae imagen):
+   titular a tamaño de título de post justo encima de la imagen, el texto debajo a
+   todo lo ancho en gris de lectura, y después los puntos. */
+.cs-lead > .cs-chapter {
+  row-gap: 0;
+}
+.cs-lead .cs-chapter > .cs-figure {
+  margin-top: var(--gap-object);
+}
+.cs-lead .cs-chapter-body {
   margin-top: var(--gap-text);
 }
 
@@ -1239,6 +1619,150 @@ html[data-reveal="down"] .feed .media > svg {
   border-radius: var(--radius);
   background: var(--fill);
   --hairline-plate: var(--fill);
+}
+/* Imagen o grabación propia de un punto: vertical, 2:3, un trozo de la interfaz.
+   Con imágenes, las columnas casi se tocan: se leen como una tira. */
+.cs-points .media {
+  aspect-ratio: 2 / 3;
+  margin-bottom: var(--gap-text);
+}
+.cs-points:has(.media) {
+  column-gap: var(--gap-caption);
+}
+/* Capítulo editorial (petición del usuario): el texto en dos columnas bajo el
+   titular, un párrafo en cada una, de largo parecido para que acaben a la par;
+   debajo, una sola fila de imagen. */
+.cs-ed-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap-block);
+  margin-top: var(--gap-group);
+}
+.cs-ed-cols .cs-p + .cs-p {
+  margin-top: 0;
+}
+/* Comentario personal bajo la imagen, como la descripción de la cabecera. */
+.cs-note {
+  margin-top: var(--gap-text);
+}
+/* Por parejas: cada columna, su imagen y su párrafo. Las dos columnas comparten
+   filas (subgrid), así que las imágenes arrancan a la misma altura. */
+.cs-ed-pair {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+/* La imagen arriba, pegada al titular; el párrafo debajo, como texto de la imagen. */
+.cs-ed-pairs {
+  margin-top: var(--gap-object);
+}
+.cs-ed-pair > .cs-figure {
+  margin-top: 0;
+}
+.cs-ed-pair > .cs-p {
+  margin-top: var(--gap-text);
+}
+/* En pareja, cuadradas (más altas, petición del usuario) y la ventana a la altura
+   de la del panel (escaparate-zoom.jpg, recortado ya en cuadrado): fija arriba y estirada hasta salirse por abajo; el vídeo
+   va a todo el ancho, en su proporción, y lo que sobra abajo es el blanco de la página. */
+.cs-ed-pair .media {
+  aspect-ratio: 1 / 1;
+}
+.cs-ed-pair .stage.solo.bleed .stage-web {
+  top: 31%;
+  bottom: -3%;
+  aspect-ratio: auto !important;
+}
+.cs-ed-pair .stage.solo.bleed video {
+  height: auto;
+}
+/* Capítulo como la cabecera: la ventana arranca más arriba (petición del usuario) y se
+   estira hasta salirse por abajo; el vídeo, a todo el ancho desde su parte de arriba. */
+.cs-lead .stage.solo.bleed .stage-web {
+  top: 22%;
+  bottom: -3%;
+  aspect-ratio: auto !important;
+}
+.cs-lead .stage.solo.bleed video {
+  height: auto;
+}
+/* Analíticas (petición del usuario): la ventana centrada en vertical y desplazada a la
+   izquierda, saliéndose por ese borde; el mismo aire arriba, abajo y a la derecha. */
+#assistant .stage.solo.bleed .stage-web {
+  --m: 6.6cqw;
+  top: var(--m);
+  bottom: auto;
+  left: auto;
+  right: var(--m);
+  width: auto;
+  height: calc(100% - 2 * var(--m));
+  transform: none;
+}
+/* La idea (petición del usuario: otro encuadre): la ventana más grande, con el mismo
+   aire arriba y a la izquierda, saliéndose por la derecha y por abajo, como el panel
+   del inicio. El catálogo se ve de más cerca y las piezas ganan tamaño. */
+#idea .stage.solo.bleed .stage-web {
+  --m: 6cqw;
+  top: var(--m);
+  bottom: auto;
+  left: var(--m);
+  width: 112%;
+  transform: none;
+}
+/* Entre las imágenes, poco aire (petición del usuario); el texto guarda su
+   separación con un margen propio a la derecha. */
+.cs-ed-pairs {
+  column-gap: var(--gap-text);
+}
+.cs-ed-pair > .cs-p {
+  padding-right: calc(var(--gap-block) - var(--gap-text));
+}
+/* Inicio (petición del usuario): la columna izquierda, la del vídeo, más ancha; el panel,
+   a la misma altura, recortado por la derecha, por donde ya se sale la ventana. */
+@media (min-width: 601px) {
+  #home .cs-ed-pairs {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+  /* La ventana, en su proporción entera (16:9) y anclada abajo: el vídeo llega al
+     borde sin el blanco que dejaba la ventana estirada. */
+  #home .cs-ed-pair:first-child .media {
+    aspect-ratio: 3 / 2;
+  }
+  #home .cs-ed-pair:first-child .stage.solo.bleed .stage-web {
+    top: auto;
+    bottom: -3%;
+    aspect-ratio: 16 / 9 !important;
+  }
+  #home .cs-ed-pair:first-child .stage.solo.bleed video {
+    height: 100%;
+  }
+  #home .cs-ed-pair:last-child .cs-figure {
+    align-self: stretch;
+  }
+  #home .cs-ed-pair:last-child .media {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+  #home .cs-ed-pair:last-child .media img {
+    object-position: left center;
+  }
+}
+@media (max-width: 600px) {
+  .cs-ed-cols {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--gap-text);
+  }
+  .cs-ed-pairs {
+    row-gap: var(--gap-block);
+  }
+  .cs-ed-pair {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+  .cs-ed-pair > .cs-p {
+    padding-right: 0;
+  }
 }
 /* Las de Note it: trazos negros, de la tinta de la casa hacia abajo, y piezas blancas. */
 .cs-points .hairline:is([data-hairline="pile"], [data-hairline="ask"], [data-hairline="day"]) {
@@ -1592,4 +2116,226 @@ html[data-curtain="down"]::view-transition-old(cs-hero) {
   from {
     opacity: 0;
   }
+}
+
+/* ───────── Identidad de Blumna, en código (BrandSheets) ─────────
+   Las fuentes de la tienda solo se descargan si la lámina está en pantalla. Las
+   medidas van en cqw sobre una lámina de 1200 de ancho (1cqw = 12px de diseño), así
+   que escala entera, como una imagen; en móvil se recompone. */
+@font-face {
+  font-family: "Blumna Apfel";
+  src: url("/fonts/blumna/apfel-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Blumna Apfel";
+  src: url("/fonts/blumna/apfel-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Blumna Geist Mono";
+  src: url("/fonts/blumna/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.bs-stack {
+  container-type: inline-size;
+  display: grid;
+  row-gap: 0.83cqw;
+  margin-top: var(--gap-block);
+}
+/* Cada lámina, su propio contenedor (petición del usuario), en orden de importancia:
+   1) el imagotipo, el logo que se usa, a todo el ancho; 2) el símbolo (1/3) junto a las
+   tipografías (2/3), las dos lado a lado; 3) la paleta, a todo el ancho. */
+.bs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.83cqw;
+}
+.bs-lock-box { grid-column: 1 / -1; min-height: 38cqw; }
+.bs-sym-box { min-height: 30cqw; }
+.bs-fonts-box { grid-column: span 2; }
+.bs {
+  --bs-ink: #171615;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  --pad: 2.5cqw;
+  row-gap: 3cqw;
+  padding: var(--pad);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--bs-ink);
+  font: 400 clamp(10px, 1.333cqw, 16px) / 1.375 var(--sans);
+  overflow: hidden;
+}
+.bs::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(39 39 36 / 0.09); /* algo más oscuro que --edge (petición del usuario) */
+  pointer-events: none;
+}
+/* Las etiquetas, en la letra de la web y a 400 (petición del usuario): la jerarquía va
+   por tono, no por mayúsculas ni peso. El título de cada bloque en --ink-2, su «Blumna»
+   en --faint; lo que nombra dentro, en tinta, y lo que lo acompaña, en --ink-2.
+   Solo los nombres de las tipografías y el logo van en las fuentes de Blumna. */
+.bs-h { color: var(--ink-2); }
+/* El título de cada panel, por encima de las líneas de construcción, con su hueco blanco. */
+/* En los paneles del logo el título sale del flujo, para que la pieza quede en el centro
+   óptico del panel entero y no un poco por debajo. */
+.bs-sym-box,
+.bs-lock-box,
+.bs-fonts-box { grid-template-rows: 1fr; }
+.bs-sym-box .bs-h,
+.bs-lock-box .bs-h,
+.bs-fonts-box .bs-h {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  z-index: 1;
+  padding-right: 0.5em;
+  background: #fff;
+  box-shadow: -0.5em 0 0 #fff;
+}
+.bs-aside { color: var(--faint); }
+.bs-head {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Tipografías: cada nombre escrito en ella misma, una por columna. */
+.bs-fonts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.5cqw;
+  align-self: center; /* el bloque, centrado en vertical en su caja (petición del usuario) */
+}
+/* Los dos nombres comparten línea base y sus fichas arrancan a la misma altura. */
+.bs-fonts > div { display: contents; }
+.bs-fonts > div:nth-child(2) > * { grid-column: 2; }
+.bs-fonts .bs-name { grid-row: 1; align-self: last baseline; }
+.bs-fonts .bs-spec { grid-row: 2; }
+.bs-name {
+  display: block;
+  line-height: 1;
+  white-space: nowrap;
+}
+.bs-apfel {
+  font-family: "Blumna Apfel", sans-serif;
+  font-size: 4.2cqw;
+}
+.bs-mono { font: 400 4.05cqw / 1 "Blumna Geist Mono", monospace; }
+.bs-spec { display: grid; margin: 1.4cqw 0 0; }
+.bs-spec span:not(.bs-k) { color: var(--ink-2); }
+
+/* Zona de respeto: 1x alrededor de la pieza, en gris claro, con las cuatro esquinas en blanco.
+   En la palabra, 1x es su altura de x (0,5em); en el símbolo, el 30 % de su alto. */
+.bs-zone {
+  --x: 2.1cqw;
+  position: relative;
+  place-self: center;
+  padding: var(--x);
+  /* Gris muy claro con el rayado encima (petición del usuario). */
+  background: repeating-linear-gradient(135deg, #e8e6e1 0 1px, transparent 1px 0.6cqw) #fcfcfb;
+}
+/* Líneas de construcción, como la guía de Morningbird que pasó el usuario: una a cada
+   filo de la zona y otra a cada filo de la pieza, cruzando el panel entero (el panel las
+   recorta). Cada pseudo es una caja 100vw más grande por todos lados con sus cuatro
+   líneas dibujadas justo en los filos de su elemento. */
+.bs-zone::after,
+.bs-zone-in::before {
+  --g: linear-gradient(#e8e6e1, #e8e6e1); /* mismo gris cálido que el rayado */
+  content: "";
+  position: absolute;
+  inset: -100vw;
+  background:
+    var(--g) 0 100vw / 100% 1px no-repeat,
+    var(--g) 0 calc(100% - 100vw) / 100% 1px no-repeat,
+    var(--g) 100vw 0 / 1px 100% no-repeat,
+    var(--g) calc(100% - 100vw) 0 / 1px 100% no-repeat;
+  pointer-events: none;
+}
+.bs-zone-in > * { position: relative; } /* la pieza, por encima de sus líneas */
+.bs-zone-in {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.24em;
+  background: #fff;
+}
+.bs-c {
+  position: absolute;
+  width: var(--x);
+  height: var(--x);
+  /* Solo un hueco blanco en cada esquina, sin filo ni «1x» (petición del usuario). */
+  background: #fff;
+}
+.bs-c:nth-of-type(1) { top: 0; left: 0; }
+.bs-c:nth-of-type(2) { top: 0; right: 0; }
+.bs-c:nth-of-type(3) { bottom: 0; left: 0; }
+.bs-c:nth-of-type(4) { bottom: 0; right: 0; }
+/* La palabra, recortada de la línea base a lo alto de la «b», para que la zona mida 1x justo. */
+.bs-word {
+  display: block;
+  font-family: "Blumna Apfel", sans-serif;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-box: trim-both cap alphabetic;
+}
+/* El símbolo, igualado a la letra (petición del usuario): de la línea base a la altura
+   de la «b», 0,68em de la palabra; ancho = alto × 1160 / 800,5. */
+.bs-mark { display: block; height: auto; }
+.bs-z-sym { --x: 2.9cqw; } /* el 30 % del alto del símbolo (14cqw × 800,5 / 1160 = 9,66cqw) */
+.bs-z-sym .bs-mark { width: 14cqw; }
+.bs-z-lock { --x: 4.5cqw; font-size: 9cqw; } /* 1x = altura de x, 0,5em */
+.bs-z-lock .bs-mark { width: calc(0.68em * 1160 / 800.5); }
+
+/* La paleta, a todo el ancho (petición del usuario): una escala de oscuro a claro, cada
+   tono con el radio global de la web y un ancho según su peso en la tienda (la base y los
+   fondos mandan; los grises intermedios acompañan). */
+.bs-palette {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr 1.5fr;
+  gap: 0.83cqw;
+  aspect-ratio: 8 / 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bs-sw {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 1.25cqw;
+  border-radius: var(--radius);
+}
+.bs-sw:nth-child(n + 5) { box-shadow: inset 0 0 0 1px rgb(39 39 36 / 0.09); }
+.bs-sw.is-dark { color: #fff; }
+.bs-sw span:first-child { opacity: 0.72; }
+.bs-sw span:last-child { opacity: 0.62; }
+
+/* Móvil: una caja por fila. */
+@container (max-width: 640px) {
+  .bs-stack, .bs-grid { gap: 8px; }
+  .bs-grid { grid-template-columns: minmax(0, 1fr); }
+  .bs { --pad: 16px; row-gap: 24px; }
+  .bs-lock-box, .bs-sym-box, .bs-fonts-box { grid-column: auto; min-height: 0; }
+  .bs-fonts-box { grid-template-rows: auto 1fr; }
+  .bs-fonts-box .bs-h { position: static; }
+  .bs-fonts { grid-template-columns: minmax(0, 1fr); row-gap: 28px; padding-top: 24px; }
+  .bs-fonts > div { display: block; }
+  .bs-apfel { font-size: calc((100cqw - 32px) / 7.4); }
+  .bs-mono { font-size: calc((100cqw - 32px) / 7.6); }
+  .bs-spec { margin-top: 10px; }
+  .bs-zone { margin-block: 12px 20px; }
+  .bs-z-sym { --x: 5.4cqw; }
+  .bs-z-sym .bs-mark { width: 26cqw; }
+  .bs-z-lock { --x: 5cqw; font-size: 10cqw; }
+  .bs-palette { grid-template-columns: repeat(3, minmax(0, 1fr)); aspect-ratio: 5 / 2; gap: 6px; }
+  .bs-sw { padding: 10px; }
 }

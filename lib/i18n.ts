@@ -13,11 +13,12 @@ export const ui = {
     caseStudy: "Case study",
     allPosts: "All posts",
     sections: "Sections",
+    overview: "Overview",
     role: "Role",
     status: "Status",
     website: "Website",
     letsTalk: "Let’s talk",
-    contactText: "Send me an email or copy the address.",
+    contactText: "Get in touch by email, or copy the address.",
     sendEmail: "Send an email",
     contact: "Contact",
     view: "View",
@@ -35,6 +36,8 @@ export const ui = {
     replay: "Replay",
     of: "of",
     language: "Language",
+    like: "Like",
+    views: "views",
     images: "images",
     youWrite: "You write",
     itGets: "It understands",
@@ -48,11 +51,12 @@ export const ui = {
     caseStudy: "Caso de estudio",
     allPosts: "Volver",
     sections: "Secciones",
+    overview: "Resumen",
     role: "Rol",
     status: "Estado",
     website: "Web",
     letsTalk: "Hablemos",
-    contactText: "Escríbeme un email o copia la dirección.",
+    contactText: "Contacta por email o copia la dirección.",
     sendEmail: "Enviar un email",
     contact: "Contacto",
     view: "Ver",
@@ -70,6 +74,8 @@ export const ui = {
     replay: "Repetir",
     of: "de",
     language: "Idioma",
+    like: "Me gusta",
+    views: "visitas",
     images: "imágenes",
     youWrite: "Escribes",
     itGets: "Entiende",
@@ -83,7 +89,7 @@ export type UI = (typeof ui)["en"];
 
 /** Los campos de un post que son texto para leer; el resto (ids, tipos) no se toca. Las rutas
  *  (`src`, `poster`) también pasan por la tabla: una grabación con texto puede tener su versión en español. */
-const TEXT = new Set(["title", "caption", "heading", "body", "text", "alt", "label", "value", "role", "team", "duration", "platform", "status", "said", "got", "src", "poster"]);
+const TEXT = new Set(["title", "caption", "heading", "body", "note", "text", "alt", "label", "value", "role", "team", "duration", "platform", "status", "said", "got", "src", "poster"]);
 
 /** El post en el idioma pedido: cada texto se busca en la tabla inglés → español
  *  (lib/posts.es.ts); lo que no está, se queda como está. */

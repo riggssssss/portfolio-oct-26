@@ -111,6 +111,23 @@ export const MailLine = (p: L) => (
   </Line>
 );
 
+/** Me gusta y visitas, en la barra del case study. El corazón se rellena al marcarlo. */
+export const HeartLine = ({ filled, ...p }: L & { filled?: boolean }) => (
+  <Line {...p}>
+    <path
+      fill={filled ? "currentColor" : "none"}
+      d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+    />
+  </Line>
+);
+
+export const EyeLine = (p: L) => (
+  <Line {...p}>
+    <path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0" />
+    <circle cx="12" cy="12" r="3" />
+  </Line>
+);
+
 /** Cerrar el case study: la X mide lo que la mayúscula de EN / ES. */
 export const CloseLine = (p: L) => (
   <Line size={24} {...p}>

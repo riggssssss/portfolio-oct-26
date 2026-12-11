@@ -11,6 +11,9 @@
   display: block;
   width: 100%;
   border-radius: var(--radius);
+  /* El mismo filo que .media: un vídeo no tiene ::after, el outline va por encima. */
+  outline: 1px solid var(--edge);
+  outline-offset: -1px;
 }
 
 .list {

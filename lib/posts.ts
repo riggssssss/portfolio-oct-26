@@ -58,7 +58,7 @@ export type Section = {
   gallery?: Media[];
   /** `figure`: una figura de Hairline de /public/hairline que lo ilustra. Si
    *  algún punto la tiene, los puntos se muestran como fila de figuras. */
-  points?: { title: string; text: string; figure?: HairlineName }[];
+  points?: { title: string; text: string; figure?: HairlineName; media?: Media }[];
   /** Los puntos en columnas, a todo lo ancho bajo el texto, aunque no traigan figura.
    *  Cada punto puede llevar encima una imagen o grabación propia (`media`). */
   columns?: boolean;
@@ -71,6 +71,15 @@ export type Section = {
   steps?: { title: string; at: number }[];
   /** Una carrera en tiempo real bajo el texto (ver `Race`). */
   race?: Race;
+  /** `editorial` (petición del usuario): el titular, el texto en dos columnas y una
+   *  sola fila de imagen a lo ancho. `lead`: como la cabecera, el titular justo encima
+   *  de la imagen y el texto debajo. */
+  layout?: "editorial" | "lead";
+  /** Capítulo editorial: en lugar de imagen, las láminas de identidad de Blumna,
+   *  hechas en código (ver `BrandSheets`). */
+  brand?: boolean;
+  /** Un comentario personal bajo la imagen (capítulo editorial). */
+  note?: string;
 };
 
 export type Post = {
@@ -79,6 +88,8 @@ export type Post = {
   title: string;
   caption: string;
   pinned?: boolean;
+  /** Oculto: fuera del feed y su URL da 404. El contenido se conserva. */
+  hidden?: boolean;
   example: boolean;
   meta: { role: string; team: string; duration: string; platform: string; status?: string };
   /** Producto publicado: se muestra en la ficha del case study. */
@@ -89,16 +100,16 @@ export type Post = {
   sections: Section[];
 };
 
-export const posts: Post[] = [
+const allPosts: Post[] = [
   {
     // Contenido real: el PRODUCT.md y el historial de ~/note it (Expo + React Native, iOS y
     // Android), más lo que contó Adrián (2026-10-25). Diseño y desarrollo, sin URL pública aún.
     // Duración por confirmar. Sin resultados: no hay usuarios ni cifras todavía.
     slug: "note-it",
     date: "2026-10-25",
-    title: "You write it, Note it sorts it",
+    title: "Note it, one field that organises the day",
     caption:
-      "For heads that are always full. I designed and built Note it, an iOS and Android app with a single field: you write, say or photograph anything, and it sorts it and shows you only what matters today.",
+      "I designed and developed Note it, an iOS and Android app built around a single field. Text, voice or a photo goes in, and the app organises it and shows only what is relevant today.",
     pinned: true,
     example: false,
     meta: { role: "Product Design & Development", team: "Personal project", duration: "[X] months", platform: "iOS & Android", status: "In development" },
@@ -107,36 +118,36 @@ export const posts: Post[] = [
         kind: "phone",
         tone: "light",
         src: "/img/noteit/cover.jpg",
-        alt: "Note it's Home: the week, today's three things with their categories, and Tasks and Notes waiting below",
+        alt: "Note it's Home screen: the week, today's three tasks with their categories, and Tasks and Notes below",
       },
     ],
     sections: [
       {
         id: "problem",
         title: "Problem",
-        heading: "So much to do, and no idea where to start",
+        heading: "Too many pending items, and no clear place to start",
         body: [
-          "Tasks, notes, errands, plans... there's always so much to do that we don't know where to start. Writing it all down is easy. The hard part comes after.",
+          "Tasks, notes, errands and plans accumulate faster than they can be dealt with. Recording them is simple, but deciding what to do first is where most tools fall short.",
         ],
         points: [
-          { title: "Nothing says what comes first", text: "Forty things in one pile, the urgent next to the someday. Nothing tells you which one matters now.", figure: "pile" },
-          { title: "You have to sort it all yourself", text: "Your planner gets the important things. The dental floss slips your mind until you're in the bathroom.", figure: "ask" },
-          { title: "Your day is in pieces", text: "One app for each thing, and none brings it together simply. Your day ends up in pieces.", figure: "day" },
+          { title: "No sense of priority", text: "Urgent and long-term items sit in the same list, with nothing to indicate which one matters now.", figure: "pile" },
+          { title: "Sorting is left to the user", text: "Important commitments go into the planner, while the smaller ones are easily forgotten.", figure: "ask" },
+          { title: "A fragmented day", text: "Each type of item lives in a different app, and none of them brings everything together.", figure: "day" },
         ],
       },
       {
         id: "capture",
         title: "One field",
-        heading: "A single field, and it takes anything",
+        heading: "One field that accepts any input",
         body: [
-          "You don't have to decide where to save it, or remember where you left it. Type it however it comes out, dictate it, or take a photo of a list on paper, and Note it puts it where it belongs.",
+          "There is no need to choose where something belongs or to remember where it was saved. It can be typed freely, dictated or captured from a paper list, and Note it files it in the right place.",
         ],
         // Las animaciones de la app, grabadas de su build web fotograma a fotograma (30 fps) y
         // compuestas sobre el fondo de la portada; en español, su propia grabación (lib/posts.es.ts).
         media: {
           kind: "phone",
           tone: "light",
-          alt: "You type it, send it, and it lands where it belongs on its own: today, tomorrow or the day you said",
+          alt: "An entry is typed and sent, and it is placed automatically: today, tomorrow or on the date given",
           video: { src: "/img/noteit/write-en.mp4", poster: "/img/noteit/write-en.jpg" },
         },
       },
@@ -145,28 +156,28 @@ export const posts: Post[] = [
         // people.ts): lo que escribes, al lado de lo que entiende.
         id: "thinking",
         title: "How it thinks",
-        heading: "It thinks the way your head does",
+        heading: "It interprets intent, not only dates",
         body: [
-          "When you know there's an exam on Friday, you don't just keep the date: you know you should study today. Note it does the same. Its AI reads what you write, works out what it's about and draws out what it means: dates, routines, people, the things you keep coming back to.",
+          "Knowing there is an exam on Friday implies studying beforehand, not just remembering the date. Note it applies the same reasoning: its AI reads each entry, identifies what it refers to and infers what follows from it, including dates, routines, people and recurring topics.",
         ],
         readings: [
           { said: "Logic exam on Friday", got: ["Study · Logic", "An exam, on Friday", "Today: study logic"] },
-          { said: "I can't study on Thursdays", got: ["Not a task: a limit", "Study stops landing on Thursdays"] },
-          { said: "Need to book the restaurant for my partner's birthday, don't forget", got: ["Your partner is Rebeca", "Rebeca's birthday is 27 December: you wrote it weeks ago", "A table is booked ahead: it sets it for 20 December, a week early"] },
+          { said: "I can't study on Thursdays", got: ["Not a task, but a constraint", "Study is no longer scheduled on Thursdays"] },
+          { said: "Need to book the restaurant for my partner's birthday, don't forget", got: ["Partner identified as Rebeca", "Rebeca's birthday is on 27 December, noted weeks earlier", "Tables are booked in advance, so it is scheduled for 20 December"] },
         ],
       },
       {
         id: "today",
-        title: "Less at once",
-        heading: "What looks like a lot, in three things a day",
+        title: "Focus",
+        heading: "Three priorities a day instead of the full list",
         body: [
-          "Prepare the client meeting, study for the civil service exams, and everything else. Thinking about it all at once is overwhelming, and in my case there was so much that I'd end up doing nothing.",
-          "So the app doesn't show you everything at once: out of all you have, it brings forward what matters most today, by date and urgency. The rest waits its turn. Finish one and the next comes in. A little every day, but every day.",
+          "Client meetings, exam preparation and everything else compete for attention at the same time. Seeing it all together is overwhelming, and in my own experience it often led to doing nothing at all.",
+          "For that reason, the app does not show everything at once. It brings forward what matters most today, by date and urgency, and the rest waits its turn. When one item is completed, the next takes its place. Steady progress, every day.",
         ],
         media: {
           kind: "phone",
           tone: "light",
-          alt: "Left, new things come in from the field as the day goes on; right, Today with three: finish one and the next comes in",
+          alt: "On the left, new entries arrive through the field during the day. On the right, Today shows three items, and completing one brings in the next",
           video: { src: "/img/noteit/today-en.mp4", poster: "/img/noteit/today-en.jpg" },
         },
       },
@@ -183,9 +194,9 @@ export const posts: Post[] = [
     date: "2026-12-09",
     // Primero en el feed (petición de Adrián, 2026-12-09): fijado, y más reciente que Note it.
     pinned: true,
-    title: "You pick, Blumna delivers",
+    title: "Blumna, interior design e-commerce",
     caption:
-      "An online shop for interior design pieces. From the product and the branding to the full-stack e-commerce, with its own admin panel and metrics.",
+      "An online shop for interior design pieces. I was responsible for the product, the branding and the full-stack e-commerce, including a custom admin panel and metrics.",
     example: false,
     meta: { role: "Product, Branding & Full-stack", team: "Client project", duration: "[X] months", platform: "Web" },
     site: { label: "blumna.com", href: "https://blumna.com" },
@@ -207,31 +218,35 @@ export const posts: Post[] = [
     },
     sections: [
       {
+        // La identidad, hecha en código (BrandSheets): las tipografías con su nombre y el logo con la
+        // paleta. Va antes de la idea (petición del usuario).
+        id: "identity",
+        title: "Identity",
+        heading: "An identity of straight lines, where only the logo and the pieces curve",
+        layout: "editorial",
+        brand: true,
+        body: [
+          "Apfel Grotezk carries almost all of the text, in regular for reading and in mittel for the titles of the panels.",
+          "Geist Mono is kept for the product label alone, and apart from the logo there is not a single rounded corner.",
+        ],
+      },
+      {
         // La filosofía, en palabras de Adrián: piezas maximalistas en una web de un minimalismo
         // exagerado; lo premium, en los cantos rectos; las curvas, solo para el logo y las piezas.
         // El vídeo: tienda-03-catalogo.mp4 entero (el set de fotos, siempre igual).
         id: "idea",
         title: "The idea",
-        heading: "A minimalist web, so the product stands out",
+        heading: "A minimalist website that lets the product stand out",
+        // Estructura editorial (petición del usuario): el texto en dos columnas y una sola
+        // fila de imagen, el catálogo a lo ancho. Las capturas punto-* siguen en
+        // public/img/blumna, sin uso.
+        layout: "editorial",
         body: [
-          "The client wanted something commercial, a premium design brand that feels trustworthy from the first visit.",
-          "So I paired the maximalism of the pieces with an almost exaggerated minimalism in the web, so that all the weight and contrast goes to them.",
+          "The client wanted a commercial, premium interior design brand, one that conveys trust and seriousness from the very first visit to the shop.",
+          "The combination of maximalist pieces and an utterly minimal website places all the attention on the pieces themselves.",
         ],
-        columns: true,
-        points: [
-          {
-            title: "Square corners",
-            text: "No rounded corners on containers, images or buttons. That's where premium shows.",
-          },
-          {
-            title: "Curves for the pieces",
-            text: "Only the logo and the pieces are rounded. Against a geometric web they stand out, and nothing else creates visual friction.",
-          },
-          {
-            title: "Calm motion",
-            text: "On desktop, smooth scrolling with Lenis and slow, soft transitions, in a dim atmosphere without sudden changes.",
-          },
-        ],
+        // Comentario personal bajo la imagen (petición del usuario).
+        note: "I have always believed that contrast is what draws the eye to exactly what deserves attention.",
         media: {
           kind: "desktop",
           tone: "light",
@@ -244,24 +259,41 @@ export const posts: Post[] = [
         // portada: capturas/panel/17-escaparate.png sobre bg-v3, ancho 94 %, cortada abajo.
         id: "home",
         title: "Home",
-        heading: "A home that never feels empty",
+        heading: "A home page that brings the whole shop together, managed from the panel",
+        // Por parejas (petición del usuario): el inicio con el vídeo de la portada (el del hero) y el panel
+        // con el Escaparate, cada uno bajo su párrafo.
+        layout: "editorial",
         body: [
-          "It's a small shop that's still growing, with few products yet. So the home gathers everything it has in one place, and the shop never feels empty.",
-          "From the admin panel, the client controls the images, products, texts and the order of each block. The only thing that can't be changed is the visual identity.",
+          "A catalogue that is still small and growing, gathered in one place so the shop never looks empty.",
+          "From the panel, the client adapts the home to each season.",
         ],
         media: {
           kind: "desktop",
           tone: "light",
-          src: "/img/blumna/escaparate.jpg",
+          alt: "Scrolling Blumna's home page, from the lit Novo lamp down to the footer",
+          // La misma grabación que el hero, a 1280 px (Lanczos): en media columna, Safari
+          // la reduce menos y se ve más nítida.
+          stage: { bg: "/img/blumna/bg-v3.jpg", bleed: true, web: { src: "/img/blumna/home-web-pair.mp4", poster: "/img/blumna/home-web-pair.jpg", ratio: 16 / 9 } },
+        },
+        after: {
+          kind: "desktop",
+          tone: "light",
+          // Compuesta sobre el fondo de la escena de al lado: la ventana centrada en vertical,
+          // el mismo aire arriba, abajo y a la izquierda, saliéndose por la derecha (17-escaparate.png, sin barra lateral).
+          src: "/img/blumna/escaparate-pair.jpg",
           alt: "The Showcase screen in the panel, with the home's blocks in order, ready to edit",
         },
       },
       {
         id: "product",
         title: "Product page",
-        heading: "Everything about a piece, on one page",
+        heading: "The product page",
+        // Editorial (petición del usuario): el texto en dos columnas bajo el titular y,
+        // debajo, el vídeo de la ficha a lo ancho.
+        layout: "editorial",
         body: [
-          "The photos on one side. On the other, everything needed to decide, like the colour, the exact measurements, what comes with it and the button to add it to the cart.",
+          "As in any e-commerce, the product page brings together the colour, the exact dimensions, what is included and the add-to-cart button. I made sure all of it is visible at first glance and never leaves the screen while scrolling.",
+          "The images, large and placed in a centred position, are what I chose to prioritise. They make use of the automatic instinct to scroll, so they can be browsed dynamically and catch attention from the very first moment.",
         ],
         media: {
           kind: "desktop",
@@ -271,15 +303,90 @@ export const posts: Post[] = [
         },
       },
       {
+        // La tienda en el móvil (petición del usuario): por parejas, como el inicio. Grabaciones
+        // del iPhone del 11-12-2026 (ScreenRecording 08-58-28 y 08-59-13), sin barra de estado
+        // ni barra de Safari, a 720 px, y sin los tramos que enseñan "Sobre blumna" o el material.
+        // inicio: 0–7,9 s + 15–33,5 s. ficha: 0–8,3 s (menú, Lámparas, Novo) + 32,1–38,4 s (buscador).
+        id: "mobile",
+        title: "Mobile",
+        heading: "On a phone, the shop works like an app",
+        layout: "editorial",
+        body: [
+          "The home page is browsed with one thumb, and each piece has its own photo carousel.",
+          "From the menu, each category is a tap away, and the search shows recently viewed pieces.",
+        ],
+        media: {
+          kind: "phone",
+          tone: "light",
+          alt: "Scrolling Blumna's home page on a phone, through the lamps and the plant pots",
+          stage: { bg: "/img/blumna/bg-v3.jpg", phone: { src: "/img/blumna/movil-inicio-v2.mp4", poster: "/img/blumna/movil-inicio-v2.jpg", ratio: 720 / 1288 } },
+        },
+        after: {
+          kind: "phone",
+          tone: "light",
+          alt: "Opening the lamps from the menu on a phone, then the Novo lamp",
+          stage: { bg: "/img/blumna/bg-v3.jpg", phone: { src: "/img/blumna/movil-ficha-v2.mp4", poster: "/img/blumna/movil-ficha-v2.jpg", ratio: 720 / 1288 } },
+        },
+      },
+      /* Oculta (petición del usuario, 2026-12-11): faltan capturas de los datos guardados y del pago.
+      {
+        // La cuenta primero (petición del usuario): con ella, el pago va más rápido. Capturas de
+        // blumna.com (la venta aún está cerrada): el panel de crear cuenta y el carrito (08-carrito.png).
+        id: "account",
+        title: "Account",
+        heading: "An account that keeps the details for a faster checkout",
+        layout: "editorial",
+        body: [
+          "Customers create their account with Google or with their email, and keep their shipping details in it for the next purchase.",
+          "When placing the order, those details fill in on their own and express payment comes first, for as little friction as possible.",
+        ],
+        media: {
+          kind: "desktop",
+          tone: "light",
+          src: "/img/blumna/cuenta-pair.jpg",
+          alt: "The create-account panel, with Google sign-in or name, email and password",
+        },
+        after: {
+          kind: "desktop",
+          tone: "light",
+          src: "/img/blumna/carrito-pair.jpg",
+          alt: "The cart, with free shipping unlocked and the button to place the order",
+        },
+      },
+      */
+      {
+        // Seguimiento del pedido en la cuenta (Pagado → Preparando → Enviado, con transportista y número)
+        // y un correo en cada cambio (server/mail.ts). Los dos correos, generados en local con la
+        // plantilla real y un pedido de muestra; no se envió nada.
+        id: "tracking",
+        title: "Tracking",
+        heading: "Every order, followed step by step",
+        layout: "editorial",
+        body: [
+          "Customers can create an account, with Google or with their email, that keeps their orders and shipping details for the next purchase.",
+          "In it they see where each order stands, with its tracking number, and every change of status also reaches their inbox automatically.",
+        ],
+        media: {
+          kind: "desktop",
+          tone: "light",
+          src: "/img/blumna/correos.jpg",
+          alt: "Two of the shop's emails, one confirming the payment and one saying the order is on its way",
+        },
+      },
+      {
         // Las analíticas del panel, que es lo que se ve en el vídeo (panel-06-analiticas.mp4 entero).
         // El chatbot queda en segundo plano: no hay grabación del chat.
         id: "assistant",
         title: "Analytics",
-        heading: "The shop's figures, in one panel",
+        // Dos columnas de texto (petición del usuario) y la grabación debajo, a lo ancho.
+        layout: "editorial",
+        heading: "The shop's data, with an assistant that explains it",
         body: [
-          "Visitors, purchases and sales, gathered in the panel itself and always up to date.",
-          "It also has an AI assistant that reads all that data. Ask it why some customers drop off just before paying, and it sums it up in seconds.",
+          "Beyond sales, the panel records how each customer browses, which pieces they look at, where they hesitate and when they leave.",
+          "An AI assistant works on that data. Asked something like why some customers abandon checkout, it replies with a summary in seconds.",
         ],
+        // Comentario personal bajo la imagen (petición del usuario).
+        note: "It is not enough for a website to work and look good. It should also let the customer be studied in practice, beyond theory, to learn whether a product works, appeals or is priced right.",
         media: {
           kind: "desktop",
           tone: "light",
@@ -291,17 +398,17 @@ export const posts: Post[] = [
         // Lo que hay detrás de la tienda, según Adrián. Sin cifras: no hay resultados todavía.
         id: "platform",
         title: "Platform",
-        heading: "Everything behind the shop, built from scratch",
+        heading: "The platform behind the shop, built from scratch",
         body: [
-          "No templates. Every part was designed and built for this business, so it grows at the shop's pace.",
+          "No templates were used. Every part was designed and developed for this business, so the platform can scale with the shop.",
         ],
         columns: true,
         points: [
           // Oculto de momento: el panel de administración, con su figura.
           // { title: "Admin panel", text: "Orders, products, messages and settings, all in one place.", figure: "desk" },
-          { title: "Own metrics", text: "Its own analytics, to see how customers browse and what they end up buying.", figure: "charts" },
-          { title: "Customer area", text: "Each customer has an account to follow their orders and refunds.", figure: "parcel" },
-          { title: "Emails", text: "Automatic notices at every key moment, manual ones from the panel, and more on the way.", figure: "rack" },
+          { title: "Custom analytics", text: "Analytics built in-house, showing how customers browse and what they purchase.", figure: "charts" },
+          { title: "Customer area", text: "Each customer has an account to track orders and refunds.", figure: "parcel" },
+          { title: "Emails", text: "Automated notifications at each key step, manual messages from the panel, and further types in development.", figure: "rack" },
         ],
       },
     ],
@@ -309,10 +416,11 @@ export const posts: Post[] = [
   {
     // Contenido real (contado por Adrián). Rol y +150 mockups confirmados; duración y fecha entre [corchetes] por confirmar.
     slug: "mockp",
+    hidden: true,
     date: "2026-09-12",
-    title: "You bring the design, Mockp makes it real",
+    title: "Mockp, realistic mockups in seconds",
     caption:
-      "A mockup is only useful if it looks like yours. I designed and built Mockp, a free gallery with an editor that places your design in seconds, with all the realism it deserves.",
+      "A mockup is only useful if it suits the design it presents. I designed and developed Mockp, a free gallery with an editor that places a design in seconds, with full realism.",
     example: false,
     meta: { role: "Product Design & Development", team: "Personal project", duration: "[X] months", platform: "Web" },
     site: { label: "mockp.com", href: "https://mockp.com" },
@@ -328,22 +436,22 @@ export const posts: Post[] = [
       {
         id: "problem",
         title: "Problem",
-        heading: "Finding the right mockup was harder than it looked",
+        heading: "Finding the right mockup was harder than expected",
         body: [
-          "Presenting a design should be the easiest step, but it ended up being the one that cost me the most. And always for the same three reasons.",
+          "Presenting a design should be the simplest step, yet it consistently took the most effort, for the same three reasons.",
         ],
         points: [
-          { title: "Already seen", text: "The most popular mockups show up more and more often, which makes it hard for anything to feel unique.", figure: "copies" },
-          { title: "Trial and error", text: "Setting each one up in Photoshop took several minutes, and the result often fell flat. Something faster was needed.", figure: "photoshop" },
-          { title: "It didn't feel like me", text: "On their own, the free ones looked great, but when you put them together… Pinterest, though, knows what I like.", figure: "puzzle" },
+          { title: "Overused", text: "The most popular mockups appear everywhere, which makes it difficult for any presentation to feel distinctive.", figure: "copies" },
+          { title: "Trial and error", text: "Setting each one up in Photoshop took several minutes, and the result was often unconvincing. A faster process was needed.", figure: "photoshop" },
+          { title: "Inconsistent style", text: "Individually, free mockups looked good, but together they lacked a coherent style. Pinterest, by contrast, reflected my taste well.", figure: "puzzle" },
         ],
       },
       {
         id: "idea",
         title: "The idea",
-        heading: "A mockup gallery you browse like Pinterest",
+        heading: "A mockup gallery browsed like Pinterest",
         body: [
-          "Mockp brings free mockups together in a Pinterest-style gallery. Seeing them side by side shows which ones suit your style, and you can try as many as you like until one feels right.",
+          "Mockp brings free mockups together in a Pinterest-style gallery. Viewing them side by side makes it clear which ones suit a given style, and any number can be tried until one fits.",
         ],
         media: {
           kind: "masonry",
@@ -359,9 +467,9 @@ export const posts: Post[] = [
       {
         id: "editor",
         title: "Editor",
-        heading: "A built-in editor, made for this one job",
+        heading: "An integrated editor, designed for a single task",
         body: [
-          "Upload your design and the editor places it respecting masks, highlights and shadows. It feels real, as if you'd done it in your own Photoshop, but in a matter of seconds.",
+          "Once a design is uploaded, the editor places it while respecting masks, highlights and shadows. The result is as realistic as working in Photoshop, in a matter of seconds.",
         ],
         media: {
           kind: "editor-done",
@@ -376,9 +484,9 @@ export const posts: Post[] = [
       {
         id: "chroma",
         title: "How it works",
-        heading: "All it takes: the area has to be chroma green",
+        heading: "The only requirement: a chroma green area",
         body: [
-          "Every mockup marks the area to replace in chroma green. The editor detects it on its own: nothing to select, nothing to mask.",
+          "Each mockup marks the area to be replaced in chroma green. The editor detects it automatically, with no selection or masking required.",
         ],
         // La grabación del editor sola, sin fondo (petición del usuario).
         media: {
@@ -397,21 +505,23 @@ export const posts: Post[] = [
       {
         id: "results",
         title: "Results",
-        heading: "Presenting a design is the easy step again",
+        heading: "Presenting a design is the simplest step again",
         body: [
-          "Over 150 free mockups, and any of them is ready in ten seconds, without opening Photoshop or drawing a single mask.",
+          "More than 150 free mockups, each ready in ten seconds, without opening Photoshop or drawing a single mask.",
         ],
         // Tiempo real, sin cifras inventadas: Mockp tarda 10 s; Photoshop, "varios minutos"
         // (palabras de Adrián). Los 240 s de Photoshop solo fijan lo lento que avanza su barra.
         race: {
           fast: { label: "Mockp", seconds: 10, text: "Ready in 10 s" },
           slow: { label: "Photoshop", seconds: 240, text: "Several minutes" },
-          caption: "Both clocks run in real time from the moment you reach this section.",
+          caption: "Both timers run in real time from the moment this section comes into view.",
         },
       },
     ],
   },
 ];
+
+export const posts = allPosts.filter((p) => !p.hidden);
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 

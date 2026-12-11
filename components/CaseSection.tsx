@@ -1,5 +1,6 @@
 import type { HairlineName, Media as MediaT, Section } from "@/lib/posts";
 import type { Lang, UI } from "@/lib/i18n";
+import { BrandSheets } from "./BrandSheets";
 import { Hairline } from "./Hairline";
 import { Media } from "./Media";
 import { Race } from "./Race";
@@ -50,11 +51,11 @@ const FIGURE_LABEL_ES: Record<HairlineName, string> = {
 
 /** Imagen del case study con su pie: el pie es el alt, en el tono de la ficha.
  *  Con `figure`, una figura de Hairline a todo lo ancho en lugar de la imagen. */
-function Figure({ m, label }: { m: MediaT; label?: string }) {
+function Figure({ m, label, quiet }: { m: MediaT; label?: string; quiet?: boolean }) {
   return (
     <figure className="cs-figure">
       {m.figure ? <Hairline name={m.figure} label={label ?? m.alt} /> : <Media media={m} />}
-      <figcaption>{m.alt}</figcaption>
+      <figcaption className={quiet ? "sr-only" : undefined}>{m.alt}</figcaption>
     </figure>
   );
 }
@@ -63,16 +64,22 @@ function Figure({ m, label }: { m: MediaT; label?: string }) {
  *  texto y lo que lo prueba (puntos, cifras); después las
  *  imágenes, que ocupan las dos columnas o se salen de la pantalla. Si los
  *  puntos traen figura, pasan a ser una fila de figuras a todo lo ancho. */
-export function CaseSection({ s, lang, t }: { s: Section; lang: Lang; t: UI }) {
+/** `lead`: el capítulo se compone como la cabecera (petición del usuario): el titular
+ *  justo encima de la imagen, el texto debajo a todo lo ancho y, después, los puntos.
+ *  Solo si el capítulo trae una imagen suelta (sin pasos). */
+export function CaseSection({ s, lang, t, lead }: { s: Section; lang: Lang; t: UI; lead?: boolean }) {
   const FIGURE_LABEL = lang === "es" ? FIGURE_LABEL_ES : FIGURE_LABEL_EN;
+  if (s.layout === "editorial") return <Editorial s={s} lang={lang} />;
+  const leadMedia = (lead || s.layout === "lead") && s.media && !s.steps ? s.media : undefined;
   const figured = s.columns || s.points?.some((pt) => pt.figure);
   const figuredStats = s.stats?.some((st) => st.figure);
   return (
-    <section id={s.id} className="cs-section" aria-labelledby={`h-${s.id}`}>
+    <section id={s.id} className={leadMedia ? "cs-section cs-lead" : "cs-section"} aria-labelledby={`h-${s.id}`}>
       <div className="cs-chapter">
         <h2 id={`h-${s.id}`} className="cs-h2">
           {s.heading ?? s.title}
         </h2>
+        {leadMedia && <Figure m={leadMedia} label={leadMedia.figure && FIGURE_LABEL[leadMedia.figure]} quiet />}
         <div className="cs-chapter-body">
           {s.body.map((p, k) => (
             <p key={k} className="cs-p">
@@ -107,6 +114,7 @@ export function CaseSection({ s, lang, t }: { s: Section; lang: Lang; t: UI }) {
           {s.points!.map((pt) => (
             <li key={pt.title}>
               {pt.figure && <Hairline name={pt.figure} label={FIGURE_LABEL[pt.figure]} />}
+              {pt.media && <Media media={pt.media} />}
               <p className="cs-list-title">{pt.title}</p>
               <p className="cs-list-text">{pt.text}</p>
             </li>
@@ -128,7 +136,7 @@ export function CaseSection({ s, lang, t }: { s: Section; lang: Lang; t: UI }) {
       {s.steps && s.media ? (
         <Steps media={s.media} steps={s.steps} />
       ) : (
-        s.media && <Figure m={s.media} label={s.media.figure && FIGURE_LABEL[s.media.figure]} />
+        s.media && !leadMedia && <Figure m={s.media} label={s.media.figure && FIGURE_LABEL[s.media.figure]} />
       )}
       {s.after && <Figure m={s.after} />}
       {s.gallery?.every((m) => m.figure) && (
@@ -147,6 +155,42 @@ export function CaseSection({ s, lang, t }: { s: Section; lang: Lang; t: UI }) {
             <Figure key={k} m={m} />
           ))}
         </div>
+      )}
+    </section>
+  );
+}
+
+/** Capítulo editorial (petición del usuario): el titular, el texto en dos columnas
+ *  y una sola fila de imagen, a lo ancho. Con `after`, por parejas: dos columnas,
+ *  cada una con su imagen y, debajo, su párrafo. */
+function Editorial({ s, lang }: { s: Section; lang: Lang }) {
+  return (
+    <section id={s.id} className="cs-section cs-ed" aria-labelledby={`h-${s.id}`}>
+      <h2 id={`h-${s.id}`} className="cs-h2">
+        {s.heading ?? s.title}
+      </h2>
+      {s.after ? (
+        // Por parejas: cada imagen, con su párrafo debajo (media → body[0], after → body[1]).
+        <div className="cs-ed-cols cs-ed-pairs">
+          {[s.media, s.after].map((m, k) => (
+            <div key={k} className="cs-ed-pair">
+              {m && <Figure m={m} quiet />}
+              <p className="cs-p">{s.body[k]}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="cs-ed-cols">
+            {s.body.map((p, k) => (
+              <p key={k} className="cs-p">
+                {p}
+              </p>
+            ))}
+          </div>
+          {s.brand ? <BrandSheets lang={lang} /> : s.media && <Figure m={s.media} quiet />}
+          {s.note && <p className="cs-p cs-note">{s.note}</p>}
+        </>
       )}
     </section>
   );
