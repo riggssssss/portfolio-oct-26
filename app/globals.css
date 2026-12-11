@@ -1641,15 +1641,11 @@ html[data-reveal="down"] .feed .media > svg {
 .cs-ed-cols .cs-p + .cs-p {
   margin-top: 0;
 }
-/* Capítulo técnico (petición del usuario): las tecnologías en dos grupos, frontend y
-   backend, en las dos columnas del texto editorial; cada una en su caja (fondo y radio
-   de las imágenes) y, debajo de cada grupo, su párrafo. */
+/* Capítulo técnico (petición del usuario): en filas, una por grupo. El nombre del grupo,
+   debajo sus cajas en una fila y, debajo, su párrafo. La letra de las cajas, la de la paleta
+   de Blumna: relativa al ancho del capítulo, como en las láminas (.bs). */
 .cs-stack {
   container-type: inline-size;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--gap-block);
-  row-gap: var(--gap-block);
   margin-top: var(--gap-group);
 }
 .cs-stack-label {
@@ -1661,18 +1657,17 @@ html[data-reveal="down"] .feed .media > svg {
 }
 .cs-stack dl {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: var(--gap-caption);
   margin: 0;
 }
-/* La letra de las cajas, la misma que en la paleta de Blumna (petición del usuario):
-   relativa al ancho del capítulo, como en las láminas (.bs). */
 .cs-stack dl > div {
   padding: var(--gap-text);
-  font-size: clamp(10px, 1.333cqw, 16px);
-  line-height: 1.375;
   border-radius: var(--radius);
   background: var(--fill);
+  font-size: clamp(10px, 1.333cqw, 16px);
+  line-height: 1.375;
 }
 .cs-stack dt {
   color: var(--ink);
@@ -1682,14 +1677,17 @@ html[data-reveal="down"] .feed .media > svg {
   margin: var(--gap-pair) 0 0;
   color: var(--ink-2);
 }
-/* El párrafo de cada grupo, bajo sus cajas, como el texto bajo una imagen. */
-.cs-stack-group > .cs-p {
-  margin-top: var(--gap-text);
+.cs-stack .cs-p {
+  margin: var(--gap-text) 0 0;
   text-wrap: pretty;
 }
+.cs-stack-group + .cs-stack-group {
+  margin-top: var(--gap-block);
+}
+/* En el móvil, las cajas de dos en dos. */
 @media (max-width: 600px) {
-  .cs-stack {
-    grid-template-columns: minmax(0, 1fr);
+  .cs-stack dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 /* Comentario personal bajo la imagen, como la descripción de la cabecera. */

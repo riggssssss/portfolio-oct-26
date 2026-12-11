@@ -432,7 +432,7 @@ const allPosts: Post[] = [
               { name: "Vite", role: "Build" },
               { name: "Lenis", role: "Smooth scrolling" },
             ],
-            text: "Everything is written in TypeScript, from the interface to the server. I serve every image in WebP and load it only when it comes into view, so the shop stays fast on a phone.",
+            text: "Everything is written in TypeScript, from the interface to the server. I serve every image in WebP and load it only when it comes into view, so the shop stays fast on a phone. The cover image is requested before anything else, and Lenis smooths the scrolling so moving through the catalogue feels fluid.",
           },
           {
             label: "Back end and services",
@@ -442,7 +442,7 @@ const allPosts: Post[] = [
               { name: "Resend", role: "Transactional email" },
               { name: "Vercel", role: "Hosting" },
             ],
-            text: "The card is typed into Stripe's own fields, never on my server. A signed webhook confirms each payment, the order is saved in Supabase and Resend sends the emails.",
+            text: "Behind it runs a server I wrote in TypeScript on Node, deployed on Vercel. Orders, customer accounts and visits are stored in a Supabase PostgreSQL database closed to the browser, so only the server can read them. Payments go through Stripe with a signed webhook and Resend sends the emails.",
           },
         ],
       },
