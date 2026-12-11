@@ -9,7 +9,8 @@ import { bump, readStats, statsOn } from "@/lib/stats";
 const DAY = 60 * 60 * 24;
 
 async function check(slug: string) {
-  return statsOn && getPost(slug) ? null : new Response(null, { status: 404 });
+  if (!statsOn) return new Response(null, { status: 404, headers: { "x-stats": "off" } });
+  return getPost(slug) ? null : new Response(null, { status: 404, headers: { "x-stats": "no-post" } });
 }
 
 export async function GET(_req: NextRequest, ctx: RouteContext<"/api/stats/[slug]">) {

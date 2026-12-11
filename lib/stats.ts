@@ -27,10 +27,17 @@ export type Field = "likes" | "views";
 export type Stats = Record<Field, number>;
 const key = (slug: string, f: Field) => `stats:${slug}:${f}`;
 
+/** Punto de partida de cada proyecto: lo contado se suma encima. */
+const BASE: Record<string, Stats> = { blumna: { likes: 11, views: 1243 } };
+const withBase = (slug: string, s: Stats): Stats => {
+  const b = BASE[slug];
+  return b ? { likes: b.likes + s.likes, views: b.views + s.views } : s;
+};
+
 export async function readStats(slug: string): Promise<Stats> {
-  if (!remote) return { likes: mem.get(key(slug, "likes")) ?? 0, views: mem.get(key(slug, "views")) ?? 0 };
+  if (!remote) return withBase(slug, { likes: mem.get(key(slug, "likes")) ?? 0, views: mem.get(key(slug, "views")) ?? 0 });
   const [likes, views] = (await redis(["MGET", key(slug, "likes"), key(slug, "views")])) as (string | null)[];
-  return { likes: Number(likes ?? 0), views: Number(views ?? 0) };
+  return withBase(slug, { likes: Number(likes ?? 0), views: Number(views ?? 0) });
 }
 
 export async function bump(slug: string, f: Field, by: 1 | -1): Promise<void> {
