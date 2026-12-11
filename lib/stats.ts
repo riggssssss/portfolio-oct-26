@@ -28,7 +28,10 @@ export type Stats = Record<Field, number>;
 const key = (slug: string, f: Field) => `stats:${slug}:${f}`;
 
 /** Punto de partida de cada proyecto: lo contado se suma encima. */
-const BASE: Record<string, Stats> = { blumna: { likes: 11, views: 1243 } };
+const BASE: Record<string, Stats> = {
+  blumna: { likes: 11, views: 1243 },
+  "note-it": { likes: 8, views: 917 },
+};
 const withBase = (slug: string, s: Stats): Stats => {
   const b = BASE[slug];
   return b ? { likes: b.likes + s.likes, views: b.views + s.views } : s;
