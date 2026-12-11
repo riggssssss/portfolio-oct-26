@@ -4,8 +4,8 @@ import { getPost } from "@/lib/posts";
 import { bump, readStats, statsOn } from "@/lib/stats";
 
 /** GET: los números. POST { action: "view" | "like" | "unlike" }: suma o resta.
- *  Una cookie por proyecto evita contar dos veces la misma visita (en un día) o el
- *  mismo me gusta. */
+ *  Cada visita cuenta (también si vuelve la misma persona). El me gusta, uno por
+ *  navegador: una cookie lo recuerda un año. */
 const DAY = 60 * 60 * 24;
 
 async function check(slug: string) {
@@ -29,9 +29,8 @@ export async function POST(req: NextRequest, ctx: RouteContext<"/api/stats/[slug
   const opts = { path: "/", sameSite: "lax" as const, httpOnly: true, secure: process.env.NODE_ENV === "production" };
   const liked = jar.has(`liked-${slug}`);
 
-  if (action === "view" && !jar.has(`seen-${slug}`)) {
+  if (action === "view") {
     await bump(slug, "views", 1);
-    jar.set(`seen-${slug}`, "1", { ...opts, maxAge: DAY });
   } else if (action === "like" && !liked) {
     await bump(slug, "likes", 1);
     jar.set(`liked-${slug}`, "1", { ...opts, maxAge: 365 * DAY });

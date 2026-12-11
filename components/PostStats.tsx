@@ -6,6 +6,9 @@ import { EyeLine, HeartLine } from "./Icons";
 
 type Stats = { likes: number; views: number; liked: boolean };
 
+/* En desarrollo React monta dos veces seguidas: así la visita se cuenta una sola. */
+const lastView = new Map<string, number>();
+
 /** Me gusta y visitas del proyecto, en la barra del case study junto a la X. Cuenta
  *  la visita al abrir y no aparece hasta tener los números (si el contador no está
  *  conectado, no aparece). */
@@ -15,7 +18,10 @@ export function PostStats({ slug, lang, like, views }: { slug: string; lang: Lan
 
   useEffect(() => {
     let live = true;
-    fetch(api, { method: "POST", body: JSON.stringify({ action: "view" }) })
+    const now = Date.now();
+    const again = now - (lastView.get(api) ?? 0) < 2000;
+    lastView.set(api, now);
+    fetch(api, again ? undefined : { method: "POST", body: JSON.stringify({ action: "view" }) })
       .then((r) => (r.ok ? r.json() : null))
       .then((d: Stats | null) => live && d && setS(d))
       .catch(() => {});

@@ -2,8 +2,11 @@
  *  REST, sin dependencias) con las variables que crea Vercel al conectarlo, o las
  *  de Upstash. Sin ellas, en desarrollo se cuentan en memoria para poder probarlo;
  *  en producción el contador no se muestra (nunca cifras inventadas). */
-const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
-const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
+/* Vercel puede ponerles prefijo (STORAGE_KV_REST_API_URL…): vale cualquiera que acabe así. */
+const env = (suffix: string) =>
+  Object.entries(process.env).find(([k, v]) => v && (k === suffix || k.endsWith(`_${suffix}`)))?.[1];
+const url = env("KV_REST_API_URL") ?? env("UPSTASH_REDIS_REST_URL");
+const token = env("KV_REST_API_TOKEN") ?? env("UPSTASH_REDIS_REST_TOKEN");
 const remote = Boolean(url && token);
 export const statsOn = remote || process.env.NODE_ENV !== "production";
 
