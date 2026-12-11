@@ -3,6 +3,7 @@ import { Figtree } from "next/font/google";
 import { site } from "@/lib/site";
 import { ui } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { getUi } from "@/lib/view";
 import { Curtain } from "@/components/CurtainLink";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -12,7 +13,7 @@ import { LangTransition } from "@/components/LangTransition";
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = ui[await getLang()];
+  const t = await getUi(await getLang());
   return {
     title: { default: `${site.name} · ${t.role_}`, template: `%s · ${site.name}` },
     description: t.bio,

@@ -1,13 +1,14 @@
 import { posts } from "@/lib/posts";
-import { localize, ui } from "@/lib/i18n";
+import { localize } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { getUi } from "@/lib/view";
 import { Layout, Location, Profile, TopBar } from "@/components/Shell";
 import { PostCard } from "@/components/PostCard";
 import { LangSwitch } from "@/components/LangSwitch";
 
 export default async function Home() {
   const lang = await getLang();
-  const t = ui[lang];
+  const t = await getUi(lang);
   const ordered = localize(
     [...posts].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || b.date.localeCompare(a.date)),
     lang,

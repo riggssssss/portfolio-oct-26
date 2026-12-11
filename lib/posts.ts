@@ -80,6 +80,9 @@ export type Section = {
   brand?: boolean;
   /** Un comentario personal bajo la imagen (capítulo editorial). */
   note?: string;
+  /** Capítulo editorial técnico: las tecnologías por grupos, cada grupo una columna con
+   *  sus cajas (nombre y papel) y, debajo, su párrafo (`text`). */
+  stack?: { label: string; items: { name: string; role: string }[]; text: string }[];
 };
 
 export type Post = {
@@ -309,11 +312,11 @@ const allPosts: Post[] = [
         // inicio: 0–7,9 s + 15–33,5 s. ficha: 0–8,3 s (menú, Lámparas, Novo) + 32,1–38,4 s (buscador).
         id: "mobile",
         title: "Mobile",
-        heading: "On a phone, the shop works like an app",
+        heading: "On a phone, the shop feels like a native app",
         layout: "editorial",
         body: [
-          "The home page is browsed with one thumb, and each piece has its own photo carousel.",
-          "From the menu, each category is a tap away, and the search shows recently viewed pieces.",
+          "Browsing the home page.",
+          "Browsing the catalogue and a product page.",
         ],
         media: {
           kind: "phone",
@@ -409,6 +412,38 @@ const allPosts: Post[] = [
           { title: "Custom analytics", text: "Analytics built in-house, showing how customers browse and what they purchase.", figure: "charts" },
           { title: "Customer area", text: "Each customer has an account to track orders and refunds.", figure: "parcel" },
           { title: "Emails", text: "Automated notifications at each key step, manual messages from the panel, and further types in development.", figure: "rack" },
+        ],
+      },
+      {
+        // Lo técnico (petición del usuario), para quien lo lea como frontend. Tecnologías y
+        // decisiones sacadas del código de la tienda (package.json, server/stripe.ts,
+        // server/account.ts, server/mail.ts, src/shop), solo leído.
+        id: "stack",
+        title: "Stack",
+        heading: "React and TypeScript at the front, Supabase and Stripe behind",
+        layout: "editorial",
+        body: [],
+        stack: [
+          {
+            label: "Front end",
+            items: [
+              { name: "React 19", role: "Interface" },
+              { name: "TypeScript", role: "All the code" },
+              { name: "Vite", role: "Build" },
+              { name: "Lenis", role: "Smooth scrolling" },
+            ],
+            text: "Everything is written in TypeScript, from the interface to the server. I serve every image in WebP and load it only when it comes into view, so the shop stays fast on a phone.",
+          },
+          {
+            label: "Back end and services",
+            items: [
+              { name: "Supabase", role: "Data and accounts" },
+              { name: "Stripe", role: "Payments" },
+              { name: "Resend", role: "Transactional email" },
+              { name: "Vercel", role: "Hosting" },
+            ],
+            text: "The card is typed into Stripe's own fields, never on my server. A signed webhook confirms each payment, the order is saved in Supabase and Resend sends the emails.",
+          },
         ],
       },
     ],

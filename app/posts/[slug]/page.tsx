@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPost, posts } from "@/lib/posts";
 import { site } from "@/lib/site";
-import { localize, ui } from "@/lib/i18n";
+import { localize } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { getUi, getView, orderSections } from "@/lib/view";
 import { Layout, TopBar } from "@/components/Shell";
 import { LangSwitch } from "@/components/LangSwitch";
 import { ProjectLink } from "@/components/ProjectLink";
@@ -33,8 +34,9 @@ export default async function PostPage({ params }: Props) {
   const found = getPost((await params).slug);
   if (!found) notFound();
   const lang = await getLang();
-  const t = ui[lang];
-  const post = localize(found, lang);
+  const t = await getUi(lang);
+  const loc = localize(found, lang);
+  const post = { ...loc, sections: orderSections(loc.sections, await getView()) };
 
   // El primer paso del índice es la cabecera (título, imagen, descripción), en todos los proyectos.
   const aside = (

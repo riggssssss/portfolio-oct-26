@@ -130,11 +130,9 @@ export const es: Record<string, string> = {
   "The Showcase screen in the panel, with the home's blocks in order, ready to edit":
     "La pantalla Escaparate del panel, con los bloques del inicio en orden y listos para editar",
   Mobile: "Móvil",
-  "On a phone, the shop works like an app": "En el móvil, la tienda se usa como una app",
-  "The home page is browsed with one thumb, and each piece has its own photo carousel.":
-    "El inicio se recorre con un solo pulgar, y cada pieza tiene su propio carrusel de fotos.",
-  "From the menu, each category is a tap away, and the search shows recently viewed pieces.":
-    "Desde el menú, cada categoría queda a un toque, y el buscador recuerda las piezas vistas.",
+  "On a phone, the shop feels like a native app": "En el móvil, la tienda se siente como una app nativa",
+  "Browsing the home page.": "Navegación por la página de inicio.",
+  "Browsing the catalogue and a product page.": "Navegación por el catálogo y la ficha de producto.",
   "Scrolling Blumna's home page on a phone, through the lamps and the plant pots":
     "El inicio de Blumna en el móvil, bajando por las lámparas y las macetas",
   "Opening the lamps from the menu on a phone, then the Novo lamp":
@@ -315,4 +313,17 @@ export const es: Record<string, string> = {
   "Time picker": "Selector de hora",
   "More completed bookings": "Más reservas completadas",
   "completed bookings": "reservas completadas",
+  "React and TypeScript at the front, Supabase and Stripe behind": "React y TypeScript delante, Supabase y Stripe detrás",
+  "Front end": "Frontend",
+  "Back end and services": "Backend y servicios",
+  "Interface": "Interfaz",
+  "All the code": "Todo el código",
+  "Build": "Compilación",
+  "Smooth scrolling": "Scroll suave",
+  "Data and accounts": "Datos y cuentas",
+  "Payments": "Pagos",
+  "Transactional email": "Correo automático",
+  "Hosting": "Alojamiento",
+  "Everything is written in TypeScript, from the interface to the server. I serve every image in WebP and load it only when it comes into view, so the shop stays fast on a phone.": "Todo está escrito en TypeScript, de la interfaz al servidor. Sirvo cada imagen en WebP y la cargo solo cuando llega a la pantalla, para que la tienda vaya rápida en el móvil.",
+  "The card is typed into Stripe's own fields, never on my server. A signed webhook confirms each payment, the order is saved in Supabase and Resend sends the emails.": "La tarjeta se escribe en los campos de Stripe, nunca en mi servidor. Un webhook firmado confirma cada pago, el pedido se guarda en Supabase y Resend envía los correos.",
 };

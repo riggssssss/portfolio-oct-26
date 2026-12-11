@@ -93,6 +93,18 @@ const TEXT = new Set(["title", "caption", "heading", "body", "note", "text", "al
 
 /** El post en el idioma pedido: cada texto se busca en la tabla inglés → español
  *  (lib/posts.es.ts); lo que no está, se queda como está. */
+/** La bio del modo frontend (ver lib/view.ts): lo mismo, con frontend primero. */
+export const uiFrontend: Record<Lang, Partial<UI>> = {
+  en: {
+    role_: "Frontend developer & product designer",
+    bio: "Frontend developer and product designer. I build the products I design, from the idea to production.",
+  },
+  es: {
+    role_: "Desarrollador frontend y diseñador de producto",
+    bio: "Desarrollador frontend y diseñador de producto. Construyo los productos que diseño, de la idea a producción.",
+  },
+};
+
 export function localize<T>(x: T, lang: Lang): T {
   if (lang === "en") return x;
   const walk = (v: unknown, key?: string): unknown => {

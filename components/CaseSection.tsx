@@ -181,13 +181,33 @@ function Editorial({ s, lang }: { s: Section; lang: Lang }) {
         </div>
       ) : (
         <>
-          <div className="cs-ed-cols">
-            {s.body.map((p, k) => (
-              <p key={k} className="cs-p">
-                {p}
-              </p>
-            ))}
-          </div>
+          {s.body.length > 0 && (
+            <div className="cs-ed-cols">
+              {s.body.map((p, k) => (
+                <p key={k} className="cs-p">
+                  {p}
+                </p>
+              ))}
+            </div>
+          )}
+          {s.stack && (
+            <div className="cs-stack">
+              {s.stack.map((g) => (
+                <div key={g.label} className="cs-stack-group">
+                  <h3 className="cs-stack-label">{g.label}</h3>
+                  <dl>
+                    {g.items.map((x) => (
+                      <div key={x.name}>
+                        <dt>{x.name}</dt>
+                        <dd>{x.role}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="cs-p">{g.text}</p>
+                </div>
+              ))}
+            </div>
+          )}
           {s.brand ? <BrandSheets lang={lang} /> : s.media && <Figure m={s.media} quiet />}
           {s.note && <p className="cs-p cs-note">{s.note}</p>}
         </>

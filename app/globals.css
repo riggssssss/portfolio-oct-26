@@ -1641,6 +1641,57 @@ html[data-reveal="down"] .feed .media > svg {
 .cs-ed-cols .cs-p + .cs-p {
   margin-top: 0;
 }
+/* Capítulo técnico (petición del usuario): las tecnologías en dos grupos, frontend y
+   backend, en las dos columnas del texto editorial; cada una en su caja (fondo y radio
+   de las imágenes) y, debajo de cada grupo, su párrafo. */
+.cs-stack {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap-block);
+  row-gap: var(--gap-block);
+  margin-top: var(--gap-group);
+}
+.cs-stack-label {
+  margin: 0 0 var(--gap-object);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--faint);
+}
+.cs-stack dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-caption);
+  margin: 0;
+}
+/* La letra de las cajas, la misma que en la paleta de Blumna (petición del usuario):
+   relativa al ancho del capítulo, como en las láminas (.bs). */
+.cs-stack dl > div {
+  padding: var(--gap-text);
+  font-size: clamp(10px, 1.333cqw, 16px);
+  line-height: 1.375;
+  border-radius: var(--radius);
+  background: var(--fill);
+}
+.cs-stack dt {
+  color: var(--ink);
+}
+/* Sobre la caja, el gris claro apenas se lee: el papel va en el gris de lectura. */
+.cs-stack dd {
+  margin: var(--gap-pair) 0 0;
+  color: var(--ink-2);
+}
+/* El párrafo de cada grupo, bajo sus cajas, como el texto bajo una imagen. */
+.cs-stack-group > .cs-p {
+  margin-top: var(--gap-text);
+  text-wrap: pretty;
+}
+@media (max-width: 600px) {
+  .cs-stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 /* Comentario personal bajo la imagen, como la descripción de la cabecera. */
 .cs-note {
   margin-top: var(--gap-text);
