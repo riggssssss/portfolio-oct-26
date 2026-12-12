@@ -4,6 +4,11 @@ export const es: Record<string, string> = {
   // Comunes
   Problem: "Problema",
   Process: "Proceso",
+  "A middle ground between the familiar and the surprising": "Un punto medio entre lo conocido y lo sorprendente",
+  "For the home page I hesitated between an artistic catalogue, with plenty of content, and something simple that led straight to the pieces. I made a hybrid, with a large visual cover that already links to the catalogue.":
+    "En el inicio dudé entre un catálogo artístico, con mucho contenido, y algo sencillo que llevara directo a las piezas. Hice un híbrido, con una portada muy visual que ya enlaza al catálogo.",
+  "For the product page I weighed the traditional image carousel against a horizontal scroll, which risked an unpleasant surprise. That became a hybrid too, with large images in the usual vertical scroll.":
+    "En la ficha dudé entre el carrusel de imágenes tradicional y un scroll horizontal, que podía sorprender para mal. También hice un híbrido, con imágenes grandes en el scroll vertical de siempre.",
   Results: "Resultados",
   "Product designer": "Diseñador de producto",
   Web: "Web",

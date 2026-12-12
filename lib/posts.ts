@@ -280,8 +280,18 @@ const allPosts: Post[] = [
           "Geist Mono is kept for the product label alone, and apart from the logo there is not a single rounded corner.",
         ],
       },
-      // Proceso, oculto (petición del usuario, 2026-12-11): sobraba. El archivo de Figma dibujado en
-      // código (FigmaFile, `figma: true`) queda guardado hasta que la tienda esté de verdad en Figma.
+      {
+        // Proceso, de vuelta (petición del usuario, 2026-12-12), con el archivo de Figma dibujado en código.
+        id: "process",
+        title: "Process",
+        heading: "A middle ground between the familiar and the surprising",
+        layout: "editorial",
+        body: [
+          "For the home page I hesitated between an artistic catalogue, with plenty of content, and something simple that led straight to the pieces. I made a hybrid, with a large visual cover that already links to the catalogue.",
+          "For the product page I weighed the traditional image carousel against a horizontal scroll, which risked an unpleasant surprise. That became a hybrid too, with large images in the usual vertical scroll.",
+        ],
+        figma: true,
+      },
       {
         // La tienda, en un solo capítulo con sus partes (`sub`): en el índice cuenta como una.
         id: "shop",
@@ -515,6 +525,7 @@ const allPosts: Post[] = [
           },
         ],
       },
+      /* Oculta (petición del usuario, 2026-12-12).
       {
         // Lo que falta. La causa es real (Lighthouse en móvil, 63 y 6,9 s); la nota no se enseña.
         id: "reflection",
@@ -526,6 +537,7 @@ const allPosts: Post[] = [
           "The panel is ready to record how each customer browses. That data will show which decisions work and which need another look, once the shop starts selling.",
         ],
       },
+      */
     ],
   },
   {

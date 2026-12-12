@@ -103,9 +103,13 @@ function Frame({ x, y, w, h, name, sel, children }: { x: number; y: number; w: n
 
 const Img = (src: string) => <img src={`${B}fig/${src}.webp`} alt="" loading="lazy" decoding="async" />;
 
-/** Una pantalla de escritorio: 245 × 153, en una de las cuatro columnas del lienzo. */
-function Desk({ c, y, name, src }: { c: number; y: number; name: string; src: string }) {
-  return <Frame x={-110 + c * 265} y={y} w={245} h={153} name={name}>{Img(src)}</Frame>;
+/** La rejilla del lienzo: columnas de 245 con 40 de calle, y filas de escritorio de 153 con 40. */
+const COL = [-150, 135, 420, 705];
+const ROW = [56, 249, 442, 635, 828];
+
+/** Una pantalla de escritorio: 245 × 153. */
+function Desk({ x, y, name, src }: { x: number; y: number; name: string; src: string }) {
+  return <Frame x={x} y={y} w={245} h={153} name={name}>{Img(src)}</Frame>;
 }
 
 function Field({ l, v }: { l: ReactNode; v: string }) {
@@ -140,7 +144,7 @@ export function FigmaFile({ lang }: { lang: Lang }) {
     { label: t.title, icon: ICON.text, depth: 2 },
     { label: t.price, icon: ICON.text, depth: 2 },
     { label: t.add, icon: ICON.comp, depth: 2, comp: true },
-    ...[`${t.product} / V2`, `${t.product} / V1`, t.cart, t.catalogue, t.home, `${t.home} / V3`, `${t.home} / V2`, `${t.home} / V1`].map((label) => ({ label, icon: ICON.frame, depth: 0, open: false })),
+    ...[t.home, t.cart, t.catalogue, `${t.product} / V2`, `${t.product} / V1`, `${t.home} / V1`, t.styles].map((label) => ({ label, icon: ICON.frame, depth: 0, open: false })),
   ];
   return (
     <div className="fg-wrap" role="img" aria-label={t.alt}>
@@ -148,23 +152,17 @@ export function FigmaFile({ lang }: { lang: Lang }) {
         {/* Lienzo */}
         <div className="fg-canvas">
           {/* Todo a la misma escala, 17 %: escritorio 1440 × 900 y móvil 390 × 844, como en un
-              archivo de verdad. El lienzo está a medio desplazar y los bordes cortan marcos. */}
-          <Desk c={0} y={44} name={t.home + " / V1"} src="inicio-v1" />
-          <Desk c={1} y={44} name={t.home + " / V2"} src="inicio-v2" />
-          <Desk c={2} y={44} name={t.home + " / V3"} src="inicio-v3" />
-          <Desk c={3} y={44} name={t.home} src="inicio" />
+              archivo de verdad. Cuatro columnas de 245 con 40 de calle, todas alineadas arriba.
+              En el centro, las dos páginas enteras en vertical. A la izquierda, las versiones y
+              el sistema. A la derecha, el móvil y el resto de pantallas. El lienzo corta las
+              columnas de los lados, como a medio desplazar. */}
+          <Frame x={COL[1]} y={ROW[0]} w={245} h={577} name={t.home}>{Img("inicio-largo")}</Frame>
+          <Frame x={COL[2]} y={ROW[0]} w={245} h={514} name={t.product} sel>{Img("ficha")}</Frame>
 
-          {(["m-home-pantalla", "m-home", "m-cat", "m-pp", "m-pp-etiqueta", "m-menu"] as const).map((src, k) => (
-            <Frame key={src} x={-109 + k * 88.4} y={240} w={66} h={143} name={t.phones[k]}>{Img(src)}</Frame>
-          ))}
-
-          <Desk c={0} y={426} name={t.product + " / V1"} src="ficha-v1" />
-          <Desk c={1} y={426} name={t.product + " / V2"} src="ficha-v2" />
-          <Frame x={420} y={240} w={245} h={514} name={t.product} sel>{Img("ficha")}</Frame>
-          <Desk c={3} y={240} name={t.catalogue} src="catalogo" />
-          <Desk c={3} y={436} name={t.cart} src="carrito" />
-
-          <Frame x={-110} y={622} w={245} h={153} name={t.components}>
+          <Desk x={COL[0]} y={ROW[0]} name={t.home + " / V1"} src="inicio-v1" />
+          <Desk x={COL[0]} y={ROW[1]} name={t.product + " / V1"} src="ficha-v1" />
+          <Desk x={COL[0]} y={ROW[2]} name={t.product + " / V2"} src="ficha-v2" />
+          <Frame x={COL[0]} y={ROW[3]} w={245} h={153} name={t.components}>
             <div className="fg-comps">
               <div className="fg-comp-row">
                 <span className="fg-step">− <b>1</b> +</span>
@@ -173,7 +171,7 @@ export function FigmaFile({ lang }: { lang: Lang }) {
               <span className="fg-link fg-link-box">{lang === "es" ? "Ver más especificaciones" : "See more specifications"}<span>→</span></span>
             </div>
           </Frame>
-          <Frame x={155} y={622} w={245} h={153} name={t.styles}>
+          <Frame x={COL[0]} y={ROW[4]} w={245} h={153} name={t.styles}>
             <div className="fg-styles">
               <div className="fg-sw">
                 {["#171615", "#4F4B47", "#76716B", "#96918A", "#F0EFEB"].map((c) => (
@@ -186,6 +184,12 @@ export function FigmaFile({ lang }: { lang: Lang }) {
               </div>
             </div>
           </Frame>
+
+          {(["m-home-pantalla", "m-home", "m-cat", "m-pp", "m-pp-etiqueta", "m-menu"] as const).map((src, k) => (
+            <Frame key={src} x={COL[3] + (k % 3) * 86} y={ROW[0] + Math.floor(k / 3) * 183} w={66} h={143} name={t.phones[k]}>{Img(src)}</Frame>
+          ))}
+          <Desk x={COL[3]} y={ROW[0] + 366} name={t.catalogue} src="catalogo" />
+          <Desk x={COL[3]} y={ROW[0] + 559} name={t.cart} src="carrito" />
 
           <div className="fg-tools">
             {TOOLS.map(([d, more], k) => (
