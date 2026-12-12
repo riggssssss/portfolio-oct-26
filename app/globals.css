@@ -1668,8 +1668,7 @@ html[data-reveal="down"] .feed .media > svg {
   }
 }
 /* Capítulo técnico (petición del usuario): en filas, una por grupo. El nombre del grupo,
-   debajo sus cajas en una fila y, debajo, su párrafo. La letra de las cajas, la de la paleta
-   de Blumna: relativa al ancho del capítulo, como en las láminas (.bs). */
+   debajo su párrafo, sus herramientas, cada una con su logo, y justo después el código. */
 .cs-stack {
   container-type: inline-size;
   margin-top: var(--gap-group);
@@ -1684,36 +1683,378 @@ html[data-reveal="down"] .feed .media > svg {
 .cs-stack dl {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
   gap: var(--gap-caption);
   margin: 0;
 }
+/* Sin caja (petición del usuario): el logo y, a su derecha, el nombre y para qué sirve. La fila
+   ocupa todo el ancho, de borde a borde de la imagen de debajo. */
+.cs-stack dl:not(.cs-scores) {
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  margin-block: 32px var(--gap-group);
+}
+.cs-stack dl:not(.cs-scores) > div {
+  position: relative;
+  padding-left: 60px;
+}
 .cs-stack dl > div {
-  padding: var(--gap-text);
-  border-radius: var(--radius);
-  background: var(--fill);
-  font-size: clamp(10px, 1.333cqw, 16px);
-  line-height: 1.375;
+  font-size: clamp(16px, 2.2cqw, var(--fs-body));
+  line-height: 1.4;
 }
 .cs-stack dt {
   color: var(--ink);
 }
-/* Sobre la caja, el gris claro apenas se lee: el papel va en el gris de lectura. */
+/* Cada logo, en su recuadro gris claro (petición del usuario). */
+.cs-stack dt img {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 48px;
+  height: 48px;
+  margin-block: auto;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: #f8f8f7; /* más claro que --fill (petición del usuario) */
+  object-fit: contain;
+}
 .cs-stack dd {
-  margin: var(--gap-pair) 0 0;
-  color: var(--ink-2);
+  margin: 0;
+  color: var(--faint);
 }
 .cs-stack .cs-p {
-  margin: var(--gap-text) 0 0;
+  margin: 0;
   text-wrap: pretty;
 }
 .cs-stack-group + .cs-stack-group {
   margin-top: var(--gap-block);
 }
-/* En el móvil, las cajas de dos en dos. */
+/* En el móvil, de dos en dos. */
 @media (max-width: 600px) {
   .cs-stack dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Sin ancho para las cuatro en fila, de dos en dos. */
+@container (max-width: 700px) {
+  .cs-stack dl:not(.cs-scores) {
+    grid-template-columns: repeat(2, auto);
+    justify-content: stretch;
+    row-gap: var(--gap-group);
+  }
+}
+@container (max-width: 500px) {
+  .cs-stack dl:not(.cs-scores) > div {
+    padding-left: 50px;
+    font-size: 15px;
+  }
+  .cs-stack dt img {
+    width: 40px;
+    height: 40px;
+    padding: 11px;
+  }
+}
+/* Las notas (petición del usuario): cuatro círculos iguales en una fila, tocándose, con la cifra
+   y su nombre dentro. En el móvil, de dos en dos. */
+.cs-stack .cs-scores {
+  gap: 0;
+}
+/* Los bordes de fuera, como los de las cajas (petición del usuario): la fila acaba en las mismas
+   esquinas. */
+@media (min-width: 601px) {
+  .cs-stack .cs-scores > :first-child {
+    border-radius: var(--radius) var(--r) var(--r) var(--radius);
+  }
+  .cs-stack .cs-scores > :last-child {
+    border-radius: var(--r) var(--radius) var(--radius) var(--r);
+  }
+}
+@media (max-width: 600px) {
+  .cs-stack .cs-scores > :nth-child(1) {
+    border-top-left-radius: var(--radius);
+  }
+  .cs-stack .cs-scores > :nth-child(2) {
+    border-top-right-radius: var(--radius);
+  }
+  .cs-stack .cs-scores > :nth-child(3) {
+    border-bottom-left-radius: var(--radius);
+  }
+  .cs-stack .cs-scores > :nth-child(4) {
+    border-bottom-right-radius: var(--radius);
+  }
+}
+/* Su nombre va debajo, como un pie. */
+.cs-scores + .cs-stack-label {
+  margin: var(--gap-text) 0 0;
+}
+.cs-stack .cs-scores > div {
+  position: relative;
+  display: grid;
+  place-content: center;
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  --r: 36%;
+  border-radius: var(--r);
+  overflow: hidden;
+  isolation: isolate;
+  background: none;
+}
+/* El fondo del proyecto, una sola imagen que sigue de una forma a la siguiente: --cols × --rows
+   formas, y esta en la columna --x y la fila --y. */
+.cs-stack .cs-scores {
+  --cols: 4;
+  --rows: 1;
+}
+.cs-scores > div::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--y, 0) * -100%);
+  left: calc(var(--x, 0) * -100%);
+  width: calc(var(--cols) * 100%);
+  height: calc(var(--rows) * 100%);
+  background: var(--scores-bg);
+}
+/* El color es la nota: llena la forma desde abajo y con esa misma opacidad. */
+.cs-scores > div::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--bg) calc(100% - var(--score, 100%)), transparent) var(--score, 100%),
+    color-mix(in srgb, var(--bg) 60%, transparent) 0
+  );
+}
+.cs-scores > :nth-child(2) {
+  --x: 1;
+}
+.cs-scores > :nth-child(3) {
+  --x: 2;
+}
+.cs-scores > :nth-child(4) {
+  --x: 3;
+}
+@media (max-width: 600px) {
+  .cs-stack .cs-scores {
+    --cols: 2;
+    --rows: 2;
+  }
+  /* Ampliada, para que la franja oscura de la mitad de la imagen quede fuera, como en ancho. */
+  .cs-scores > div::before {
+    background-size: auto 185%;
+    background-position: 60% 0;
+  }
+  .cs-scores > :nth-child(3) {
+    --x: 0;
+    --y: 1;
+  }
+  .cs-scores > :nth-child(4) {
+    --x: 1;
+    --y: 1;
+  }
+}
+.cs-scores dt {
+  font-size: clamp(48px, 7.6cqw, 80px);
+  font-weight: var(--w-head);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+/* Colgado bajo la cifra, que sigue en el centro aunque el nombre ocupe dos líneas. */
+.cs-stack .cs-scores dd {
+  position: absolute;
+  top: 70%;
+  inset-inline: 18%;
+  font-size: clamp(13px, 1.6cqw, 16px);
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  color: rgb(0 0 0 / 0.56);
+}
+/* En el móvil, la cifra más grande y el nombre pegado a ella: los dos, centrados. */
+@media (max-width: 600px) {
+  .cs-stack .cs-scores > div {
+    padding-bottom: 5cqw;
+  }
+  .cs-scores dt {
+    font-size: 15.5cqw;
+    letter-spacing: -0.04em;
+  }
+  .cs-stack .cs-scores dd {
+    top: calc(50% + 5.4cqw);
+    inset-inline: 10%;
+    font-size: 15px;
+  }
+}
+/* Fragmentos de código (vista de frontend, components/Code.tsx): una ventana de editor sobre el
+   fondo del proyecto, con los archivos a la izquierda. */
+.cs-code {
+  container-type: inline-size;
+  margin-top: var(--gap-group);
+}
+/* Dentro de un grupo técnico, sigue a su párrafo. */
+.cs-stack .cs-code {
+  margin-top: var(--gap-text);
+}
+.code-stage {
+  padding: clamp(12px, 4cqw, 48px);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+}
+.code-win {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.code-files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-pair);
+  padding: var(--gap-caption);
+  background: var(--fill);
+}
+/* Un solo archivo: su nombre, encima. */
+.code-win[data-one] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.code-win[data-one] .code-files {
+  align-items: flex-start;
+}
+.code-files button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.code-files button:hover {
+  color: var(--ink);
+}
+.code-files [aria-selected="true"] {
+  background: var(--bg);
+  color: var(--ink);
+}
+.code-panes,
+.code-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.code-pane,
+.cs-code .code-notes > .cs-p {
+  grid-area: 1 / 1;
+  margin: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+.code-pane[data-on],
+.cs-code .code-notes > [data-on] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.35s var(--ease-out);
+}
+.code-pane {
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: var(--gap-group) var(--gap-group) var(--gap-group) var(--gap-text);
+}
+.code-pane::-webkit-scrollbar {
+  display: none;
+}
+.code-pane:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+  border-radius: var(--radius);
+}
+.code-lines {
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: line;
+  font: 400 13px / 22px "Blumna Geist Mono", ui-monospace, Menlo, monospace;
+  font-variant-ligatures: none;
+  tab-size: 2;
+  color: var(--ink);
+}
+.code-lines li {
+  min-height: 22px;
+  white-space: pre;
+  counter-increment: line;
+}
+.code-lines li::before {
+  content: counter(line);
+  display: inline-block;
+  width: 2ch;
+  margin-right: 2ch;
+  text-align: right;
+  color: var(--faint);
+}
+.code-c {
+  color: var(--ink-3);
+}
+.code-k {
+  color: var(--ink-2);
+}
+.code-v {
+  color: var(--code-tint);
+}
+.code-notes {
+  margin-top: var(--gap-text);
+}
+.code-notes > p {
+  text-wrap: pretty;
+}
+/* Sin sitio al lado, los archivos van en una fila encima. */
+@container (max-width: 860px) {
+  .code-win {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .code-files {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .code-files button {
+    flex: none;
+  }
+}
+/* En el móvil, más pequeño y sin números, para que quepa más; lo que sigue se difumina por la
+   derecha y se ve arrastrando. */
+@container (max-width: 500px) {
+  .code-files {
+    gap: 0;
+  }
+  .code-files button {
+    padding: 7px 8px;
+    font-size: 13px;
+  }
+  .code-pane {
+    padding: var(--gap-text);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  }
+  .code-lines {
+    padding-right: 40px;
+    font-size: 11px;
+    line-height: 18px;
+  }
+  .code-lines li {
+    min-height: 18px;
+  }
+  .code-lines li::before {
+    content: none;
   }
 }
 /* El archivo de Figma (components/FigmaFile.tsx): una ventana de 1280 × 712 dibujada en
@@ -2170,10 +2511,13 @@ body:has(.cs-next[data-shown]) .project-link {
   /* Arriba, además, el 12% de su alto, que es lo que recorre el parallax; abajo, hasta el borde
      de la pantalla. */
   margin: calc(var(--gap-item) + min(14.5%, 10.2svh)) auto calc(-1 * var(--gutter));
+  visibility: hidden; /* sin el recorte sería un rectángulo a rayas */
+}
+.cs-flor,
+.cs-flor-bg {
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M-9 9L9 -9M0 9L9 0M0 18L18 0M-9 18L18 -9' stroke='%23fff' stroke-width='4.464'/%3E%3C/svg%3E") 0 0 / 9px 9px,
     var(--flor-bg);
-  visibility: hidden; /* sin el recorte sería un rectángulo a rayas */
 }
 .cs-flor[data-on] {
   visibility: visible;
@@ -2201,6 +2545,61 @@ body:has(.cs-next[data-shown]) .project-link {
   width: calc(100% + 2px);
   height: calc(100% + 1px);
   color: var(--bg);
+}
+
+/* En la portada (petición del usuario): en grande, quieto en su sitio y asomando por el borde
+   derecho, en el hueco que deja el feed. Detrás de todo. */
+.home-flor {
+  position: fixed;
+  inset: 0 0 0 50%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.home-flor .cs-flor {
+  position: absolute;
+  top: 11svh; /* la cabeza, por debajo de los iconos de la barra */
+  left: calc(var(--feed) / 2 - 100px); /* un poco por detrás de la columna */
+  width: auto;
+  height: 100svh;
+  margin: 0;
+  animation: none;
+}
+/* Los demás fondos, cada uno desde --from (HomeFlor.tsx) hacia abajo, difuminado. */
+.home-flor .cs-flor-bg {
+  position: absolute;
+  inset: 0;
+  --soft: 26svh;
+  -webkit-mask-image: linear-gradient(transparent calc(var(--from, 200%) - var(--soft)), #000 calc(var(--from, 200%) + var(--soft)));
+  mask-image: linear-gradient(transparent calc(var(--from, 200%) - var(--soft)), #000 calc(var(--from, 200%) + var(--soft)));
+}
+/* De dónde es queda sobre la flor: en el gris de lectura, que se lea encima de las rayas. */
+.location {
+  color: var(--ink-2);
+}
+/* Sin hueco a la derecha, al acabar el feed. */
+@media (max-width: 1200px) {
+  .home-flor {
+    position: relative;
+    inset: auto;
+    margin-top: var(--gap-block);
+  }
+  .home-flor .cs-flor {
+    position: relative;
+    top: 0;
+    left: 22%;
+    width: min(100%, 480px);
+    height: auto;
+    margin-left: auto;
+  }
+}
+
+/* En el móvil, entera. */
+@media (max-width: 600px) {
+  .home-flor .cs-flor {
+    left: 2%;
+    width: 100%;
+  }
 }
 
 /* ───────── Responsive ───────── */
@@ -2271,8 +2670,8 @@ body:has(.cs-next[data-shown]) .project-link {
 
 @media (max-width: 600px) {
   :root {
-    --fs-title: 22px;
-    --fs-body: 18px;
+    --fs-title: 24px;
+    --fs-body: 17px;
   }
   .hide-sm {
     display: none;
@@ -2291,6 +2690,9 @@ body:has(.cs-next[data-shown]) .project-link {
   .post-caption {
     display: none;
   }
+  .post-title {
+    text-wrap: balance;
+  }
   /* En móvil el enlace dice solo "Ver", para que el título tenga sitio. */
   .case-long {
     display: none;
@@ -2298,8 +2700,13 @@ body:has(.cs-next[data-shown]) .project-link {
   .case-short {
     display: inline;
   }
+  /* El rol y la plataforma, en dos líneas: en una, el punto se quedaba colgando. */
   .post-foot .exif {
+    flex-direction: column;
     margin-top: 0;
+  }
+  .post-foot .exif span::after {
+    content: none;
   }
 }
 
@@ -2310,8 +2717,10 @@ body:has(.cs-next[data-shown]) .project-link {
   }
 }
 @media (max-width: 600px) {
-  .cs-spec {
-    column-gap: var(--gap-group);
+  .cs-top .cs-spec {
+    flex-direction: column;
+    gap: 0;
+    margin-top: var(--gap-caption);
   }
   .cs-points {
     grid-template-columns: minmax(0, 1fr);
@@ -2654,7 +3063,7 @@ html[data-curtain="down"]::view-transition-old(cs-hero) {
 @container (max-width: 640px) {
   .bs-stack, .bs-grid { gap: 8px; }
   .bs-grid { grid-template-columns: minmax(0, 1fr); }
-  .bs { --pad: 16px; row-gap: 24px; }
+  .bs { --pad: 16px; row-gap: 20px; font-size: 14px; }
   .bs-lock-box, .bs-sym-box, .bs-fonts-box { grid-column: auto; min-height: 0; }
   .bs-fonts-box { grid-template-rows: auto 1fr; }
   .bs-fonts-box .bs-h { position: static; }
@@ -2667,6 +3076,142 @@ html[data-curtain="down"]::view-transition-old(cs-hero) {
   .bs-z-sym { --x: 5.4cqw; }
   .bs-z-sym .bs-mark { width: 26cqw; }
   .bs-z-lock { --x: 5cqw; font-size: 10cqw; }
-  .bs-palette { grid-template-columns: repeat(3, minmax(0, 1fr)); aspect-ratio: 5 / 2; gap: 6px; }
+  .bs-palette { grid-template-columns: repeat(3, minmax(0, 1fr)); aspect-ratio: 2 / 1; gap: 6px; }
   .bs-sw { padding: 10px; }
+}
+
+/* ───────── Móvil: una sola escala ─────────
+   Letra: 29 (bio) · 24 (títulos) · 19 (subtítulos) · 17 (texto) · 16 (marco, fichas y cajas) · 14 (láminas).
+   Aire: 16 entre piezas unidas (titular, imagen y su texto) · 32 entre bloques · 64 entre grupos y
+   entre posts · 96 entre capítulos.
+   Imágenes: 4:3, como en el feed; solo las pantallas de móvil van de pie, 4:5. */
+@media (max-width: 600px) {
+  .layout.cs {
+    --gap-block: 32px;
+    --gap-chapter: 96px;
+  }
+
+  /* Letra */
+  .profile-bio {
+    text-wrap: wrap;
+  }
+  .post-title,
+  .cs-top .cs-title,
+  .cs-h2 {
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+  .cs-h3 {
+    font-size: 19px;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .cs-intro,
+  .cs-list-text,
+  .cs-figure figcaption,
+  .cs-stack .cs-p {
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .cs-stack dl:not(.cs-scores) > div,
+  .cs-stack .cs-scores dd {
+    font-size: var(--fs-ui);
+  }
+  .code-files button {
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+
+  /* Aire: 16 entre lo que va unido */
+  .post-head,
+  .cs-top .cs-title {
+    margin-bottom: var(--gap-text);
+  }
+  .cs-chapter {
+    row-gap: var(--gap-text);
+  }
+  .cs-ed-cols,
+  .cs-ed-pairs,
+  .cs-stack,
+  .cs-lead .cs-chapter > .cs-figure,
+  .cs-figure figcaption {
+    margin-top: var(--gap-text);
+  }
+  .cs-stack-label {
+    margin-bottom: var(--gap-caption);
+  }
+  .cs-stack dl:not(.cs-scores) {
+    margin-block: var(--gap-group);
+    row-gap: var(--gap-text);
+  }
+  /* 32 entre bloques */
+  .cs-ed-pairs {
+    row-gap: var(--gap-block);
+  }
+  .cs-section > .cs-code {
+    margin-top: var(--gap-block);
+  }
+  /* 64 entre grupos */
+  .cs-stack-group + .cs-stack-group,
+  .cs-part > .cs-section {
+    margin-top: var(--gap-item);
+  }
+  .cs-part > .cs-h2 + .cs-section {
+    margin-top: var(--gap-text);
+  }
+
+  /* Imágenes */
+  .cs-hero .media,
+  .cs-section > .cs-figure .media,
+  .cs-chapter > .cs-figure .media,
+  .cs-ed-pair .media,
+  .cs-points .hairline {
+    aspect-ratio: 4 / 3;
+  }
+  /* La cabecera centra su imagen en la pantalla: la mitad de su alto, ahora en 4:3. */
+  .cs-top {
+    grid-template-rows: minmax(max(0px, calc(50svh - var(--cs-y) - 37.5cqw)), auto) auto auto;
+  }
+  /* Las ventanas, para que el vídeo (16:9) llegue justo al borde de abajo sin dejar blanco. */
+  .cs-ed-pair .stage.solo.bleed .stage-web,
+  .cs-lead .stage.solo.bleed .stage-web {
+    top: 30%;
+  }
+  #idea .stage.solo.bleed .stage-web {
+    width: 136%;
+  }
+  .cs-ed-pair .media img:not(.stage-bg) {
+    object-position: top;
+  }
+
+  /* Toque: 44px, sin mover nada de sitio */
+  .lang button,
+  .stats-like,
+  .btn-case,
+  .cs-site,
+  .bar-icon {
+    position: relative;
+  }
+  .lang button::after,
+  .stats-like::after,
+  .btn-case::after,
+  .cs-site::after,
+  .bar-icon::after {
+    content: "";
+    position: absolute;
+    inset: -14px -8px;
+  }
+  .stats-like::after {
+    inset: -6px 0;
+  }
+  .bar-icon::after {
+    inset: -2px;
+  }
+  .code-files button {
+    padding-block: 11px;
+  }
+  .cs-sign-nav .text-link {
+    padding-block: 10px;
+    margin-block: -10px;
+  }
 }

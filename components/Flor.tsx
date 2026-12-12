@@ -22,8 +22,9 @@ const RAD = Math.PI / 180;
 
 /** El dibujo del pie, en bucle: se mece sobre una pierna, balancea la otra y parpadea. Las rayas
  *  no se mueven: son el fondo (CSS), y encima un lienzo blanco con la silueta recortada, que es
- *  lo único animado. `bg` es el fondo del siguiente proyecto. */
-export function Flor({ bg }: { bg: string }) {
+ *  lo único animado. `bg` es el fondo del siguiente proyecto; `over`, más fondos encima, en la
+ *  portada (HomeFlor.tsx). */
+export function Flor({ bg, over }: { bg: string; over?: string[] }) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -132,6 +133,9 @@ export function Flor({ bg }: { bg: string }) {
 
   return (
     <div ref={box} className="cs-flor" style={{ "--flor-bg": bg } as React.CSSProperties} aria-hidden="true">
+      {over?.map((o) => (
+        <div key={o} className="cs-flor-bg" style={{ "--flor-bg": o } as React.CSSProperties} />
+      ))}
       <canvas ref={canvas} />
     </div>
   );

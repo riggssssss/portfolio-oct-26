@@ -5,7 +5,7 @@ import { feedOrder, getPost, posts } from "@/lib/posts";
 import { site } from "@/lib/site";
 import { localize } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
-import { getUi, getView, orderSections } from "@/lib/view";
+import { getUi, getView, orderSections, roleFor } from "@/lib/view";
 import { Layout, TopBar } from "@/components/Shell";
 import { LangSwitch } from "@/components/LangSwitch";
 import { ProjectLink } from "@/components/ProjectLink";
@@ -38,8 +38,9 @@ export default async function PostPage({ params }: Props) {
   if (!found) notFound();
   const lang = await getLang();
   const t = await getUi(lang);
-  const loc = localize(found, lang);
-  const post = { ...loc, sections: orderSections(loc.sections, await getView()) };
+  const view = await getView();
+  const loc = localize(roleFor(found, view), lang);
+  const post = { ...loc, sections: orderSections(loc.sections, view) };
 
   // El siguiente en el orden del feed; tras el último, el primero.
   const at = feedOrder.findIndex((p) => p.slug === found.slug);

@@ -1,6 +1,8 @@
+import type { CSSProperties } from "react";
 import type { HairlineName, Media as MediaT, Section } from "@/lib/posts";
 import type { Lang, UI } from "@/lib/i18n";
 import { BrandSheets } from "./BrandSheets";
+import { Code } from "./Code";
 import { FigmaFile } from "./FigmaFile";
 import { Hairline } from "./Hairline";
 import { Media } from "./Media";
@@ -123,6 +125,7 @@ export function CaseSection({ s, lang, t, lead, sub }: { s: Section; lang: Lang;
           )}
         </div>
       </div>
+      {s.code && <Code code={s.code} lang={lang} />}
       {figured && (
         <ul className={s.points!.length === 4 ? "cs-points cs-points-4" : "cs-points"}>
           {s.points!.map((pt) => (
@@ -212,16 +215,22 @@ function Editorial({ s, lang, sub }: { s: Section; lang: Lang; sub?: boolean }) 
             <div className="cs-stack">
               {s.stack.map((g) => (
                 <div key={g.label} className="cs-stack-group">
-                  <h3 className="cs-stack-label">{g.label}</h3>
-                  <dl>
+                  {!g.scores && <h3 className="cs-stack-label">{g.label}</h3>}
+                  {g.text && <p className="cs-p">{g.text}</p>}
+                  <dl className={g.scores ? "cs-scores" : undefined} style={g.scores ? ({ "--scores-bg": g.scores } as CSSProperties) : undefined}>
                     {g.items.map((x) => (
-                      <div key={x.role}>
-                        <dt>{x.name}</dt>
+                      <div key={x.role} data-quiet={x.quiet || undefined} style={g.scores && !x.quiet ? ({ "--score": `${x.name}%` } as CSSProperties) : undefined}>
+                        <dt>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          {x.logo && <img src={x.logo} alt="" />}
+                          {x.name}
+                        </dt>
                         <dd>{x.role}</dd>
                       </div>
                     ))}
                   </dl>
-                  <p className="cs-p">{g.text}</p>
+                  {g.scores && <p className="cs-stack-label">{g.label}</p>}
+                  {g.code && <Code code={g.code} lang={lang} />}
                 </div>
               ))}
             </div>

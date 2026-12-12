@@ -2,6 +2,8 @@
 // archivo es un placeholder y tiene que sustituirse por trabajo real.
 // Las métricas van entre [corchetes] a propósito: no inventar resultados.
 
+import type { CodeSet } from "./code";
+
 /** Figuras de Hairline: las catorce primeras dibujadas para este portfolio con la skill
  *  hairline-create (en /public/hairline), las tres últimas del paquete npm. */
 export type HairlineName =
@@ -44,6 +46,10 @@ export type Race = {
   caption: string;
 };
 
+/** Fragmentos de código (lib/code.ts) en una ventana sobre el fondo del proyecto (`bg`); `tint`,
+ *  el color de los valores. Solo se ven en la vista de frontend (lib/view.ts). */
+export type CodeBlock = { set: CodeSet; bg: string; tint: string };
+
 export type Section = {
   id: string;
   title: string;
@@ -83,11 +89,15 @@ export type Section = {
   brand?: boolean;
   /** El archivo de Figma dibujado en código (components/FigmaFile.tsx). */
   figma?: boolean;
+  /** Solo en la vista de frontend, al final del capítulo: fragmentos de código. */
+  code?: CodeBlock;
   /** Un comentario personal bajo la imagen (capítulo editorial). */
   note?: string;
   /** Capítulo editorial técnico: las tecnologías por grupos, cada grupo una columna con
    *  sus cajas (nombre y papel) y, debajo, su párrafo (`text`). */
-  stack?: { label: string; items: { name: string; role: string }[]; text: string }[];
+  /** Con `scores` (el fondo del proyecto), las cajas del grupo son formas redondas con la cifra dentro. `quiet`, una
+   *  medida que no es una nota: se llena entero. */
+  stack?: { label: string; scores?: string; items: { name: string; role: string; quiet?: boolean; logo?: string }[]; text?: string; code?: CodeBlock }[];
 };
 
 export type Post = {
@@ -99,7 +109,8 @@ export type Post = {
   /** Oculto: fuera del feed y su URL da 404. El contenido se conserva. */
   hidden?: boolean;
   example: boolean;
-  meta: { role: string; team: string; duration: string; platform: string; status?: string };
+  /** `roleFrontend`: el rol en la vista de frontend (lib/view.ts). */
+  meta: { role: string; roleFrontend?: string; team: string; duration: string; platform: string; status?: string };
   /** Producto publicado: se muestra en la ficha del case study. */
   site?: { label: string; href: string };
   media: Media[];
@@ -123,7 +134,7 @@ const allPosts: Post[] = [
       "I designed and developed Note it, an iOS and Android app built around a single field. Text, voice or a photo goes in, and the app organises it and shows only what is relevant today.",
     pinned: true,
     example: false,
-    meta: { role: "Product Design & Development", team: "Personal project", duration: "[X] months", platform: "iOS & Android", status: "In development" },
+    meta: { role: "Product Design & Development", roleFrontend: "Frontend Development & Product Design", team: "Personal project", duration: "[X] months", platform: "iOS & Android", status: "In development" },
     media: [
       {
         kind: "phone",
@@ -176,6 +187,7 @@ const allPosts: Post[] = [
           { said: "I can't study on Thursdays", got: ["Not a task, but a constraint", "Study is no longer scheduled on Thursdays"] },
           { said: "Need to book the restaurant for my partner's birthday, don't forget", got: ["Partner identified as Rebeca", "Rebeca's birthday is on 27 December, noted weeks earlier", "Tables are booked in advance, so it is scheduled for 20 December"] },
         ],
+        code: { set: "note-it", bg: "url(/img/noteit/foot.jpg) center / cover", tint: "#2f7f89" },
       },
       {
         id: "today",
@@ -211,7 +223,7 @@ const allPosts: Post[] = [
     caption:
       "An online shop for interior design pieces. I was responsible for the product, the branding and the full-stack e-commerce, including a custom admin panel and metrics.",
     example: false,
-    meta: { role: "Product, Branding & Full-stack", team: "Client project", duration: "[X] months", platform: "Web" },
+    meta: { role: "Product, Branding & Full-stack", roleFrontend: "Full Stack & Product Design", team: "Client project", duration: "[X] months", platform: "Web" },
     site: { label: "blumna.com", href: "https://blumna.com" },
     media: [
       {
@@ -470,34 +482,36 @@ const allPosts: Post[] = [
           {
             label: "Front end",
             items: [
-              { name: "React 19", role: "Interface" },
-              { name: "TypeScript", role: "All the code" },
-              { name: "Vite", role: "Build" },
-              { name: "Lenis", role: "Smooth scrolling" },
+              { name: "React 19", logo: "/img/tech/react.svg", role: "Interface" },
+              { name: "TypeScript", logo: "/img/tech/typescript.svg", role: "All the code" },
+              { name: "Vite", logo: "/img/tech/vite.svg", role: "Build" },
+              { name: "Lenis", logo: "/img/tech/lenis.svg", role: "Smooth scrolling" },
             ],
-            text: "I used no templates. Everything is written in TypeScript, from the interface to the server. I serve every image in WebP and load it only when it comes into view, so nothing is downloaded before it is needed. The cover image is requested with priority, and Lenis smooths the scrolling so moving through the catalogue feels fluid.",
+            text: "The whole shop is written in TypeScript, and the interface and the server share the same types. Catalogue photos load as they come into view, so they are not all downloaded at once. The cover opens with an animation I programmed myself, and Lenis smooths the scrolling whenever the browser can keep it fluid.",
+            code: { set: "blumna-front", bg: "url(/img/blumna/bg-v3.jpg) center / cover", tint: "#7a7238" },
           },
           {
             label: "Back end and services",
             items: [
-              { name: "Supabase", role: "Data and accounts" },
-              { name: "Stripe", role: "Payments" },
-              { name: "Resend", role: "Transactional email" },
-              { name: "Vercel", role: "Hosting" },
+              { name: "Supabase", logo: "/img/tech/supabase.svg", role: "Data and accounts" },
+              { name: "Stripe", logo: "/img/tech/stripe.svg", role: "Payments" },
+              { name: "Resend", logo: "/img/tech/resend.svg", role: "Transactional email" },
+              { name: "Vercel", logo: "/img/tech/vercel.svg", role: "Hosting" },
             ],
-            text: "Behind it runs a server I wrote in TypeScript on Node, deployed on Vercel. Orders, customer accounts and visits are stored in a Supabase PostgreSQL database closed to the browser, so only the server can read them. Payments go through Stripe with a signed webhook and Resend sends the emails.",
+            text: "Behind it runs a server I wrote in TypeScript on Node, deployed on Vercel. Orders, customer accounts and visits are stored in a Supabase PostgreSQL database closed to the browser, so only the server can read them. The server also calculates the total before Stripe charges it, so the price never depends on what the browser sends. Resend takes care of the emails.",
+            code: { set: "blumna-back", bg: "url(/img/blumna/bg-v3.jpg) center / cover", tint: "#7a7238" },
           },
           {
             // Lighthouse 12 sobre blumna.com, 11-12-2026, modo ordenador, mediana de siete pasadas. El
             // móvil salió en 63 con 6,9 s: no se enseña hasta que la tienda sirva la portada más pequeña.
-            label: "Performance on desktop",
+            label: "Analysed with Lighthouse",
+            scores: "url(/img/blumna/bg-v3.jpg) 50% 20% / cover",
             items: [
-              { name: "96 / 100", role: "Performance" },
-              { name: "100 / 100", role: "Accessibility" },
-              { name: "100 / 100", role: "Best practices" },
-              { name: "1.2 s", role: "Main image load" },
+              { name: "96", role: "Performance" },
+              { name: "100", role: "Accessibility" },
+              { name: "100", role: "Best practices" },
+              { name: "1.2 s", role: "Main image load", quiet: true },
             ],
-            text: "I measured the shop on a computer with Lighthouse, Google's audit tool. The main image appears in just over a second and nothing shifts while the page loads. Accessibility and best practices reach the top score in the automated checks.",
           },
         ],
       },
@@ -523,7 +537,7 @@ const allPosts: Post[] = [
     caption:
       "A mockup is only useful if it suits the design it presents. I designed and developed Mockp, a free gallery with an editor that places a design in seconds, with full realism.",
     example: false,
-    meta: { role: "Product Design & Development", team: "Personal project", duration: "[X] months", platform: "Web" },
+    meta: { role: "Product Design & Development", roleFrontend: "Frontend Development & Product Design", team: "Personal project", duration: "[X] months", platform: "Web" },
     site: { label: "mockp.com", href: "https://mockp.com" },
     media: [
       {
